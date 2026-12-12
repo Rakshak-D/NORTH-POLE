@@ -6,14 +6,14 @@
       "currency": "USD"
     },
     "mode": "workshop",
-    "ms": 5456,
+    "ms": 5281,
     "tags": [
       {
         "evidence": "L3 She loves sharing drawings with Grandma.",
-        "gift": "Art sketchbook",
+        "gift": "Watercolor set",
         "price": "12.50",
         "currency": "USD",
-        "why": "A sketchbook lets her share her lovely bird drawings easily.",
+        "why": "A set for sharing art with Grandma fits her love for sharing drawings.",
         "id": "Bramble",
         "clause": "L3",
         "stamp": ""
@@ -23,17 +23,17 @@
         "gift": "Watercolor set",
         "price": "12.50",
         "currency": "USD",
-        "why": "A set to share beautiful art memories with Grandma.",
+        "why": "A set for shared artistic memories with Grandma.",
         "id": "Merry",
         "clause": "L3",
         "stamp": ""
       },
       {
         "evidence": "L1 Jun sketches birds on the bus.",
-        "gift": "Bird feather binoculars",
-        "price": "12.50",
+        "gift": "Bird Watching Adventure Kit",
+        "price": "15.50",
         "currency": "USD",
-        "why": "A fun way to see the birds she draws and share with Grandma.",
+        "why": "A fun experience for her to see birds and share with Grandma.",
         "id": "Pip",
         "clause": "L1",
         "stamp": ""
@@ -44,28 +44,29 @@
         "speaker": "Bramble",
         "target": "Merry",
         "gift": "Watercolor set",
-        "question": "Does the Watercolor set let you paint outside?",
-        "answer": "It lets you paint many colors well."
+        "question": "Does the Watercolor set work in practice?",
+        "answer": "It lets you paint lovely skies."
       },
       {
         "speaker": "Merry",
         "target": "Pip",
-        "gift": "Bird feather binoculars",
-        "question": "Does the Bird feather binoculars help you see birds?",
-        "answer": "They help you see birds very clearly."
+        "gift": "Bird Watching Adventure Kit",
+        "question": "Would the Bird Watching Adventure Kit mean something?",
+        "answer": "It offers new things to see."
       },
       {
         "speaker": "Pip",
         "target": "Bramble",
-        "gift": "Art sketchbook",
-        "question": "Could the Art sketchbook hold many bird drawings?",
-        "answer": "It can hold many drawings nicely."
+        "gift": "Watercolor set",
+        "question": "Could the Watercolor set surprise Jun?",
+        "answer": "It is a nice new thing."
       }
     ],
     "verdict": {
       "pick": "Merry",
-      "reason": "Jun loves sharing her bird drawings, and a watercolor set is a lovely way to share her art with Grandma.",
-      "tradeoff": "An art sketchbook is another option; a review suggested it holds drawings well."
+      "reason": "Jun loves sharing her drawings with Grandma. The Watercolor set helps her create beautiful art to share.",
+      "tradeoff": "The Watercolor set lets her share art. A Bird Watching Adventure Kit offers a new experience.",
+      "weighed": "Would the Bird Watching Adventure Kit mean something?"
     }
   },
   {
@@ -75,34 +76,34 @@
       "currency": "USD"
     },
     "mode": "baseline",
-    "ms": 2101,
+    "ms": 2078,
     "tags": [
       {
         "evidence": "L3 She loves sharing drawings with Grandma.",
-        "gift": "Art Supplies Set",
-        "price": "12.50",
+        "gift": "Art set",
+        "price": "10.50",
         "currency": "USD",
-        "why": "She will enjoy making new art to share with Grandma.",
+        "why": "A fun gift for sharing creative moments with family.",
         "id": "Bramble",
         "clause": "L3",
         "stamp": ""
       },
       {
         "evidence": "L1 Jun sketches birds on the bus.",
-        "gift": "Bird Watching Book",
+        "gift": "Bird-themed coloring book",
         "price": "8.99",
         "currency": "USD",
-        "why": "A book about birds will inspire her to sketch more.",
+        "why": "Encourages Jun to continue his love for nature and art.",
         "id": "Merry",
         "clause": "L1",
         "stamp": ""
       },
       {
         "evidence": "L2 She already has pencils.",
-        "gift": "Crayon Box",
-        "price": "5.50",
+        "gift": "Crayola markers",
+        "price": "12.75",
         "currency": "USD",
-        "why": "More colors will help her create beautiful pictures.",
+        "why": "New art supplies for more creative drawing adventures.",
         "id": "Pip",
         "clause": "L2",
         "stamp": ""
@@ -116,34 +117,34 @@
       "currency": "INR"
     },
     "mode": "workshop",
-    "ms": 5372,
+    "ms": 5210,
     "tags": [
       {
         "evidence": "L1 Noor loves stargazing and family stories.",
-        "gift": "Sturdy telescope",
-        "price": "500",
+        "gift": "Sturdy star chart",
+        "price": "350",
         "currency": "INR",
-        "why": "A telescope helps Noor enjoy the night sky and family stories.",
+        "why": "A physical star chart fits Noor's love for stargazing and family stories well.",
         "id": "Bramble",
         "clause": "L1",
         "stamp": ""
       },
       {
         "evidence": "L1 Noor loves stargazing and family stories.",
-        "gift": "Star gazing memory book",
-        "price": "350",
+        "gift": "Stargazing Story Blanket",
+        "price": "450",
         "currency": "INR",
-        "why": "A book of family stories under the stars fits Noor's love for stories and stargazing.",
+        "why": "Cozy blanket for family stargazing memories in his small room.",
         "id": "Merry",
         "clause": "L1",
         "stamp": ""
       },
       {
         "evidence": "L1 Noor loves stargazing and family stories.",
-        "gift": "Starlight Storytelling Kit",
+        "gift": "Night sky story projector",
         "price": "450",
         "currency": "INR",
-        "why": "A kit for family stargazing stories fits Noor's love perfectly.",
+        "why": "Projector brings family stories to the tiny room for stargazing.",
         "id": "Pip",
         "clause": "L1",
         "stamp": ""
@@ -153,29 +154,30 @@
       {
         "speaker": "Bramble",
         "target": "Merry",
-        "gift": "Star gazing memory book",
-        "question": "Does the Star gazing memory book help with stargazing?",
-        "answer": "It helps you plan your stargazing time."
+        "gift": "Stargazing Story Blanket",
+        "question": "Does the Stargazing Story Blanket keep the room warm?",
+        "answer": "Yes, it provides cozy warmth."
       },
       {
         "speaker": "Merry",
         "target": "Pip",
-        "gift": "Starlight Storytelling Kit",
-        "question": "Does the Starlight Storytelling Kit tell good stories?",
-        "answer": "It gives you fun story ideas to share."
+        "gift": "Night sky story projector",
+        "question": "Does the Night sky story projector need batteries?",
+        "answer": "It uses simple light sources."
       },
       {
         "speaker": "Pip",
         "target": "Bramble",
-        "gift": "Sturdy telescope",
-        "question": "Can the Sturdy telescope fit in a small room?",
-        "answer": "It is compact for small spaces."
+        "gift": "Sturdy star chart",
+        "question": "Could the Sturdy star chart fit on a small wall?",
+        "answer": "It is designed for small spaces."
       }
     ],
     "verdict": {
       "pick": "Merry",
-      "reason": "The Star gazing memory book perfectly combines Noor's love for stargazing and family stories in a wonderful, screen-free way.",
-      "tradeoff": "A Starlight Storytelling Kit was considered; a review suggested the book was more practical for family memories."
+      "reason": "The blanket offers cozy warmth for family stargazing. It fits Noor's love for stories and small space.",
+      "tradeoff": "The blanket is softer than the projector. It provides warmth instead of light.",
+      "weighed": "Does the Stargazing Story Blanket keep the room warm?"
     }
   },
   {
@@ -185,7 +187,7 @@
       "currency": "INR"
     },
     "mode": "baseline",
-    "ms": 2587,
+    "ms": 2181,
     "tags": [
       {
         "evidence": "L1 Noor loves stargazing and family stories.",
@@ -198,23 +200,23 @@
         "stamp": ""
       },
       {
-        "evidence": "L1 Noor loves stargazing and family stories.",
-        "gift": "Constellation print",
+        "evidence": "L2 His room is tiny.",
+        "gift": "Small telescope",
         "price": "400",
         "currency": "INR",
-        "why": "A print of constellations connects to Noor's interest in the night sky.",
+        "why": "A small telescope is perfect for a small room and stargazing.",
         "id": "Merry",
-        "clause": "L1",
+        "clause": "L2",
         "stamp": ""
       },
       {
-        "evidence": "L1 Noor loves stargazing and family stories.",
-        "gift": "Storytelling game",
+        "evidence": "L3 No screens, please.",
+        "gift": "Stargazing nightlight",
         "price": "150",
         "currency": "INR",
-        "why": "A game encourages family stories and shared nighttime activities.",
+        "why": "A nightlight provides a gentle light for viewing the night sky.",
         "id": "Pip",
-        "clause": "L1",
+        "clause": "L3",
         "stamp": ""
       }
     ]
@@ -226,34 +228,34 @@
       "currency": "GBP"
     },
     "mode": "workshop",
-    "ms": 4927,
+    "ms": 4991,
     "tags": [
       {
         "evidence": "L1 Bea bakes bread with her dad.",
         "gift": "Sturdy wooden rolling pin",
         "price": "5.50",
         "currency": "GBP",
-        "why": "A useful tool for baking fits her practical side perfectly.",
+        "why": "A useful tool for baking fits her practical needs perfectly.",
         "id": "Bramble",
         "clause": "L1",
         "stamp": ""
       },
       {
         "evidence": "L1 Bea bakes bread with her dad.",
-        "gift": "Wooden rolling pin",
+        "gift": "Matching Aprons",
         "price": "5.50",
         "currency": "GBP",
-        "why": "A tool for shared baking memories, fitting her love for family rituals.",
+        "why": "Aprons for baking create a shared, sweet memory.",
         "id": "Merry",
         "clause": "L1",
         "stamp": ""
       },
       {
         "evidence": "L1 Bea bakes bread with her dad.",
-        "gift": "Silly surprise recipe book",
-        "price": "5.50",
+        "gift": "Silly Surprise Ingredient Kit",
+        "price": "4.50",
         "currency": "GBP",
-        "why": "A fun, shared baking adventure fits her love for silly surprises.",
+        "why": "A fun baking adventure fits her love for silly surprises perfectly.",
         "id": "Pip",
         "clause": "L1",
         "stamp": ""
@@ -263,29 +265,30 @@
       {
         "speaker": "Bramble",
         "target": "Merry",
-        "gift": "Wooden rolling pin",
-        "question": "Does the wooden rolling pin work in practice?",
-        "answer": "It helps with dough work well."
+        "gift": "Matching Aprons",
+        "question": "Does the Matching Aprons work in practice?",
+        "answer": "They fit well for baking."
       },
       {
         "speaker": "Merry",
         "target": "Pip",
-        "gift": "Silly surprise recipe book",
-        "question": "Would the silly surprise recipe book mean something?",
-        "answer": "It brings fun baking ideas."
+        "gift": "Silly Surprise Ingredient Kit",
+        "question": "Would the Silly Surprise Ingredient Kit mean something?",
+        "answer": "It brings fun to the kitchen."
       },
       {
         "speaker": "Pip",
         "target": "Bramble",
         "gift": "Sturdy wooden rolling pin",
-        "question": "Could the sturdy wooden rolling pin surprise Bea?",
-        "answer": "It is a nice solid gift."
+        "question": "Could the Sturdy wooden rolling pin surprise her?",
+        "answer": "It is a useful tool."
       }
     ],
     "verdict": {
       "pick": "Merry",
-      "reason": "The wooden rolling pin is a practical gift that supports Bea's shared baking moments.",
-      "tradeoff": "A silly surprise recipe book was considered; a review suggested the rolling pin was more useful."
+      "reason": "The apron creates a shared baking memory. It fits her practical needs well.",
+      "tradeoff": "The apron is practical. A silly kit offers fun.",
+      "weighed": "Does the Matching Aprons work in practice?"
     }
   },
   {
@@ -295,24 +298,24 @@
       "currency": "GBP"
     },
     "mode": "baseline",
-    "ms": 2035,
+    "ms": 2109,
     "tags": [
       {
         "evidence": "L1 Bea bakes bread with her dad.",
-        "gift": "Flour and Sugar Mix",
-        "price": "2.50",
+        "gift": "Flour and sugar mix",
+        "price": "3.50",
         "currency": "GBP",
-        "why": "A fun baking activity for Bea and her dad.",
+        "why": "Bea can bake with her dad using these ingredients.",
         "id": "Bramble",
         "clause": "L1",
         "stamp": ""
       },
       {
         "evidence": "L2 She loves silly surprises but hates clutter.",
-        "gift": "Silly Socks",
+        "gift": "Silly socks",
         "price": "5.00",
         "currency": "GBP",
-        "why": "Silly socks are a fun, small surprise for her.",
+        "why": "Silly socks are a fun, silly surprise for Bea.",
         "id": "Merry",
         "clause": "L2",
         "stamp": ""
@@ -320,9 +323,9 @@
       {
         "evidence": "L1 Bea bakes bread with her dad.",
         "gift": "Apron",
-        "price": "4.00",
+        "price": "4.50",
         "currency": "GBP",
-        "why": "An apron fits perfectly for baking fun.",
+        "why": "An apron is perfect for baking with her dad.",
         "id": "Pip",
         "clause": "L1",
         "stamp": ""
@@ -336,12 +339,12 @@
       "budget": "350"
     },
     "mode": "workshop",
-    "ms": 38492,
+    "ms": 5446,
     "tags": [
       {
         "evidence": "L1 Max plays chess outdoors.",
-        "gift": "Portable outdoor chess board",
-        "price": "45.50",
+        "gift": "Durable outdoor chess board",
+        "price": "45.99",
         "currency": "USD",
         "why": "A sturdy board suits his outdoor chess hobby perfectly.",
         "id": "Bramble",
@@ -350,52 +353,53 @@
       },
       {
         "evidence": "L1 Max plays chess outdoors.",
-        "gift": "Outdoor chess and landscape print",
+        "gift": "Outdoor chess and landscape photo book",
         "price": "45.50",
         "currency": "USD",
-        "why": "Connects his outdoor hobby with his love for photography.",
+        "why": "Connects his outdoor hobby with his love for photography nicely.",
         "id": "Merry",
         "clause": "L1",
         "stamp": ""
       },
       {
         "evidence": "L1 Max plays chess outdoors.",
-        "gift": "Portable outdoor chess set with a unique wooden design",
-        "price": "45.99",
+        "gift": "Portable outdoor chess set",
+        "price": "45.50",
         "currency": "USD",
-        "why": "A fun, portable set for his outdoor chess adventures.",
+        "why": "A fun way to extend his outdoor chess time with a new set.",
         "id": "Pip",
         "clause": "L1",
-        "stamp": ""
+        "stamp": "Already owned"
       }
     ],
     "notes": [
       {
         "speaker": "Bramble",
         "target": "Merry",
-        "gift": "Outdoor chess and landscape print",
-        "question": "Does the outdoor chess and landscape print work well?",
-        "answer": "It shows beautiful scenery well."
+        "gift": "Outdoor chess and landscape photo book",
+        "question": "Does the outdoor chess and landscape photo book work in practice?",
+        "answer": "It shows beautiful outdoor scenes."
       },
       {
         "speaker": "Merry",
         "target": "Pip",
-        "gift": "Portable outdoor chess set with a unique wooden design",
-        "question": "Will the portable outdoor chess set please Max?",
-        "answer": "He will enjoy the wooden design."
+        "gift": "Portable outdoor chess set",
+        "question": "Would the portable outdoor chess set mean something to Max?",
+        "answer": "It is a nice outdoor gift."
       },
       {
         "speaker": "Pip",
         "target": "Bramble",
-        "gift": "Portable outdoor chess board",
-        "question": "Can the portable outdoor chess board surprise Max?",
-        "answer": "It offers a nice surprise."
+        "gift": "Durable outdoor chess board",
+        "question": "Could the durable outdoor chess board surprise Max?",
+        "answer": "It is a good outdoor item."
       }
     ],
     "verdict": {
       "pick": "Merry",
-      "reason": "This gift connects Max's outdoor chess hobby with his interest in photography.",
-      "tradeoff": "The portable outdoor chess set is an alternative; a review suggested the print was a better fit."
+      "reason": "The book connects Max's outdoor chess with his photography. It fits his interests well.",
+      "tradeoff": "The book is a nice keepsake. A board is more practical for playing.",
+      "weighed": "Does the outdoor chess and landscape photo book work in practice?"
     }
   },
   {
@@ -405,34 +409,34 @@
       "budget": "350"
     },
     "mode": "baseline",
-    "ms": 18619,
+    "ms": 2083,
     "tags": [
       {
         "evidence": "L1 Max plays chess outdoors.",
         "gift": "Outdoor Chess Set",
-        "price": "45.50",
+        "price": "45.00",
         "currency": "USD",
-        "why": "Great for his outdoor chess playing time.",
+        "why": "Perfect for outdoor games and enjoying the outdoors.",
         "id": "Bramble",
         "clause": "L1",
-        "stamp": ""
+        "stamp": "Already owned"
       },
       {
         "evidence": "L2 He already owns a chess set.",
         "gift": "Chess Book",
-        "price": "15.00",
+        "price": "15.50",
         "currency": "USD",
-        "why": "A new book for his existing chess hobby.",
+        "why": "A book to expand on his interest in the game.",
         "id": "Merry",
         "clause": "L2",
         "stamp": ""
       },
       {
         "evidence": "L3 He likes photography.",
-        "gift": "Camera Lens Sticker",
-        "price": "10.75",
+        "gift": "Small Camera Lens",
+        "price": "60.00",
         "currency": "USD",
-        "why": "A fun item for his photography interests.",
+        "why": "A fun item for his photography hobby.",
         "id": "Pip",
         "clause": "L3",
         "stamp": ""
@@ -446,14 +450,14 @@
       "currency": "USD"
     },
     "mode": "workshop",
-    "ms": 20694,
+    "ms": 5298,
     "tags": [
       {
         "evidence": "L1 Ivy loves puzzles and dinosaurs.",
-        "gift": "Dinosaur digging tool",
-        "price": "1.50",
+        "gift": "Dinosaur dig kit",
+        "price": "3.50",
         "currency": "USD",
-        "why": "A tool for her favorite dinosaurs to explore and puzzle with.",
+        "why": "A practical kit for her favorite dinosaurs and puzzles.",
         "id": "Bramble",
         "clause": "L1",
         "stamp": ""
@@ -470,10 +474,10 @@
       },
       {
         "evidence": "L1 Ivy loves puzzles and dinosaurs.",
-        "gift": "Dino dig treasure map",
-        "price": "1.50",
+        "gift": "Dino dig excavation kit",
+        "price": "3.50",
         "currency": "USD",
-        "why": "A map leads to a fun dinosaur puzzle adventure for Ivy.",
+        "why": "A fun hunt for prehistoric treasures fits her love for puzzles and dinosaurs.",
         "id": "Pip",
         "clause": "L1",
         "stamp": ""
@@ -485,27 +489,28 @@
         "target": "Merry",
         "gift": "Dinosaur puzzle",
         "question": "Does the Dinosaur puzzle fit well?",
-        "answer": "It fits well for fun."
+        "answer": "It fits nicely on a table."
       },
       {
         "speaker": "Merry",
         "target": "Pip",
-        "gift": "Dino dig treasure map",
-        "question": "Does the Dino dig treasure map offer secrets?",
-        "answer": "It shows fun paths to find."
+        "gift": "Dino dig excavation kit",
+        "question": "Does the Dino dig excavation kit offer fun?",
+        "answer": "It offers great hands-on fun."
       },
       {
         "speaker": "Pip",
         "target": "Bramble",
-        "gift": "Dinosaur digging tool",
-        "question": "Could the Dinosaur digging tool dig deep?",
-        "answer": "It digs soft dirt easily."
+        "gift": "Dinosaur dig kit",
+        "question": "Could the Dinosaur dig kit be a surprise?",
+        "answer": "It can be a nice surprise."
       }
     ],
     "verdict": {
-      "pick": "Merry",
-      "reason": "Ivy loves puzzles and dinosaurs, so the dinosaur puzzle is a perfect fit for her interests.",
-      "tradeoff": "The dinosaur digging tool was a good option, but the puzzle was chosen because a review suggested puzzles are more engaging for her. The puzzle offers more interactive fun than the tool."
+      "pick": "Pip",
+      "reason": "The dig kit offers hands-on fun. It matches her love for dinosaurs and puzzles. This gift is perfect for her interests.",
+      "tradeoff": "The puzzle is nice. The dig kit is more engaging for her.",
+      "weighed": "Does the Dino dig excavation kit offer fun?"
     }
   },
   {
@@ -515,14 +520,14 @@
       "currency": "USD"
     },
     "mode": "baseline",
-    "ms": 2016,
+    "ms": 2156,
     "tags": [
       {
         "evidence": "L1 Ivy loves puzzles and dinosaurs.",
         "gift": "Dinosaur puzzle",
         "price": "1.50",
         "currency": "USD",
-        "why": "This gift appeals to Ivy's love for dinosaurs and puzzles.",
+        "why": "Ivy will enjoy a fun puzzle about dinosaurs.",
         "id": "Bramble",
         "clause": "L1",
         "stamp": ""
@@ -530,19 +535,19 @@
       {
         "evidence": "L1 Ivy loves puzzles and dinosaurs.",
         "gift": "Dinosaur toy",
-        "price": "2.75",
+        "price": "2.00",
         "currency": "USD",
-        "why": "A fun dinosaur toy fits her interest in dinosaurs perfectly.",
+        "why": "A dinosaur toy fits Ivy's love for dinosaurs perfectly.",
         "id": "Merry",
         "clause": "L1",
         "stamp": ""
       },
       {
         "evidence": "L1 Ivy loves puzzles and dinosaurs.",
-        "gift": "Puzzle set",
-        "price": "3.00",
+        "gift": "Puzzle book",
+        "price": "1.25",
         "currency": "USD",
-        "why": "A puzzle set engages her interest in puzzles very well.",
+        "why": "A puzzle book offers more dinosaur fun for Ivy.",
         "id": "Pip",
         "clause": "L1",
         "stamp": ""

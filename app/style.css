@@ -16,6 +16,7 @@
   --radius: 3px;
 }
 body {
+  position: relative;
   margin: 0;
   color: var(--ink);
   font: 16px var(--display);
@@ -23,7 +24,7 @@ body {
 }
 body:before {
   content: "";
-  position: fixed;
+  position: absolute;
   inset: 0;
   background: center/100% 100% url(/desk.png);
   z-index: -1;
@@ -525,7 +526,15 @@ i.Santa {
 .visitor i {
   display: block;
   width: 172px;
-  animation-delay: 0;
+  animation: lean 0.45s steps(7);
+}
+@keyframes lean {
+  from {
+    transform: translateY(-20px) rotate(-10deg);
+  }
+  70% {
+    transform: translateY(4px) rotate(3deg);
+  }
 }
 .visitor.Santa {
   top: -28px;
@@ -647,4 +656,16 @@ section:focus-visible {
 .response b {
   font-family: var(--display);
   font-size: 16px;
+}
+.reply .weighed {
+  font: 18px/1.35 var(--hand);
+  color: var(--green);
+  border-top: 1px solid var(--rule);
+  padding-top: 8px;
+}
+.reply {
+  padding: 8px 16px;
+}
+.signature {
+  margin-top: 4px;
 }

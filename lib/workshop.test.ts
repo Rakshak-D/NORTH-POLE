@@ -130,3 +130,28 @@ test("large retry-after does not cause a retry storm", async () => {
   ).rejects.toThrow("busy");
   expect(mock).toHaveBeenCalledTimes(1);
 });
+test("explicit exclusions and possessions filter duplicates but allow accessories", () => {
+  const input = {
+    text: "Max already owns a chess set. No books.",
+    budget: "30",
+    currency: "USD" as const,
+  };
+  const check = (name: string) =>
+    account(
+      { ...gift, evidence: "L1 Max already owns a chess set.", gift: name },
+      "Merry",
+      input,
+    ).stamp;
+  expect(check("Outdoor Chess Set")).toBe("Already owned");
+  expect(check("Book of openings")).toBe("Excluded");
+  expect(check("Chess set carrier")).toBe("");
+});
+test("Santa cannot invent a review attribution", () => {
+  expect(
+    verdictSchema([valid]).safeParse({
+      pick: "Pip",
+      reason: "Nice fit",
+      tradeoff: "A review said the journal was waterproof.",
+    }).success,
+  ).toBe(false);
+});

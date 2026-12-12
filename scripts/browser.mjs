@@ -84,6 +84,11 @@ try {
     const record = await saved;
     const tags = record.events.filter((e) => e.tag).map((e) => e.tag);
     const verdict = record.events.at(-1).verdict;
+    assert(
+      record.events
+        .find((e) => e.notes)
+        .notes.some((n) => n.question === verdict.weighed),
+    );
     assert.equal(tags.length, 3);
     for (const tag of tags)
       assert(
@@ -123,7 +128,7 @@ try {
       assert((await page.locator("textarea").inputValue()).includes("Noor"));
       await page.locator("textarea").pressSequentially("No books.");
       await click("Send to");
-      await button("Next gift").waitFor();
+      await page.locator("nav").getByText("Edit letter").waitFor();
       await click(/Cancel|Edit letter/);
     }
     const video = page.video();

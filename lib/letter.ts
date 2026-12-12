@@ -52,7 +52,12 @@ export type Note = {
   question: string;
   answer: string;
 };
-export type Verdict = { pick: Elf; reason: string; tradeoff: string };
+export type Verdict = {
+  pick: Elf;
+  weighed: string;
+  reason: string;
+  tradeoff: string;
+};
 export type EventData = {
   tag?: Tag;
   notes?: Note[];

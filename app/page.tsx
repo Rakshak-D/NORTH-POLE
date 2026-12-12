@@ -69,8 +69,7 @@ export default function Workshop() {
   useEffect(() => {
     const highlight = document.querySelector<HTMLElement>(".lit");
     if (highlight?.parentElement)
-      highlight.parentElement.scrollTop =
-        highlight.offsetTop - highlight.parentElement.offsetTop - 32;
+      highlight.parentElement.scrollTop = highlight.offsetTop - 32;
   }, [step, tags, notes, verdict]);
   const job = useRef<AbortController | null>(null);
   const sheet = useRef<HTMLElement>(null);
@@ -296,6 +295,13 @@ export default function Workshop() {
                     <strong>{cost(winner)}</strong>
                     <p>
                       {verdict.reason} {verdict.tradeoff}
+                    </p>
+                    <p className="weighed">
+                      {
+                        notes.find((n) => n.question === verdict.weighed)
+                          ?.speaker
+                      }{" "}
+                      asked “{verdict.weighed}”
                     </p>
                     <div className="signature">
                       Yours, Santa <span className="wax">N</span>

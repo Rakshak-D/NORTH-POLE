@@ -35,6 +35,36 @@ const idea = (ids: string[]) =>
     currency: z.enum(currencies),
     why: clean(200),
   });
+// A narrow check for explicit English exclusions. Avoid treating any shared
+// interest word as proof that two items are identical.
+function exclusion(text: string, gift: string) {
+  const words = (s: string) =>
+    s
+      .toLowerCase()
+      .replace(/[^\p{L}\p{N}]+/gu, " ")
+      .trim();
+  const title = " " + words(gift) + " ";
+  for (const sentence of split(text)) {
+    const match = sentence
+      .trim()
+      .match(
+        /\b(already (?:has|have|owns?)|no|avoid)\s+(?:an? |the )?([^.,!?\n;]+)/i,
+      );
+    if (!match) continue;
+    for (const part of match[2].split(/\s+(?:and|or)\s+/i)) {
+      const item = words(part).replace(/^(?:an? |the )/, "");
+      if (!item) continue;
+      const root = item.replace(/([^s])s$/, "$1");
+      const matches = (word: string) =>
+        /^already/i.test(match[1])
+          ? title.endsWith(" " + word + " ")
+          : title.includes(" " + word + " ");
+      if (matches(root) || matches(root + "s"))
+        return /^already/i.test(match[1]) ? "Already owned" : "Excluded";
+    }
+  }
+  return "";
+}
 export function account(
   raw: z.infer<ReturnType<typeof idea>>,
   id: Elf,
@@ -57,7 +87,7 @@ export function account(
             ? "Invalid estimate"
             : cost > cents(input.budget)
               ? "Over budget"
-              : "",
+              : exclusion(input.text, raw.gift),
   };
 }
 export function verdictSchema(tags: Tag[]) {
@@ -69,7 +99,9 @@ export function verdictSchema(tags: Tag[]) {
   return z.strictObject({
     pick: z.enum(eligible),
     reason: clean(220),
-    tradeoff: clean(220),
+    tradeoff: clean(220).refine(
+      (s) => !/\b(?:reviews?|debate|elf|elves|bramble|merry|pip)\b/i.test(s),
+    ),
   });
 }
 const bad = "The workshop received an unreadable reply. Please try again.";
@@ -266,8 +298,8 @@ export async function run(
     state +
       " Debate: " +
       JSON.stringify(notes) +
-      " As Santa pick one unstamped gift by owner ID. Address the letter writer warmly. Explain why this exact gift fits. In tradeoff, mention an alternative gift and a review that influenced the decision. One short sentence each. No prices.",
-    final,
+      " As Santa pick one unstamped gift by owner ID. Address the letter writer warmly. Explain why this exact gift fits. In tradeoff, compare with one alternative in your own words. Do not mention reviews or speakers. In weighed, select one exact question that influenced the decision. Under 20 words per sentence. No prices.",
+    final.extend({ weighed: z.enum(notes.map((n) => n.question)) }),
     signal,
   );
   emit({ verdict });

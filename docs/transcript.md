@@ -1,0 +1,8 @@
+# Development transcript • 13 December 2026 IST
+
+1. The user confirmed the build window. Verified an empty project, started local Git and wrote the brief. Found an existing Ollama server. Context7 rejected its configured key, so the implementation used provider references, installed Next.js guides and executable checks.
+2. Connected the model before building the interface. In the first run all three reviews pointed at other elves while describing their own proposals. Bound target and gift to the actual rival tag. Pilot data includes an all-over-budget failure.
+3. Built the paper scene, animated cutouts, live tags, reader-controlled exchanges and seal. Viewed the first desktop and mobile captures. Corrected the cast alignment, a stray sprite edge and lost mobile scenery. Corrected a temporary render error introduced during the changes.
+4. Changed the evidence field to a constrained numbered quotation. Extended thinking failed within the response budget. A local alternative contradicted its own verdict. Kept Gemma with thinking disabled. Single-line comments could repeat the letter or mix up owners, so each review now has a question and an answer.
+5. A browser test selected the framework announcer as well as the error. Scoped it to the letter. Inspected the production flow and preserved the live telescope rejection. Adjusted the visitor entrance after a missing speaker frame, improved long-letter scrolling and added simple ownership and exclusion checks after seeing duplicate chess sets.
+6. Rebuilt, ran browser and paired checks, reviewed evidence and wrote the handoff. No deployment or submission.

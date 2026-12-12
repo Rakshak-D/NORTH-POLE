@@ -1,0 +1,11 @@
+> north-pole@1.0.0 test
+> vitest run
+
+
+ RUN  v5.1.2 C:/RAKSHAK/MY CODE/NORTH-POLE
+
+
+ Test Files  1 passed (1)
+      Tests  24 passed (24)
+   Start at  02:22:53
+   Duration  780ms (import 58%, transform 23%, tests 17%, worker 2%)
