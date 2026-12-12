@@ -6,3 +6,4 @@
 4. Changed the evidence field to a constrained numbered quotation. Extended thinking failed within the response budget. A local alternative contradicted its own verdict. Kept Gemma with thinking disabled. Single-line comments could repeat the letter or mix up owners, so each review now has a question and an answer.
 5. A browser test selected the framework announcer as well as the error. Scoped it to the letter. Inspected the production flow and preserved the live telescope rejection. Adjusted the visitor entrance after a missing speaker frame, improved long-letter scrolling and added simple ownership and exclusion checks after seeing duplicate chess sets.
 6. Rebuilt, ran browser and paired checks, reviewed evidence and wrote the handoff. No deployment or submission.
+7. Separated Santa’s comparison from a verbatim model-selected question after unsupported review paraphrases appeared. Rechecked the final screen geometry and verified both browser recordings.
