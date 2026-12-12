@@ -92,6 +92,7 @@ test("no wrong target may reach the debate", async () => {
   const note = {
     gift: gift.gift,
     target: "Merry",
+    evidence: gift.evidence,
     question: "Good for drawing?",
     answer: "Of course.",
   };

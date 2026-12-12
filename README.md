@@ -1,26 +1,20 @@
 # NORTH POLE
 Three elves. One letter. One verdict.
 
-A Christmas gift finder for fictional recipients. Write a letter or choose Jun, Noor or Bea. Send it, read each tag and its highlighted evidence, hear the exchanges, then break Santa’s seal. Use Add a constraint to continue the same letter. All prices are model estimates. No retailer lookup, purchases, account or persistent recipient store.
+Write about an imaginary recipient or choose Jun, Noor or Bea. Set a budget and send the letter. Read each tag, inspect its underlined evidence and follow the exchanges. Break Santa’s seal and add another constraint to try again. All prices are estimates. No purchases, retailer lookup, login or saved letters.
 
-## Run locally
+## Local setup
 
-Tested with Node 24.14, npm and Ollama 0.40.19 on Windows. With Ollama running and gemma4:e2b installed, run these commands from the project root.
+Use Node 24 and npm. On a fresh checkout run `npm ci`. The default provider is a running Ollama installation with gemma4:e2b on loopback port 11434. For hosted inference, use a private .env.local with AI_PROVIDER set to groq, GROQ_MODEL set to openai/gpt-oss-20b and GROQ_API_KEY entered privately. Restart after changes. Never use NEXT_PUBLIC variables for secrets. Hosted inference sends fictional text to Groq. See the [deployment checklist and data flow](docs/m2/deployment.md) before any public use.
 
-```powershell
-npm ci
-npm run dev
-```
+Run `npm run dev` and open http://localhost:3000. To reproduce the production review run `npm run build` then `npm start -- -H 127.0.0.1 -p 3197` and open http://127.0.0.1:3197.
 
-Open http://localhost:3000. This checkout already has dependencies installed. To use the optimized build run `npm run build` and then `npm start`. The local server contacts Ollama at 127.0.0.1 port 11434. If the model is missing, provision it in Ollama first. No key is needed for local use.
+## Verification
 
-## Optional hosted inference
+- `npm test` runs deterministic tests. `npm run verify` audits the recorded trials and browser exchanges offline.
+- `npm run hosted` consumes Groq quota for a live fictional letter. `npm run evaluate` always uses local Gemma for eight paired trials.
+- `npm run browser` drives installed Chrome with Playwright against the production review URL or APP_URL. Recording needs Playwright FFmpeg. `node scripts/check-ui.mjs` runs keyboard, simulated limit and replay checks.
+- Preserve evidence before running evaluation or browser scripts. They replace docs/m2/evaluation.json and corresponding files under output/playwright/m2. The ZIP includes selected frames and the complete recording.
+- [M2 report](docs/M2.md) · [Demo](docs/m2/demo.md) · [Transcript](docs/transcript.md) · [Credits](docs/credits.md) · [Design](DESIGN.md)
 
-Copy .env.example to .env.local if the latter does not exist. Set AI_PROVIDER to groq, GROQ_MODEL to the exact ID of a JSON-object-capable chat model available to your account and GROQ_API_KEY to your own key using a private editor. Restart Next.js. Never put the key in client code, NEXT_PUBLIC variables, chat, screenshots, commands or commits. With Groq enabled, the server sends the fictional letter and model outputs to Groq. The hosted path is unverified. Set the same private server variables on any future hosted deployment. Hosted servers cannot use your laptop’s loopback address.
-
-## Check the workshop
-
-- `npm test` runs the deterministic tests without live inference.
-- `npm run evaluate` performs five paired live trials, replacing docs/evaluation.json. Preserve the existing evidence first. It uses the process environment, not Next’s .env.local loader.
-- `npm run browser` drives installed Chrome with Playwright, using APP_URL or http://127.0.0.1:3196 by default. Set `$env:APP_URL='http://localhost:3000'` for the default Next port. It replaces the corresponding output/playwright captures. Browser checks require a live model. Only the connection failure check simulates an outage.
-- [Milestone report](docs/M1.md) · [Development transcript](docs/transcript.md) · [Credits](docs/credits.md) · [Design](DESIGN.md)
+The full repository retains M1 at m1-recovery and its original report under docs/M1.md.

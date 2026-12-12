@@ -54,6 +54,15 @@ function Postmark() {
     </svg>
   );
 }
+function Seal() {
+  return (
+    <span className="wax" aria-hidden="true">
+      <svg viewBox="0 0 48 48" width="42" fill="currentColor">
+        <path d="M24 4l2 5 5 1-4 3 1 5-4-3-4 3 1-5-4-3 5-1zM24 17l-9 10h4l-7 8h10v5h4v-5h10l-7-8h4Z" />
+      </svg>
+    </span>
+  );
+}
 const names = ["Jun", "Noor", "Bea"];
 const roles = { Bramble: "Practical", Merry: "Sentimental", Pip: "Chaotic" };
 const blank: Letter = { text: "", budget: "", currency: "USD" };
@@ -107,12 +116,13 @@ export default function Workshop() {
     const parsed = letter.safeParse(input);
     if (!parsed.success) {
       warn(
-        cents(input.budget) <= 0
-          ? "Enter a positive budget with up to two decimal places."
+        cents(input.budget) <= 0 || cents(input.budget) > 100_000_000
+          ? "Enter 0.01 to 1,000,000 using up to two decimal places and no commas."
           : "Write at least 8 characters about a fictional recipient. Keep it family-friendly and leave out contact details.",
       );
       return;
     }
+    if (job.current) return;
     const controller = new AbortController();
     job.current = controller;
     wait(true);
@@ -124,9 +134,23 @@ export default function Workshop() {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(parsed.data),
-        signal: controller.signal,
+        signal: AbortSignal.any([
+          controller.signal,
+          AbortSignal.timeout(115000),
+        ]),
       });
-      if (!res.ok || !res.body) throw Error();
+      if (controller.signal.aborted) return;
+      if (!res.ok) {
+        warn(
+          res.status === 429
+            ? "The post room is full. Wait a minute, then resend your letter."
+            : res.status === 503
+              ? "The workshop is offline. Keep your letter and try again shortly."
+              : "We couldn’t accept that letter. Check the details and try again.",
+        );
+        return;
+      }
+      if (!res.body) throw Error();
       const reader = res.body.pipeThrough(new TextDecoderStream()).getReader();
       let pending = "",
         done = false;
@@ -165,7 +189,7 @@ export default function Workshop() {
     }
   }
   const cost = (tag: Tag) =>
-    tag.stamp || "Est. " + money(cents(tag.price), input.currency);
+    cents(tag.price) > 0 ? "Est. " + money(cents(tag.price), tag.currency) : "";
   const next =
     step < tags.length - 1
       ? "Next gift"
@@ -186,10 +210,20 @@ export default function Workshop() {
           aria-hidden="true"
         >
           {(sealed ? ["Santa"] : elves).map((id) => (
-            <i className={id + (speaker === id ? " speaking" : "")} key={id} />
+            <i
+              className={
+                id +
+                (speaker === id
+                  ? " speaking"
+                  : note?.target === id
+                    ? " answering"
+                    : "")
+              }
+              key={id}
+            />
           ))}
         </div>
-        <article className={sent ? "sent" : ""}>
+        <article className={sent ? "sent " + (speaker || "") : ""}>
           <Postmark />
           <h2>Dear Santa,</h2>
           {!sent ? (
@@ -225,7 +259,7 @@ export default function Workshop() {
                 <input
                   id="amount"
                   inputMode="decimal"
-                  placeholder="25"
+                  placeholder="Amount"
                   maxLength={10}
                   value={input.budget}
                   onChange={(e) => set({ ...input, budget: e.target.value })}
@@ -247,7 +281,7 @@ export default function Workshop() {
                 </svg>
               </button>
               <div className="samples">
-                Try a letter{" "}
+                Example letters{" "}
                 {examples.map((ex, i) => (
                   <button
                     key={i}
@@ -264,12 +298,19 @@ export default function Workshop() {
             </form>
           ) : (
             <>
-              <div className="original" tabIndex={0}>
+              <div
+                className="original"
+                role="region"
+                aria-label="Your original letter"
+                tabIndex={0}
+              >
                 {split(input.text).map((s, i) => (
                   <mark
-                    key={i}
+                    key={step + "-" + i}
                     className={
-                      (sealed ? winner : target)?.clause === "L" + (i + 1)
+                      (
+                        note?.evidence || (sealed ? winner : target)?.evidence
+                      )?.startsWith("L" + (i + 1) + " ")
                         ? "lit"
                         : ""
                     }
@@ -279,6 +320,15 @@ export default function Workshop() {
                 ))}
               </div>
               <div className="limit">
+                <span>
+                  {sealed
+                    ? "Signed & sealed"
+                    : active
+                      ? "Gift " + (step + 1) + " of 3"
+                      : note
+                        ? "Exchange " + (step - 2) + " of 3"
+                        : "In the post"}
+                </span>
                 Budget · {money(cents(input.budget), input.currency)}{" "}
                 {input.currency}
               </div>
@@ -304,7 +354,7 @@ export default function Workshop() {
                       asked “{verdict.weighed}”
                     </p>
                     <div className="signature">
-                      Yours, Santa <span className="wax">N</span>
+                      Yours, Santa <Seal />
                     </div>
                   </div>
                 ) : active ? (
@@ -313,9 +363,27 @@ export default function Workshop() {
                       {active.id} · {roles[active.id]} elf
                     </small>
                     <h3>{active.gift}</h3>
-                    <strong className={active.stamp ? "stamp" : ""}>
-                      {cost(active)}
-                    </strong>
+                    <strong>{cost(active)}</strong>
+                    {active.stamp && (
+                      <div className="ledger">
+                        <b className="stamp">
+                          <small>Accountant</small>
+                          {active.stamp}
+                        </b>
+                      </div>
+                    )}
+                    <svg
+                      viewBox="0 0 86 68"
+                      className="thread"
+                      aria-hidden="true"
+                    >
+                      <path
+                        d="M78 60C67 64 8 63 11 29S57 8 38 27S3 13 7 2"
+                        fill="none"
+                        stroke="currentColor"
+                        strokeWidth="2.5"
+                      />
+                    </svg>
                     <p>{active.why}</p>
                   </div>
                 ) : note && target ? (
@@ -324,7 +392,7 @@ export default function Workshop() {
                       {note.speaker} on {note.target}’s gift
                     </small>
                     <h3>{target.gift}</h3>
-                    <p>“{note.question}”</p>
+                    <p className="question">“{note.question}”</p>
                     <p className="response">
                       <b>{note.target}</b> “{note.answer}”
                     </p>
@@ -346,13 +414,15 @@ export default function Workshop() {
                   )
                 )}
               </div>
-              {next ? (
+              {error ? null : next ? (
                 <button className="primary" onClick={() => turn(step + 1)}>
                   {next} →
                 </button>
               ) : step === 5 && verdict ? (
                 <button className="seal" onClick={() => turn(6)}>
-                  <span className="wax">N</span>Break Santa’s seal
+                  <span className="envelope" aria-hidden="true" />
+                  <Seal />
+                  Break Santa’s seal
                 </button>
               ) : sealed ? (
                 <button className="primary" onClick={() => edit(true)}>
@@ -360,6 +430,16 @@ export default function Workshop() {
                 </button>
               ) : null}
               <nav>
+                {error && !busy && (
+                  <button
+                    onClick={() => {
+                      edit();
+                      void submit();
+                    }}
+                  >
+                    Resend
+                  </button>
+                )}
                 {step > 0 && (
                   <button onClick={() => turn(step - 1)}>Back</button>
                 )}

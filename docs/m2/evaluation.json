@@ -1,0 +1,1546 @@
+[
+  {
+    "input": {
+      "text": "Jun sketches birds on the bus. She already has pencils. She loves sharing drawings with Grandma.",
+      "budget": "25",
+      "currency": "USD"
+    },
+    "mode": "workshop",
+    "calls": [
+      {
+        "evidence": "L1 Jun sketches birds on the bus.",
+        "gift": "Durable bus ticket holder",
+        "price": "5.50",
+        "currency": "USD",
+        "why": "Holds bus tickets neatly, simplifying carrying daily travel items."
+      },
+      {
+        "evidence": "L3 She loves sharing drawings with Grandma.",
+        "gift": "Illustrated memory of a bus ride",
+        "price": "12.50",
+        "currency": "USD",
+        "why": "This gift honors her love for sharing drawings with family."
+      },
+      {
+        "evidence": "L3 She loves sharing drawings with Grandma.",
+        "gift": "Storytelling Stones",
+        "price": "15.50",
+        "currency": "USD",
+        "why": "Create shared stories with Grandma using smooth stones and imagination."
+      },
+      {
+        "Bramble": {
+          "target": "Merry",
+          "gift": "Illustrated memory of a bus ride",
+          "evidence": "L3 She loves sharing drawings with Grandma.",
+          "question": "How will the memory of the bus ride help with sharing drawings?",
+          "answer": "She can use the memory to show Grandma her art."
+        },
+        "Merry": {
+          "target": "Pip",
+          "gift": "Storytelling Stones",
+          "evidence": "L3 She loves sharing drawings with Grandma.",
+          "question": "What stories will the stones tell about sharing drawings?",
+          "answer": "The stones will help tell stories about sharing art."
+        },
+        "Pip": {
+          "target": "Bramble",
+          "gift": "Durable bus ticket holder",
+          "evidence": "L1 Jun sketches birds on the bus.",
+          "question": "How will the ticket holder organize sketches of birds on the bus?",
+          "answer": "Place the sketches inside the holder for safekeeping."
+        }
+      },
+      {
+        "pick": "Merry",
+        "reason": "Jun loves sharing drawings with Grandma. This gift honors that special bond.",
+        "tradeoff": "The memory shows a moment. It is better than a simple ticket holder.",
+        "weighed": "How will the memory of the bus ride help with sharing drawings?"
+      }
+    ],
+    "ms": 73899,
+    "tags": [
+      {
+        "evidence": "L1 Jun sketches birds on the bus.",
+        "gift": "Durable bus ticket holder",
+        "price": "5.50",
+        "currency": "USD",
+        "why": "Holds bus tickets neatly, simplifying carrying daily travel items.",
+        "id": "Bramble",
+        "clause": "L1",
+        "stamp": ""
+      },
+      {
+        "evidence": "L3 She loves sharing drawings with Grandma.",
+        "gift": "Illustrated memory of a bus ride",
+        "price": "12.50",
+        "currency": "USD",
+        "why": "This gift honors her love for sharing drawings with family.",
+        "id": "Merry",
+        "clause": "L3",
+        "stamp": ""
+      },
+      {
+        "evidence": "L3 She loves sharing drawings with Grandma.",
+        "gift": "Storytelling Stones",
+        "price": "15.50",
+        "currency": "USD",
+        "why": "Create shared stories with Grandma using smooth stones and imagination.",
+        "id": "Pip",
+        "clause": "L3",
+        "stamp": ""
+      }
+    ],
+    "notes": [
+      {
+        "speaker": "Bramble",
+        "target": "Merry",
+        "gift": "Illustrated memory of a bus ride",
+        "evidence": "L3 She loves sharing drawings with Grandma.",
+        "question": "How will the memory of the bus ride help with sharing drawings?",
+        "answer": "She can use the memory to show Grandma her art."
+      },
+      {
+        "speaker": "Merry",
+        "target": "Pip",
+        "gift": "Storytelling Stones",
+        "evidence": "L3 She loves sharing drawings with Grandma.",
+        "question": "What stories will the stones tell about sharing drawings?",
+        "answer": "The stones will help tell stories about sharing art."
+      },
+      {
+        "speaker": "Pip",
+        "target": "Bramble",
+        "gift": "Durable bus ticket holder",
+        "evidence": "L1 Jun sketches birds on the bus.",
+        "question": "How will the ticket holder organize sketches of birds on the bus?",
+        "answer": "Place the sketches inside the holder for safekeeping."
+      }
+    ],
+    "verdict": {
+      "pick": "Merry",
+      "reason": "Jun loves sharing drawings with Grandma. This gift honors that special bond.",
+      "tradeoff": "The memory shows a moment. It is better than a simple ticket holder.",
+      "weighed": "How will the memory of the bus ride help with sharing drawings?"
+    }
+  },
+  {
+    "input": {
+      "text": "Jun sketches birds on the bus. She already has pencils. She loves sharing drawings with Grandma.",
+      "budget": "25",
+      "currency": "USD"
+    },
+    "mode": "baseline",
+    "calls": [
+      {
+        "gifts": [
+          {
+            "evidence": "L1 Jun sketches birds on the bus.",
+            "gift": "Bird Watching Book",
+            "price": "5.50",
+            "currency": "USD",
+            "why": "To encourage more nature observation and sketching fun."
+          },
+          {
+            "evidence": "L3 She loves sharing drawings with Grandma.",
+            "gift": "Art Supplies Set",
+            "price": "12.75",
+            "currency": "USD",
+            "why": "To facilitate more creative sharing with family members."
+          },
+          {
+            "evidence": "L2 She already has pencils.",
+            "gift": "Watercolor Set",
+            "price": "18.00",
+            "currency": "USD",
+            "why": "A new medium for beautiful and colorful art projects."
+          }
+        ]
+      }
+    ],
+    "ms": 31132,
+    "tags": [
+      {
+        "evidence": "L1 Jun sketches birds on the bus.",
+        "gift": "Bird Watching Book",
+        "price": "5.50",
+        "currency": "USD",
+        "why": "To encourage more nature observation and sketching fun.",
+        "id": "Bramble",
+        "clause": "L1",
+        "stamp": ""
+      },
+      {
+        "evidence": "L3 She loves sharing drawings with Grandma.",
+        "gift": "Art Supplies Set",
+        "price": "12.75",
+        "currency": "USD",
+        "why": "To facilitate more creative sharing with family members.",
+        "id": "Merry",
+        "clause": "L3",
+        "stamp": ""
+      },
+      {
+        "evidence": "L2 She already has pencils.",
+        "gift": "Watercolor Set",
+        "price": "18.00",
+        "currency": "USD",
+        "why": "A new medium for beautiful and colorful art projects.",
+        "id": "Pip",
+        "clause": "L2",
+        "stamp": ""
+      }
+    ]
+  },
+  {
+    "input": {
+      "text": "Noor loves stargazing and family stories. His room is tiny. No screens, please.",
+      "budget": "900",
+      "currency": "INR"
+    },
+    "mode": "workshop",
+    "calls": [
+      {
+        "evidence": "L1 Noor loves stargazing and family stories.",
+        "gift": "Night Sky Storytelling Kit",
+        "price": "350",
+        "currency": "INR",
+        "why": "Create cozy family stargazing sessions with a unique storytelling experience."
+      },
+      {
+        "evidence": "L1 Noor loves stargazing and family stories.",
+        "gift": "Durable stargazing guide book",
+        "price": "350",
+        "currency": "INR",
+        "why": "Helps Noor enjoy family stargazing stories more easily."
+      },
+      {
+        "evidence": "L1 Noor loves stargazing and family stories.",
+        "gift": "Illustrated star map of a family constellation",
+        "price": "350",
+        "currency": "INR",
+        "why": "It captures a special moment for stargazing and family memories."
+      },
+      {
+        "Bramble": {
+          "target": "Merry",
+          "gift": "Illustrated star map of a family constellation",
+          "evidence": "L1 Noor loves stargazing and family stories.",
+          "question": "How will the star map fit in Noor's tiny room?",
+          "answer": "It folds up small enough for his bedside table."
+        },
+        "Merry": {
+          "target": "Pip",
+          "gift": "Night Sky Storytelling Kit",
+          "evidence": "L1 Noor loves stargazing and family stories.",
+          "question": "What story will you tell with the storytelling kit?",
+          "answer": "We can use it for our family constellation tales."
+        },
+        "Pip": {
+          "target": "Bramble",
+          "gift": "Durable stargazing guide book",
+          "evidence": "L1 Noor loves stargazing and family stories.",
+          "question": "How will the guide book help Noor with stargazing?",
+          "answer": "He can use it during family story time."
+        }
+      },
+      {
+        "pick": "Merry",
+        "reason": "The star map captures family memories for stargazing. It is a beautiful gift for Noor.",
+        "tradeoff": "It is better than a guide book because it is more visual.",
+        "weighed": "How will the star map fit in Noor's tiny room?"
+      }
+    ],
+    "ms": 78209,
+    "tags": [
+      {
+        "evidence": "L1 Noor loves stargazing and family stories.",
+        "gift": "Durable stargazing guide book",
+        "price": "350",
+        "currency": "INR",
+        "why": "Helps Noor enjoy family stargazing stories more easily.",
+        "id": "Bramble",
+        "clause": "L1",
+        "stamp": ""
+      },
+      {
+        "evidence": "L1 Noor loves stargazing and family stories.",
+        "gift": "Illustrated star map of a family constellation",
+        "price": "350",
+        "currency": "INR",
+        "why": "It captures a special moment for stargazing and family memories.",
+        "id": "Merry",
+        "clause": "L1",
+        "stamp": ""
+      },
+      {
+        "evidence": "L1 Noor loves stargazing and family stories.",
+        "gift": "Night Sky Storytelling Kit",
+        "price": "350",
+        "currency": "INR",
+        "why": "Create cozy family stargazing sessions with a unique storytelling experience.",
+        "id": "Pip",
+        "clause": "L1",
+        "stamp": ""
+      }
+    ],
+    "notes": [
+      {
+        "speaker": "Bramble",
+        "target": "Merry",
+        "gift": "Illustrated star map of a family constellation",
+        "evidence": "L1 Noor loves stargazing and family stories.",
+        "question": "How will the star map fit in Noor's tiny room?",
+        "answer": "It folds up small enough for his bedside table."
+      },
+      {
+        "speaker": "Merry",
+        "target": "Pip",
+        "gift": "Night Sky Storytelling Kit",
+        "evidence": "L1 Noor loves stargazing and family stories.",
+        "question": "What story will you tell with the storytelling kit?",
+        "answer": "We can use it for our family constellation tales."
+      },
+      {
+        "speaker": "Pip",
+        "target": "Bramble",
+        "gift": "Durable stargazing guide book",
+        "evidence": "L1 Noor loves stargazing and family stories.",
+        "question": "How will the guide book help Noor with stargazing?",
+        "answer": "He can use it during family story time."
+      }
+    ],
+    "verdict": {
+      "pick": "Merry",
+      "reason": "The star map captures family memories for stargazing. It is a beautiful gift for Noor.",
+      "tradeoff": "It is better than a guide book because it is more visual.",
+      "weighed": "How will the star map fit in Noor's tiny room?"
+    }
+  },
+  {
+    "input": {
+      "text": "Noor loves stargazing and family stories. His room is tiny. No screens, please.",
+      "budget": "900",
+      "currency": "INR"
+    },
+    "mode": "baseline",
+    "calls": [
+      {
+        "gifts": [
+          {
+            "evidence": "L1 Noor loves stargazing and family stories.",
+            "gift": "Star gazing book",
+            "price": "250",
+            "currency": "INR",
+            "why": "A book about the stars fits her love for stargazing and stories."
+          },
+          {
+            "evidence": "L2 His room is tiny.",
+            "gift": "Small telescope",
+            "price": "450",
+            "currency": "INR",
+            "why": "A small telescope is perfect for a small room and stargazing."
+          },
+          {
+            "evidence": "L3 No screens, please.",
+            "gift": "Stargazing nightlight",
+            "price": "150",
+            "currency": "INR",
+            "why": "A gentle nightlight supports stargazing without screens."
+          }
+        ]
+      }
+    ],
+    "ms": 23646,
+    "tags": [
+      {
+        "evidence": "L1 Noor loves stargazing and family stories.",
+        "gift": "Star gazing book",
+        "price": "250",
+        "currency": "INR",
+        "why": "A book about the stars fits her love for stargazing and stories.",
+        "id": "Bramble",
+        "clause": "L1",
+        "stamp": ""
+      },
+      {
+        "evidence": "L2 His room is tiny.",
+        "gift": "Small telescope",
+        "price": "450",
+        "currency": "INR",
+        "why": "A small telescope is perfect for a small room and stargazing.",
+        "id": "Merry",
+        "clause": "L2",
+        "stamp": ""
+      },
+      {
+        "evidence": "L3 No screens, please.",
+        "gift": "Stargazing nightlight",
+        "price": "150",
+        "currency": "INR",
+        "why": "A gentle nightlight supports stargazing without screens.",
+        "id": "Pip",
+        "clause": "L3",
+        "stamp": ""
+      }
+    ]
+  },
+  {
+    "input": {
+      "text": "Bea bakes bread with her dad. She loves silly surprises but hates clutter.",
+      "budget": "12",
+      "currency": "GBP"
+    },
+    "mode": "workshop",
+    "calls": [
+      {
+        "evidence": "L1 Bea bakes bread with her dad.",
+        "gift": "Illustrated recipe card",
+        "price": "5.50",
+        "currency": "GBP",
+        "why": "Keepsake of baking memories; fits her love for shared moments."
+      },
+      {
+        "evidence": "L1 Bea bakes bread with her dad.",
+        "gift": "Durable rolling pin",
+        "price": "5.50",
+        "currency": "GBP",
+        "why": "Simplifies rolling dough for baking tasks easily."
+      },
+      {
+        "evidence": "L1 Bea bakes bread with her dad.",
+        "gift": "Silly Sock Puppet Show",
+        "price": "5.50",
+        "currency": "GBP",
+        "why": "A fun, hands-on activity suits her love for silly surprises."
+      },
+      {
+        "Bramble": {
+          "target": "Merry",
+          "gift": "Illustrated recipe card",
+          "evidence": "L1 Bea bakes bread with her dad.",
+          "question": "How will the recipe card help Bea bake bread with her dad?",
+          "answer": "She can use it for her next bread-making session."
+        },
+        "Merry": {
+          "target": "Pip",
+          "gift": "Silly Sock Puppet Show",
+          "evidence": "L2 She loves silly surprises but hates clutter.",
+          "question": "What silly surprise will the puppet show offer Pip?",
+          "answer": "Pip can show it to everyone for a fun moment."
+        },
+        "Pip": {
+          "target": "Bramble",
+          "gift": "Durable rolling pin",
+          "evidence": "L2 She loves silly surprises but hates clutter.",
+          "question": "How will the rolling pin help Bea with her baking routine?",
+          "answer": "Bea can use it for rolling dough easily now."
+        }
+      },
+      {
+        "pick": "Bramble",
+        "reason": "The rolling pin directly helps with the baking task. It simplifies rolling dough for baking easily.",
+        "tradeoff": "It is better than the recipe card because it aids the physical act of baking.",
+        "weighed": "How will the rolling pin help Bea with her baking routine?"
+      }
+    ],
+    "ms": 63885,
+    "tags": [
+      {
+        "evidence": "L1 Bea bakes bread with her dad.",
+        "gift": "Durable rolling pin",
+        "price": "5.50",
+        "currency": "GBP",
+        "why": "Simplifies rolling dough for baking tasks easily.",
+        "id": "Bramble",
+        "clause": "L1",
+        "stamp": ""
+      },
+      {
+        "evidence": "L1 Bea bakes bread with her dad.",
+        "gift": "Illustrated recipe card",
+        "price": "5.50",
+        "currency": "GBP",
+        "why": "Keepsake of baking memories; fits her love for shared moments.",
+        "id": "Merry",
+        "clause": "L1",
+        "stamp": ""
+      },
+      {
+        "evidence": "L1 Bea bakes bread with her dad.",
+        "gift": "Silly Sock Puppet Show",
+        "price": "5.50",
+        "currency": "GBP",
+        "why": "A fun, hands-on activity suits her love for silly surprises.",
+        "id": "Pip",
+        "clause": "L1",
+        "stamp": ""
+      }
+    ],
+    "notes": [
+      {
+        "speaker": "Bramble",
+        "target": "Merry",
+        "gift": "Illustrated recipe card",
+        "evidence": "L1 Bea bakes bread with her dad.",
+        "question": "How will the recipe card help Bea bake bread with her dad?",
+        "answer": "She can use it for her next bread-making session."
+      },
+      {
+        "speaker": "Merry",
+        "target": "Pip",
+        "gift": "Silly Sock Puppet Show",
+        "evidence": "L2 She loves silly surprises but hates clutter.",
+        "question": "What silly surprise will the puppet show offer Pip?",
+        "answer": "Pip can show it to everyone for a fun moment."
+      },
+      {
+        "speaker": "Pip",
+        "target": "Bramble",
+        "gift": "Durable rolling pin",
+        "evidence": "L2 She loves silly surprises but hates clutter.",
+        "question": "How will the rolling pin help Bea with her baking routine?",
+        "answer": "Bea can use it for rolling dough easily now."
+      }
+    ],
+    "verdict": {
+      "pick": "Bramble",
+      "reason": "The rolling pin directly helps with the baking task. It simplifies rolling dough for baking easily.",
+      "tradeoff": "It is better than the recipe card because it aids the physical act of baking.",
+      "weighed": "How will the rolling pin help Bea with her baking routine?"
+    }
+  },
+  {
+    "input": {
+      "text": "Bea bakes bread with her dad. She loves silly surprises but hates clutter.",
+      "budget": "12",
+      "currency": "GBP"
+    },
+    "mode": "baseline",
+    "calls": [
+      {
+        "gifts": [
+          {
+            "evidence": "L1 Bea bakes bread with her dad.",
+            "gift": "Flour and Sugar Mix",
+            "price": "2.50",
+            "currency": "GBP",
+            "why": "For baking fun with her dad, perfect for a sweet treat."
+          },
+          {
+            "evidence": "L2 She loves silly surprises but hates clutter.",
+            "gift": "Silly Socks",
+            "price": "5.00",
+            "currency": "GBP",
+            "why": "Silly socks are a fun, small surprise she will enjoy."
+          },
+          {
+            "evidence": "L1 Bea bakes bread with her dad.",
+            "gift": "Apron",
+            "price": "6.50",
+            "currency": "GBP",
+            "why": "A cute apron for her to wear while baking with her dad."
+          }
+        ]
+      }
+    ],
+    "ms": 18533,
+    "tags": [
+      {
+        "evidence": "L1 Bea bakes bread with her dad.",
+        "gift": "Flour and Sugar Mix",
+        "price": "2.50",
+        "currency": "GBP",
+        "why": "For baking fun with her dad, perfect for a sweet treat.",
+        "id": "Bramble",
+        "clause": "L1",
+        "stamp": ""
+      },
+      {
+        "evidence": "L2 She loves silly surprises but hates clutter.",
+        "gift": "Silly Socks",
+        "price": "5.00",
+        "currency": "GBP",
+        "why": "Silly socks are a fun, small surprise she will enjoy.",
+        "id": "Merry",
+        "clause": "L2",
+        "stamp": ""
+      },
+      {
+        "evidence": "L1 Bea bakes bread with her dad.",
+        "gift": "Apron",
+        "price": "6.50",
+        "currency": "GBP",
+        "why": "A cute apron for her to wear while baking with her dad.",
+        "id": "Pip",
+        "clause": "L1",
+        "stamp": ""
+      }
+    ]
+  },
+  {
+    "input": {
+      "text": "Max plays chess outdoors. He already owns a chess set. He likes photography.",
+      "currency": "USD",
+      "budget": "350"
+    },
+    "mode": "workshop",
+    "calls": [
+      {
+        "evidence": "L1 Max plays chess outdoors.",
+        "gift": "Durable outdoor chess board mat",
+        "price": "25.50",
+        "currency": "USD",
+        "why": "Simplifies outdoor setup; keeps game surface clean and protected."
+      },
+      {
+        "evidence": "L1 Max plays chess outdoors.",
+        "gift": "Outdoor Chess Story",
+        "price": "45.50",
+        "currency": "USD",
+        "why": "This activity connects his outdoor chess with a creative storytelling session."
+      },
+      {
+        "evidence": "L1 Max plays chess outdoors.",
+        "gift": "Custom illustrated map of his favorite outdoor chess spot.",
+        "price": "45.50",
+        "currency": "USD",
+        "why": "It captures a special outdoor moment related to his hobby."
+      },
+      {
+        "Bramble": {
+          "target": "Merry",
+          "gift": "Custom illustrated map of his favorite outdoor chess spot.",
+          "evidence": "L1 Max plays chess outdoors.",
+          "question": "Does the map show where Max plays chess outdoors?",
+          "answer": "It shows the exact spot where Max plays chess outdoors."
+        },
+        "Merry": {
+          "target": "Pip",
+          "gift": "Outdoor Chess Story",
+          "evidence": "L2 He already owns a chess set.",
+          "question": "How does the story relate to his chess set?",
+          "answer": "The story uses his existing chess set as the main characters."
+        },
+        "Pip": {
+          "target": "Bramble",
+          "gift": "Durable outdoor chess board mat",
+          "evidence": "L3 He likes photography.",
+          "question": "Can the mat help with his photography setup?",
+          "answer": "The mat provides a clean surface for his photography session."
+        }
+      },
+      {
+        "pick": "Merry",
+        "reason": "This map shows Max's favorite outdoor chess spot. It directly relates to his outdoor hobby.",
+        "tradeoff": "It is better than the story because the map is more visual for his outdoor play.",
+        "weighed": "Does the map show where Max plays chess outdoors?"
+      }
+    ],
+    "ms": 41457,
+    "tags": [
+      {
+        "evidence": "L1 Max plays chess outdoors.",
+        "gift": "Durable outdoor chess board mat",
+        "price": "25.50",
+        "currency": "USD",
+        "why": "Simplifies outdoor setup; keeps game surface clean and protected.",
+        "id": "Bramble",
+        "clause": "L1",
+        "stamp": "Already owned"
+      },
+      {
+        "evidence": "L1 Max plays chess outdoors.",
+        "gift": "Custom illustrated map of his favorite outdoor chess spot.",
+        "price": "45.50",
+        "currency": "USD",
+        "why": "It captures a special outdoor moment related to his hobby.",
+        "id": "Merry",
+        "clause": "L1",
+        "stamp": ""
+      },
+      {
+        "evidence": "L1 Max plays chess outdoors.",
+        "gift": "Outdoor Chess Story",
+        "price": "45.50",
+        "currency": "USD",
+        "why": "This activity connects his outdoor chess with a creative storytelling session.",
+        "id": "Pip",
+        "clause": "L1",
+        "stamp": ""
+      }
+    ],
+    "notes": [
+      {
+        "speaker": "Bramble",
+        "target": "Merry",
+        "gift": "Custom illustrated map of his favorite outdoor chess spot.",
+        "evidence": "L1 Max plays chess outdoors.",
+        "question": "Does the map show where Max plays chess outdoors?",
+        "answer": "It shows the exact spot where Max plays chess outdoors."
+      },
+      {
+        "speaker": "Merry",
+        "target": "Pip",
+        "gift": "Outdoor Chess Story",
+        "evidence": "L2 He already owns a chess set.",
+        "question": "How does the story relate to his chess set?",
+        "answer": "The story uses his existing chess set as the main characters."
+      },
+      {
+        "speaker": "Pip",
+        "target": "Bramble",
+        "gift": "Durable outdoor chess board mat",
+        "evidence": "L3 He likes photography.",
+        "question": "Can the mat help with his photography setup?",
+        "answer": "The mat provides a clean surface for his photography session."
+      }
+    ],
+    "verdict": {
+      "pick": "Merry",
+      "reason": "This map shows Max's favorite outdoor chess spot. It directly relates to his outdoor hobby.",
+      "tradeoff": "It is better than the story because the map is more visual for his outdoor play.",
+      "weighed": "Does the map show where Max plays chess outdoors?"
+    }
+  },
+  {
+    "input": {
+      "text": "Max plays chess outdoors. He already owns a chess set. He likes photography.",
+      "currency": "USD",
+      "budget": "350"
+    },
+    "mode": "baseline",
+    "calls": [
+      {
+        "gifts": [
+          {
+            "evidence": "L1 Max plays chess outdoors.",
+            "gift": "Outdoor Chess Set",
+            "price": "45.50",
+            "currency": "USD",
+            "why": "Great for outdoor fun and enjoying games outside."
+          },
+          {
+            "evidence": "L2 He already owns a chess set.",
+            "gift": "Chess Book",
+            "price": "22.99",
+            "currency": "USD",
+            "why": "A new book to expand his chess knowledge."
+          },
+          {
+            "evidence": "L3 He likes photography.",
+            "gift": "Camera Lens Sticker",
+            "price": "15.00",
+            "currency": "USD",
+            "why": "Fun photo-related item for his hobbies."
+          }
+        ]
+      }
+    ],
+    "ms": 3109,
+    "tags": [
+      {
+        "evidence": "L1 Max plays chess outdoors.",
+        "gift": "Outdoor Chess Set",
+        "price": "45.50",
+        "currency": "USD",
+        "why": "Great for outdoor fun and enjoying games outside.",
+        "id": "Bramble",
+        "clause": "L1",
+        "stamp": "Already owned"
+      },
+      {
+        "evidence": "L2 He already owns a chess set.",
+        "gift": "Chess Book",
+        "price": "22.99",
+        "currency": "USD",
+        "why": "A new book to expand his chess knowledge.",
+        "id": "Merry",
+        "clause": "L2",
+        "stamp": ""
+      },
+      {
+        "evidence": "L3 He likes photography.",
+        "gift": "Camera Lens Sticker",
+        "price": "15.00",
+        "currency": "USD",
+        "why": "Fun photo-related item for his hobbies.",
+        "id": "Pip",
+        "clause": "L3",
+        "stamp": ""
+      }
+    ]
+  },
+  {
+    "input": {
+      "text": "Ivy loves puzzles and dinosaurs. No sweets.",
+      "budget": "4",
+      "currency": "USD"
+    },
+    "mode": "workshop",
+    "calls": [
+      {
+        "evidence": "L1 Ivy loves puzzles and dinosaurs.",
+        "gift": "Durable dinosaur-themed pencil case",
+        "price": "2.50",
+        "currency": "USD",
+        "why": "It simplifies carrying school supplies for Ivy daily tasks."
+      },
+      {
+        "evidence": "L1 Ivy loves puzzles and dinosaurs.",
+        "gift": "Dino Dig Adventure",
+        "price": "2.50",
+        "currency": "USD",
+        "why": "This activity sparks imagination, fitting Ivy's love for dinosaurs and puzzles."
+      },
+      {
+        "evidence": "L1 Ivy loves puzzles and dinosaurs.",
+        "gift": "Dinosaur footprint print",
+        "price": "1.50",
+        "currency": "USD",
+        "why": "This keepsake celebrates Ivy's love for dinosaurs and puzzles."
+      },
+      {
+        "Bramble": {
+          "target": "Merry",
+          "gift": "Dinosaur footprint print",
+          "evidence": "L1 Ivy loves puzzles and dinosaurs.",
+          "question": "How will the footprint print fit Ivy's puzzle routine?",
+          "answer": "Place the print inside a small box for easy viewing."
+        },
+        "Merry": {
+          "target": "Pip",
+          "gift": "Dino Dig Adventure",
+          "evidence": "L1 Ivy loves puzzles and dinosaurs.",
+          "question": "What shared moment does the adventure offer Ivy's dinosaur passion?",
+          "answer": "Read the adventure together while looking at the print."
+        },
+        "Pip": {
+          "target": "Bramble",
+          "gift": "Durable dinosaur-themed pencil case",
+          "evidence": "L1 Ivy loves puzzles and dinosaurs.",
+          "question": "How can the pencil case help Ivy with her dinosaur collection?",
+          "answer": "Use the case to organize small dinosaur toys neatly now."
+        }
+      },
+      {
+        "pick": "Merry",
+        "reason": "The footprint print directly connects to Ivy's love for puzzles.",
+        "tradeoff": "The footprint print is more personal than the activity.",
+        "weighed": "How will the footprint print fit Ivy's puzzle routine?"
+      }
+    ],
+    "ms": 52811,
+    "tags": [
+      {
+        "evidence": "L1 Ivy loves puzzles and dinosaurs.",
+        "gift": "Durable dinosaur-themed pencil case",
+        "price": "2.50",
+        "currency": "USD",
+        "why": "It simplifies carrying school supplies for Ivy daily tasks.",
+        "id": "Bramble",
+        "clause": "L1",
+        "stamp": ""
+      },
+      {
+        "evidence": "L1 Ivy loves puzzles and dinosaurs.",
+        "gift": "Dinosaur footprint print",
+        "price": "1.50",
+        "currency": "USD",
+        "why": "This keepsake celebrates Ivy's love for dinosaurs and puzzles.",
+        "id": "Merry",
+        "clause": "L1",
+        "stamp": ""
+      },
+      {
+        "evidence": "L1 Ivy loves puzzles and dinosaurs.",
+        "gift": "Dino Dig Adventure",
+        "price": "2.50",
+        "currency": "USD",
+        "why": "This activity sparks imagination, fitting Ivy's love for dinosaurs and puzzles.",
+        "id": "Pip",
+        "clause": "L1",
+        "stamp": ""
+      }
+    ],
+    "notes": [
+      {
+        "speaker": "Bramble",
+        "target": "Merry",
+        "gift": "Dinosaur footprint print",
+        "evidence": "L1 Ivy loves puzzles and dinosaurs.",
+        "question": "How will the footprint print fit Ivy's puzzle routine?",
+        "answer": "Place the print inside a small box for easy viewing."
+      },
+      {
+        "speaker": "Merry",
+        "target": "Pip",
+        "gift": "Dino Dig Adventure",
+        "evidence": "L1 Ivy loves puzzles and dinosaurs.",
+        "question": "What shared moment does the adventure offer Ivy's dinosaur passion?",
+        "answer": "Read the adventure together while looking at the print."
+      },
+      {
+        "speaker": "Pip",
+        "target": "Bramble",
+        "gift": "Durable dinosaur-themed pencil case",
+        "evidence": "L1 Ivy loves puzzles and dinosaurs.",
+        "question": "How can the pencil case help Ivy with her dinosaur collection?",
+        "answer": "Use the case to organize small dinosaur toys neatly now."
+      }
+    ],
+    "verdict": {
+      "pick": "Merry",
+      "reason": "The footprint print directly connects to Ivy's love for puzzles.",
+      "tradeoff": "The footprint print is more personal than the activity.",
+      "weighed": "How will the footprint print fit Ivy's puzzle routine?"
+    }
+  },
+  {
+    "input": {
+      "text": "Ivy loves puzzles and dinosaurs. No sweets.",
+      "budget": "4",
+      "currency": "USD"
+    },
+    "mode": "baseline",
+    "calls": [
+      {
+        "gifts": [
+          {
+            "evidence": "L1 Ivy loves puzzles and dinosaurs.",
+            "gift": "Dinosaur puzzle",
+            "price": "1.50",
+            "currency": "USD",
+            "why": "A puzzle fits Ivy's love for dinosaurs perfectly."
+          },
+          {
+            "evidence": "L1 Ivy loves puzzles and dinosaurs.",
+            "gift": "Dinosaur toy",
+            "price": "2.75",
+            "currency": "USD",
+            "why": "A toy appeals to her interest in dinosaurs."
+          },
+          {
+            "evidence": "L1 Ivy loves puzzles and dinosaurs.",
+            "gift": "Dinosaur book",
+            "price": "3.00",
+            "currency": "USD",
+            "why": "A book expands her knowledge about dinosaurs."
+          }
+        ]
+      }
+    ],
+    "ms": 20564,
+    "tags": [
+      {
+        "evidence": "L1 Ivy loves puzzles and dinosaurs.",
+        "gift": "Dinosaur puzzle",
+        "price": "1.50",
+        "currency": "USD",
+        "why": "A puzzle fits Ivy's love for dinosaurs perfectly.",
+        "id": "Bramble",
+        "clause": "L1",
+        "stamp": ""
+      },
+      {
+        "evidence": "L1 Ivy loves puzzles and dinosaurs.",
+        "gift": "Dinosaur toy",
+        "price": "2.75",
+        "currency": "USD",
+        "why": "A toy appeals to her interest in dinosaurs.",
+        "id": "Merry",
+        "clause": "L1",
+        "stamp": ""
+      },
+      {
+        "evidence": "L1 Ivy loves puzzles and dinosaurs.",
+        "gift": "Dinosaur book",
+        "price": "3.00",
+        "currency": "USD",
+        "why": "A book expands her knowledge about dinosaurs.",
+        "id": "Pip",
+        "clause": "L1",
+        "stamp": ""
+      }
+    ]
+  },
+  {
+    "input": {
+      "text": "Kit collects smooth stones on beach walks. The whole gift must fit in a coat pocket. Avoid plastic.",
+      "budget": "18",
+      "currency": "EUR"
+    },
+    "mode": "workshop",
+    "calls": [
+      {
+        "evidence": "L2 The whole gift must fit in a coat pocket.",
+        "gift": "Durable canvas pouch",
+        "price": "12.50",
+        "currency": "EUR",
+        "why": "Simplifies carrying smooth stones for beach walks comfortably."
+      },
+      {
+        "evidence": "L1 Kit collects smooth stones on beach walks.",
+        "gift": "Handwritten memory of a favorite beach moment.",
+        "price": "5.50",
+        "currency": "EUR",
+        "why": "Keepsake of a special memory. It fits well in a coat pocket."
+      },
+      {
+        "evidence": "L2 The whole gift must fit in a coat pocket.",
+        "gift": "Pocket Adventure Map",
+        "price": "5.50",
+        "currency": "EUR",
+        "why": "Activity fits pocket; surprise first move is a map discovery."
+      },
+      {
+        "Bramble": {
+          "target": "Merry",
+          "gift": "Handwritten memory of a favorite beach moment.",
+          "evidence": "L2 The whole gift must fit in a coat pocket.",
+          "question": "Does the memory fit in a coat pocket?",
+          "answer": "The note is small enough for a coat pocket."
+        },
+        "Merry": {
+          "target": "Pip",
+          "gift": "Pocket Adventure Map",
+          "evidence": "L1 Kit collects smooth stones on beach walks.",
+          "question": "Can the map guide the stone collection?",
+          "answer": "The map shows where to find the stones."
+        },
+        "Pip": {
+          "target": "Bramble",
+          "gift": "Durable canvas pouch",
+          "evidence": "L3 Avoid plastic.",
+          "question": "Can the pouch hold the stones without plastic?",
+          "answer": "The pouch holds the stones safely without plastic."
+        }
+      },
+      {
+        "pick": "Bramble",
+        "reason": "The pouch fits the stones in a coat pocket. It avoids plastic as requested.",
+        "tradeoff": "The pouch is better than a map for carrying stones.",
+        "weighed": "Can the pouch hold the stones without plastic?"
+      }
+    ],
+    "ms": 70736,
+    "tags": [
+      {
+        "evidence": "L2 The whole gift must fit in a coat pocket.",
+        "gift": "Durable canvas pouch",
+        "price": "12.50",
+        "currency": "EUR",
+        "why": "Simplifies carrying smooth stones for beach walks comfortably.",
+        "id": "Bramble",
+        "clause": "L2",
+        "stamp": ""
+      },
+      {
+        "evidence": "L1 Kit collects smooth stones on beach walks.",
+        "gift": "Handwritten memory of a favorite beach moment.",
+        "price": "5.50",
+        "currency": "EUR",
+        "why": "Keepsake of a special memory. It fits well in a coat pocket.",
+        "id": "Merry",
+        "clause": "L1",
+        "stamp": ""
+      },
+      {
+        "evidence": "L2 The whole gift must fit in a coat pocket.",
+        "gift": "Pocket Adventure Map",
+        "price": "5.50",
+        "currency": "EUR",
+        "why": "Activity fits pocket; surprise first move is a map discovery.",
+        "id": "Pip",
+        "clause": "L2",
+        "stamp": ""
+      }
+    ],
+    "notes": [
+      {
+        "speaker": "Bramble",
+        "target": "Merry",
+        "gift": "Handwritten memory of a favorite beach moment.",
+        "evidence": "L2 The whole gift must fit in a coat pocket.",
+        "question": "Does the memory fit in a coat pocket?",
+        "answer": "The note is small enough for a coat pocket."
+      },
+      {
+        "speaker": "Merry",
+        "target": "Pip",
+        "gift": "Pocket Adventure Map",
+        "evidence": "L1 Kit collects smooth stones on beach walks.",
+        "question": "Can the map guide the stone collection?",
+        "answer": "The map shows where to find the stones."
+      },
+      {
+        "speaker": "Pip",
+        "target": "Bramble",
+        "gift": "Durable canvas pouch",
+        "evidence": "L3 Avoid plastic.",
+        "question": "Can the pouch hold the stones without plastic?",
+        "answer": "The pouch holds the stones safely without plastic."
+      }
+    ],
+    "verdict": {
+      "pick": "Bramble",
+      "reason": "The pouch fits the stones in a coat pocket. It avoids plastic as requested.",
+      "tradeoff": "The pouch is better than a map for carrying stones.",
+      "weighed": "Can the pouch hold the stones without plastic?"
+    }
+  },
+  {
+    "input": {
+      "text": "Kit collects smooth stones on beach walks. The whole gift must fit in a coat pocket. Avoid plastic.",
+      "budget": "18",
+      "currency": "EUR"
+    },
+    "mode": "baseline",
+    "calls": [
+      {
+        "gifts": [
+          {
+            "evidence": "L1 Kit collects smooth stones on beach walks.",
+            "gift": "Smooth Stone Collection Bag",
+            "price": "5.50",
+            "currency": "EUR",
+            "why": "A nice bag for collecting nature's smooth stones."
+          },
+          {
+            "evidence": "L2 The whole gift must fit in a coat pocket.",
+            "gift": "Pocket Sized Nature Sketchbook",
+            "price": "8.99",
+            "currency": "EUR",
+            "why": "Small enough for easy carrying in a coat pocket."
+          },
+          {
+            "evidence": "L3 Avoid plastic.",
+            "gift": "Wooden Berry Basket",
+            "price": "12.50",
+            "currency": "EUR",
+            "why": "Made from natural wood, avoiding all plastic materials."
+          }
+        ]
+      }
+    ],
+    "ms": 40955,
+    "tags": [
+      {
+        "evidence": "L1 Kit collects smooth stones on beach walks.",
+        "gift": "Smooth Stone Collection Bag",
+        "price": "5.50",
+        "currency": "EUR",
+        "why": "A nice bag for collecting nature's smooth stones.",
+        "id": "Bramble",
+        "clause": "L1",
+        "stamp": ""
+      },
+      {
+        "evidence": "L2 The whole gift must fit in a coat pocket.",
+        "gift": "Pocket Sized Nature Sketchbook",
+        "price": "8.99",
+        "currency": "EUR",
+        "why": "Small enough for easy carrying in a coat pocket.",
+        "id": "Merry",
+        "clause": "L2",
+        "stamp": ""
+      },
+      {
+        "evidence": "L3 Avoid plastic.",
+        "gift": "Wooden Berry Basket",
+        "price": "12.50",
+        "currency": "EUR",
+        "why": "Made from natural wood, avoiding all plastic materials.",
+        "id": "Pip",
+        "clause": "L3",
+        "stamp": ""
+      }
+    ]
+  },
+  {
+    "input": {
+      "text": "Ari makes beats on the train. They own headphones. They prefer quiet gifts.",
+      "budget": "42",
+      "currency": "CAD"
+    },
+    "mode": "workshop",
+    "calls": [
+      {
+        "evidence": "L3 They prefer quiet gifts.",
+        "gift": "Illustrated train ride",
+        "price": "15.50",
+        "currency": "CAD",
+        "why": "A quiet memory of their train journey is a thoughtful keepsake."
+      },
+      {
+        "evidence": "L3 They prefer quiet gifts.",
+        "gift": "Cloud Fluff Spinner",
+        "price": "15.50",
+        "currency": "CAD",
+        "why": "This quiet activity suits their preference for calm and peaceful moments."
+      },
+      {
+        "evidence": "L2 They own headphones.",
+        "gift": "Durable headphone stand",
+        "price": "15.50",
+        "currency": "CAD",
+        "why": "This stand organizes their headphones, simplifying daily setup."
+      },
+      {
+        "Bramble": {
+          "target": "Merry",
+          "gift": "Illustrated train ride",
+          "evidence": "L3 They prefer quiet gifts.",
+          "question": "How does the train ride fit their need for quiet gifts?",
+          "answer": "They can look at the pictures during their quiet time."
+        },
+        "Merry": {
+          "target": "Pip",
+          "gift": "Cloud Fluff Spinner",
+          "evidence": "L3 They prefer quiet gifts.",
+          "question": "What quiet moment can the spinner create for them?",
+          "answer": "Spinning helps them find a peaceful moment now."
+        },
+        "Pip": {
+          "target": "Bramble",
+          "gift": "Durable headphone stand",
+          "evidence": "L2 They own headphones.",
+          "question": "How can the stand help with their headphones?",
+          "answer": "Place their headphones on the stand for easy access."
+        }
+      },
+      {
+        "pick": "Merry",
+        "reason": "Ari likes quiet things. The train ride is a calm memory.",
+        "tradeoff": "The ride offers a memory. A spinner offers an activity.",
+        "weighed": "How does the train ride fit their need for quiet gifts?"
+      }
+    ],
+    "ms": 80569,
+    "tags": [
+      {
+        "evidence": "L2 They own headphones.",
+        "gift": "Durable headphone stand",
+        "price": "15.50",
+        "currency": "CAD",
+        "why": "This stand organizes their headphones, simplifying daily setup.",
+        "id": "Bramble",
+        "clause": "L2",
+        "stamp": ""
+      },
+      {
+        "evidence": "L3 They prefer quiet gifts.",
+        "gift": "Illustrated train ride",
+        "price": "15.50",
+        "currency": "CAD",
+        "why": "A quiet memory of their train journey is a thoughtful keepsake.",
+        "id": "Merry",
+        "clause": "L3",
+        "stamp": ""
+      },
+      {
+        "evidence": "L3 They prefer quiet gifts.",
+        "gift": "Cloud Fluff Spinner",
+        "price": "15.50",
+        "currency": "CAD",
+        "why": "This quiet activity suits their preference for calm and peaceful moments.",
+        "id": "Pip",
+        "clause": "L3",
+        "stamp": ""
+      }
+    ],
+    "notes": [
+      {
+        "speaker": "Bramble",
+        "target": "Merry",
+        "gift": "Illustrated train ride",
+        "evidence": "L3 They prefer quiet gifts.",
+        "question": "How does the train ride fit their need for quiet gifts?",
+        "answer": "They can look at the pictures during their quiet time."
+      },
+      {
+        "speaker": "Merry",
+        "target": "Pip",
+        "gift": "Cloud Fluff Spinner",
+        "evidence": "L3 They prefer quiet gifts.",
+        "question": "What quiet moment can the spinner create for them?",
+        "answer": "Spinning helps them find a peaceful moment now."
+      },
+      {
+        "speaker": "Pip",
+        "target": "Bramble",
+        "gift": "Durable headphone stand",
+        "evidence": "L2 They own headphones.",
+        "question": "How can the stand help with their headphones?",
+        "answer": "Place their headphones on the stand for easy access."
+      }
+    ],
+    "verdict": {
+      "pick": "Merry",
+      "reason": "Ari likes quiet things. The train ride is a calm memory.",
+      "tradeoff": "The ride offers a memory. A spinner offers an activity.",
+      "weighed": "How does the train ride fit their need for quiet gifts?"
+    }
+  },
+  {
+    "input": {
+      "text": "Ari makes beats on the train. They own headphones. They prefer quiet gifts.",
+      "budget": "42",
+      "currency": "CAD"
+    },
+    "mode": "baseline",
+    "calls": [
+      {
+        "gifts": [
+          {
+            "evidence": "L2 They own headphones.",
+            "gift": "New headphones",
+            "price": "15.50",
+            "currency": "CAD",
+            "why": "They already have headphones, so new ones are fun."
+          },
+          {
+            "evidence": "L3 They prefer quiet gifts.",
+            "gift": "Noise-canceling headphones",
+            "price": "25.00",
+            "currency": "CAD",
+            "why": "Quiet gifts fit their preference for a peaceful environment."
+          },
+          {
+            "evidence": "L1 Ari makes beats on the train.",
+            "gift": "Portable speaker",
+            "price": "10.25",
+            "currency": "CAD",
+            "why": "A speaker matches their music-making hobby nicely."
+          }
+        ]
+      }
+    ],
+    "ms": 23397,
+    "tags": [
+      {
+        "evidence": "L2 They own headphones.",
+        "gift": "New headphones",
+        "price": "15.50",
+        "currency": "CAD",
+        "why": "They already have headphones, so new ones are fun.",
+        "id": "Bramble",
+        "clause": "L2",
+        "stamp": "Already owned"
+      },
+      {
+        "evidence": "L3 They prefer quiet gifts.",
+        "gift": "Noise-canceling headphones",
+        "price": "25.00",
+        "currency": "CAD",
+        "why": "Quiet gifts fit their preference for a peaceful environment.",
+        "id": "Merry",
+        "clause": "L3",
+        "stamp": "Already owned"
+      },
+      {
+        "evidence": "L1 Ari makes beats on the train.",
+        "gift": "Portable speaker",
+        "price": "10.25",
+        "currency": "CAD",
+        "why": "A speaker matches their music-making hobby nicely.",
+        "id": "Pip",
+        "clause": "L1",
+        "stamp": ""
+      }
+    ]
+  },
+  {
+    "input": {
+      "text": "Sol draws maps for imaginary cities. No more books. Their desk folds away every evening.",
+      "budget": "15",
+      "currency": "AUD"
+    },
+    "mode": "workshop",
+    "calls": [
+      {
+        "evidence": "L3 Their desk folds away every evening.",
+        "gift": "Illustrated map of imaginary city",
+        "price": "5.50",
+        "currency": "AUD",
+        "why": "This keepsake captures their creative world and daily routine beautifully."
+      },
+      {
+        "evidence": "L3 Their desk folds away every evening.",
+        "gift": "Starlight Story Stones",
+        "price": "5.50",
+        "currency": "AUD",
+        "why": "Stones help visualize imaginary places for creative play."
+      },
+      {
+        "evidence": "L3 Their desk folds away every evening.",
+        "gift": "Desk organizer",
+        "price": "12.50",
+        "currency": "AUD",
+        "why": "It simplifies tidying the desk every evening for Sol."
+      },
+      {
+        "Bramble": {
+          "target": "Merry",
+          "gift": "Illustrated map of imaginary city",
+          "evidence": "L3 Their desk folds away every evening.",
+          "question": "How does the map fit with their desk folding routine?",
+          "answer": "The map fits neatly inside the organizer when the desk folds."
+        },
+        "Merry": {
+          "target": "Pip",
+          "gift": "Starlight Story Stones",
+          "evidence": "L1 Sol draws maps for imaginary cities.",
+          "question": "What story do the stones tell about their imaginary cities?",
+          "answer": "The stones show the paths Sol draws for their cities."
+        },
+        "Pip": {
+          "target": "Bramble",
+          "gift": "Desk organizer",
+          "evidence": "L2 No more books.",
+          "question": "How does the organizer help manage the space without books?",
+          "answer": "The organizer holds the items instead of books on the desk."
+        }
+      },
+      {
+        "pick": "Merry",
+        "reason": "The map captures Sol's imaginary cities nicely. It fits the desk folding routine well.",
+        "tradeoff": "It is better than stones for visualizing places. The map shows the actual drawings.",
+        "weighed": "How does the map fit with their desk folding routine?"
+      }
+    ],
+    "ms": 35567,
+    "tags": [
+      {
+        "evidence": "L3 Their desk folds away every evening.",
+        "gift": "Desk organizer",
+        "price": "12.50",
+        "currency": "AUD",
+        "why": "It simplifies tidying the desk every evening for Sol.",
+        "id": "Bramble",
+        "clause": "L3",
+        "stamp": ""
+      },
+      {
+        "evidence": "L3 Their desk folds away every evening.",
+        "gift": "Illustrated map of imaginary city",
+        "price": "5.50",
+        "currency": "AUD",
+        "why": "This keepsake captures their creative world and daily routine beautifully.",
+        "id": "Merry",
+        "clause": "L3",
+        "stamp": ""
+      },
+      {
+        "evidence": "L3 Their desk folds away every evening.",
+        "gift": "Starlight Story Stones",
+        "price": "5.50",
+        "currency": "AUD",
+        "why": "Stones help visualize imaginary places for creative play.",
+        "id": "Pip",
+        "clause": "L3",
+        "stamp": ""
+      }
+    ],
+    "notes": [
+      {
+        "speaker": "Bramble",
+        "target": "Merry",
+        "gift": "Illustrated map of imaginary city",
+        "evidence": "L3 Their desk folds away every evening.",
+        "question": "How does the map fit with their desk folding routine?",
+        "answer": "The map fits neatly inside the organizer when the desk folds."
+      },
+      {
+        "speaker": "Merry",
+        "target": "Pip",
+        "gift": "Starlight Story Stones",
+        "evidence": "L1 Sol draws maps for imaginary cities.",
+        "question": "What story do the stones tell about their imaginary cities?",
+        "answer": "The stones show the paths Sol draws for their cities."
+      },
+      {
+        "speaker": "Pip",
+        "target": "Bramble",
+        "gift": "Desk organizer",
+        "evidence": "L2 No more books.",
+        "question": "How does the organizer help manage the space without books?",
+        "answer": "The organizer holds the items instead of books on the desk."
+      }
+    ],
+    "verdict": {
+      "pick": "Merry",
+      "reason": "The map captures Sol's imaginary cities nicely. It fits the desk folding routine well.",
+      "tradeoff": "It is better than stones for visualizing places. The map shows the actual drawings.",
+      "weighed": "How does the map fit with their desk folding routine?"
+    }
+  },
+  {
+    "input": {
+      "text": "Sol draws maps for imaginary cities. No more books. Their desk folds away every evening.",
+      "budget": "15",
+      "currency": "AUD"
+    },
+    "mode": "baseline",
+    "calls": [
+      {
+        "gifts": [
+          {
+            "evidence": "L1 Sol draws maps for imaginary cities.",
+            "gift": "Art supplies",
+            "price": "5.50",
+            "currency": "AUD",
+            "why": "To continue Sol's creative world and imagination."
+          },
+          {
+            "evidence": "L2 No more books.",
+            "gift": "Building blocks",
+            "price": "10.00",
+            "currency": "AUD",
+            "why": "Fun for building new imaginary places together."
+          },
+          {
+            "evidence": "L3 Their desk folds away every evening.",
+            "gift": "Small wooden box",
+            "price": "12.75",
+            "currency": "AUD",
+            "why": "A lovely place for keeping special treasures safely."
+          }
+        ]
+      }
+    ],
+    "ms": 23745,
+    "tags": [
+      {
+        "evidence": "L1 Sol draws maps for imaginary cities.",
+        "gift": "Art supplies",
+        "price": "5.50",
+        "currency": "AUD",
+        "why": "To continue Sol's creative world and imagination.",
+        "id": "Bramble",
+        "clause": "L1",
+        "stamp": ""
+      },
+      {
+        "evidence": "L2 No more books.",
+        "gift": "Building blocks",
+        "price": "10.00",
+        "currency": "AUD",
+        "why": "Fun for building new imaginary places together.",
+        "id": "Merry",
+        "clause": "L2",
+        "stamp": ""
+      },
+      {
+        "evidence": "L3 Their desk folds away every evening.",
+        "gift": "Small wooden box",
+        "price": "12.75",
+        "currency": "AUD",
+        "why": "A lovely place for keeping special treasures safely.",
+        "id": "Pip",
+        "clause": "L3",
+        "stamp": ""
+      }
+    ]
+  }
+]

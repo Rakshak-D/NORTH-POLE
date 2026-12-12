@@ -8,11 +8,14 @@
     "start": "next start",
     "test": "vitest run",
     "evaluate": "tsx scripts/evaluate.ts",
+    "hosted": "node scripts/groq.mjs",
+    "verify": "node scripts/verify.mjs",
     "browser": "node scripts/browser.mjs"
   },
   "dependencies": {
     "@fontsource-variable/fraunces": "^5.3.2",
     "@fontsource/kalam": "^5.3.1",
+    "@vercel/firewall": "^2.0.0",
     "next": "^16.5.1",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",

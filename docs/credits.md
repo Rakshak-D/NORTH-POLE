@@ -4,3 +4,4 @@
 - Fraunces by The Fraunces Project Authors and Kalam by Indian Type Foundry, distributed by Fontsource under the SIL Open Font License 1.1. See the two accompanying license files.
 - Live inference used the locally installed Google Gemma 4 E2B through Ollama. An exploratory local LFM3-VL run was not selected. No model weights are distributed here.
 - Third-party software versions and licenses are recorded in package-lock.json. Next.js generated AGENTS.md. No store or product endorsements.
+- M2 used OpenAI gpt-oss-20b through Groq for live hosted inference and Google Gemma 4 E2B locally for paired comparisons. Codex refined the existing art with CSS choreography, speaker ink, a threaded tag and a folded envelope with a tree seal. No new third-party artwork or audio.

@@ -6,3 +6,6 @@ A single aged cream letter (#f5e8cd) over dark walnut (#40251b). Ink #30251f, cr
 Keep an unbroken desk scene. A large greeting and postal stamp balance the off-center handwriting. Elves lean across the margins to pin tags directly below the cited words. Keep the active speaker in view on phones. Stop-motion poses must track real events and support instant reduced motion. No marketing hero, cards, chat columns, glass, emoji, gratuitous movement or unrelated decoration. Use original illustrations.
 
 Inspect full-page 1440 and 390 captures for focus, contrast, overflow, alignment and readability before and after refinement.
+
+## M2 • The council
+Keep the same desk and paper. Bramble measures his entrance, Merry leans in and Pip springs up. Tie each gift tag to the marked evidence with a drawn loop. Use matching ink for the speaker, tag seam and pencil line. Give the answering elf a separate reaction. Add a short numbered cue so readers can pace the sequence. Stamp the actual reason in cranberry. Close the debate with a folded envelope and an embossed wax seal that opens into Santa’s signed reply. Keep controls readable at 390px, preserve keyboard focus and remove choreography under reduced motion. Retain existing tokens with light tag stock #fff6e1 and wax shadow #691e25. No sound.

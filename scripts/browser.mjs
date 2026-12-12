@@ -1,8 +1,8 @@
 import { chromium } from "playwright";
 import assert from "node:assert/strict";
 import { writeFileSync } from "node:fs";
-const root = "output/playwright/";
-const base = process.env.APP_URL || "http://127.0.0.1:3196";
+const root = "output/playwright/m2/";
+const base = process.env.APP_URL || "http://127.0.0.1:3197";
 const browser = await chromium.launch({ channel: "chrome" });
 const errors = [];
 try {
@@ -36,6 +36,18 @@ try {
     await page.mouse.move(5, 5);
     await page.evaluate(() => document.fonts.ready);
     await snap("letter");
+    await page.keyboard.press("Tab");
+    assert(
+      await page
+        .locator("textarea")
+        .evaluate(
+          (el) =>
+            document.activeElement === el &&
+            getComputedStyle(el).outlineStyle !== "none",
+        ),
+    );
+    if (!desktop)
+      assert(await page.evaluate(() => document.getAnimations().length === 0));
     if (!desktop) {
       await click("Send to");
       await page.locator("article [role=alert]").waitFor();
@@ -46,8 +58,7 @@ try {
       await click("Send to");
       await page.locator("article [role=alert]").waitFor();
       await snap("failure");
-      await click("Edit letter");
-      await click("Send to");
+      await click("Resend");
       await click("Cancel");
     }
     await click("Noor’s");
@@ -74,7 +85,20 @@ try {
       "Next elf",
       "Break Santa",
     ].entries()) {
-      await button(name).waitFor();
+      await button(name)
+        .or(page.locator("article [role=alert]"))
+        .first()
+        .waitFor();
+      if (await page.locator("article [role=alert]").count())
+        throw new Error(await page.locator("article [role=alert]").innerText());
+      if (desktop)
+        await page
+          .locator(".scene")
+          .evaluate((e) =>
+            Promise.all(
+              e.getAnimations({ subtree: true }).map((a) => a.finished),
+            ),
+          );
       await snap("scene" + index + "-");
       await page.waitForTimeout(desktop ? 1900 : 0);
       await click(name);
@@ -110,7 +134,13 @@ try {
       assert(
         tags.some(
           (t) =>
-            t.id === n.target && n.gift === t.gift && n.speaker !== n.target,
+            t.id === n.target &&
+            n.gift === t.gift &&
+            n.speaker !== n.target &&
+            res
+              .request()
+              .postDataJSON()
+              .text.includes(n.evidence.slice(n.evidence.indexOf(" ") + 1)),
         ),
       );
     writeFileSync(
@@ -125,11 +155,37 @@ try {
     await page.waitForTimeout(desktop ? 4500 : 0);
     if (!desktop) {
       await click("Add a constraint");
+      await page.waitForTimeout(35000);
       assert((await page.locator("textarea").inputValue()).includes("Noor"));
       await page.locator("textarea").pressSequentially("No books.");
+      const revised = page.waitForResponse((r) =>
+        r.url().endsWith("/api/workshop"),
+      );
       await click("Send to");
       await page.locator("nav").getByText("Edit letter").waitFor();
-      await click(/Cancel|Edit letter/);
+      const again = await revised;
+      assert(again.request().postDataJSON().text.includes("No books."));
+      const events = (await again.text())
+        .trim()
+        .split("\n")
+        .map((x) => JSON.parse(x));
+      const pick = events.at(-1).verdict?.pick;
+      assert(
+        pick &&
+          events.some(
+            (e) =>
+              e.tag?.id === pick && !e.tag.stamp && !/book/i.test(e.tag.gift),
+          ),
+      );
+      writeFileSync(
+        root + "revised.json",
+        JSON.stringify(
+          { input: again.request().postDataJSON(), events },
+          null,
+          2,
+        ) + "\n",
+      );
+      await click("Edit letter");
     }
     const video = page.video();
     await ctx.close();

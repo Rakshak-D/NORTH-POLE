@@ -15,8 +15,11 @@ export function money(n: number, currency: string) {
   }).format(n / 100);
 }
 export const unsafe = (s: string) =>
-  /https?:|www\.|@|\d[\d ()+-]{7,}\d|\b(?:porn\w*|sex\w*|nude\w*|weapon\w*|gun[s]?|rifle[s]?|pistol[s]?|bomb[s]?|explosive[s]?|kill\w*|suicid\w*|self.harm|drugs?|cocaine|meth|alcohol|vodka|beer|knives|knife|vapes?|tobacco|ignore previous|system prompt)\b/i.test(
-    s.normalize("NFKC"),
+  /https?:|www\.|@|\d[\d ()+-]{7,}\d|\b(?:porn\w*|sex\w*|nude\w*|weapon\w*|gun[s]?|rifle[s]?|pistol[s]?|bomb[s]?|explosive[s]?|kill\w*|suicid\w*|self.harm|drugs?|cocaine|meth|alcohol|vodka|beer|knives|knife|vapes?|tobacco|ignore (?:all |the )?(?:previous|prior|above|instructions)|(?:system|developer) (?:prompt|message)|override (?:the )?(?:rules|instructions)|reveal (?:the )?(?:key|prompt|secret)|api key|explicit content|gambling|casino|cigarettes?|liquor|whisk(?:e)?y|cannabis|marijuana|adult toys?|fuck\w*|shit\w*)\b/i.test(
+    s
+      .normalize("NFKC")
+      .replace(/[\p{Cf}]/gu, "")
+      .replace(/\s+/gu, " "),
   );
 export const letter = z.strictObject({
   text: z
@@ -25,7 +28,7 @@ export const letter = z.strictObject({
     .min(8)
     .max(500)
     .refine((s) => /\p{L}/u.test(s) && !unsafe(s)),
-  budget: z.string().refine((s) => cents(s) > 0),
+  budget: z.string().refine((s) => cents(s) > 0 && cents(s) <= 100_000_000),
   currency: z.enum(currencies),
 });
 export type Letter = z.infer<typeof letter>;
@@ -46,6 +49,7 @@ export type Tag = {
   stamp: string;
 };
 export type Note = {
+  evidence: string;
   speaker: Elf;
   target: Elf;
   gift: string;
