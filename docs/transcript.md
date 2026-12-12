@@ -16,3 +16,12 @@
 4. Inspected Groq support and used private local configuration once available. Long schema enumerations caused hosted validation errors. Switched to short references and reconstructed exact text on the server. A live exchange mixed up gifts, so added title matching. An equipment assumption in a verdict led to stronger hosted instructions.
 5. Ran eight paired local cases. Rechecked the disputed chess mat after refining accessory matching. Kept original results. Production browser checks used real Groq, with separate simulated network and rate-limit checks and an explicitly marked M1 rejection replay.
 6. Reviewed the final evidence and prepared a local archive. No deployment, push or submission.
+
+## M3 · 13 December 2026
+
+1. Verified the workspace and event timing. Preserved ad30361 as m2-recovery. Inspected the connected Vercel team without changing it. No matching project. Context7 rejected its credential, so used official docs, installed Next.js guidance and the SDK implementation.
+2. Updated DESIGN.md first. Kept existing art. Increased desktop text size and paper width, quieted the scenery, seated the visitors on the margin, separated voices, softened transitions and added a provider notice. Retained manual pacing for reading, keyboard control and the seal.
+3. Removed the practical elf’s accessory bias. A pilot generated false claims and repetitive puzzles. Tightened role priorities, added equipment and measurement checks, and blinded hosted Santa to names. Ran the seven-letter hosted evaluation. Reversed entry presentation in three additional final calls. Preserved the raw record, including adverse examples.
+4. Rehearsed the three-minute sequence in Chrome with a labelled saved Groq exchange. Inspected the cast and changed margin alignment and heading wraps. Built the 3:2 cover using the same artwork. Corrected an early thumbnail captured before hydration.
+5. The ledger rejected malformed costs. Raw trials prompted checks for peripherals, instruction echoes, forbidden suggestions inside answers, chart synonyms and unsupported equipment in actions. A two-letter test hit the shared quota and revealed trailing IDs, which now stay out of speech.
+6. Tested the real SDK against simulated HTTP outcomes. Rebuilt and ran Chrome against the local production server. An unreadable hosted reply showed recovery controls while the initial test waited for the now-absent Next gift button. Preserved the screenshot, added another alert check to the test and repeated the workflow. No publication or submission.

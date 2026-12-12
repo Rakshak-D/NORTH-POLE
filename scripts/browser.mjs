@@ -1,14 +1,15 @@
 import { chromium } from "playwright";
 import assert from "node:assert/strict";
 import { writeFileSync } from "node:fs";
-const root = "output/playwright/m2/";
-const base = process.env.APP_URL || "http://127.0.0.1:3197";
+const root = "output/playwright/m3/";
+const base = process.env.APP_URL || "http://127.0.0.1:3198";
 const browser = await chromium.launch({ channel: "chrome" });
 const errors = [];
 try {
   for (const width of [1440, 390]) {
     const desktop = width === 1440;
     const viewport = { width, height: desktop ? 900 : 844 };
+    if (!desktop) await new Promise((r) => setTimeout(r, 15000));
     const ctx = await browser.newContext({
       viewport,
       reducedMotion: desktop ? "no-preference" : "reduce",
@@ -61,7 +62,18 @@ try {
       await click("Resend");
       await click("Cancel");
     }
-    await click("Noor’s");
+    if (desktop) {
+      await page
+        .locator("textarea")
+        .pressSequentially(
+          "Noor loves stargazing and family stories. His room is tiny. No screens, please.",
+          { delay: 50 },
+        );
+      await page.getByLabel("Currency").selectOption("INR");
+      await page
+        .getByLabel("My budget")
+        .pressSequentially("900", { delay: 80 });
+    } else await click("Noor’s");
     await page.waitForTimeout(1500);
     const response = page.waitForResponse((r) =>
       r.url().endsWith("/api/workshop"),
@@ -101,6 +113,8 @@ try {
           );
       await snap("scene" + index + "-");
       await page.waitForTimeout(desktop ? 1900 : 0);
+      if (await page.locator("article [role=alert]").count())
+        throw new Error(await page.locator("article [role=alert]").innerText());
       await click(name);
     }
     await button("Add a constraint").waitFor();
@@ -155,16 +169,20 @@ try {
     await page.waitForTimeout(desktop ? 4500 : 0);
     if (!desktop) {
       await click("Add a constraint");
-      await page.waitForTimeout(35000);
+      await page.waitForTimeout(50000);
       assert((await page.locator("textarea").inputValue()).includes("Noor"));
-      await page.locator("textarea").pressSequentially("No books.");
+      await page
+        .locator("textarea")
+        .pressSequentially(
+          "No books or maps. I want something we can do together.",
+        );
       const revised = page.waitForResponse((r) =>
         r.url().endsWith("/api/workshop"),
       );
       await click("Send to");
       await page.locator("nav").getByText("Edit letter").waitFor();
       const again = await revised;
-      assert(again.request().postDataJSON().text.includes("No books."));
+      assert(again.request().postDataJSON().text.includes("No books or maps."));
       const events = (await again.text())
         .trim()
         .split("\n")
@@ -174,7 +192,11 @@ try {
         pick &&
           events.some(
             (e) =>
-              e.tag?.id === pick && !e.tag.stamp && !/book/i.test(e.tag.gift),
+              e.tag?.id === pick &&
+              !e.tag.stamp &&
+              !/book|\bmaps?\b|atlas|(?:star|celestial|sky) charts?\b/i.test(
+                e.tag.gift,
+              ),
           ),
       );
       writeFileSync(

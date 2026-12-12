@@ -2,14 +2,14 @@ import { chromium } from "playwright";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 const browser = await chromium.launch({ channel: "chrome" });
-const base = process.env.APP_URL || "http://127.0.0.1:3197";
-const root = "output/playwright/m2/";
+const base = process.env.APP_URL || "http://127.0.0.1:3198";
+const root = "output/playwright/m3/";
 try {
   const p = await browser.newPage({ viewport: { width: 1440, height: 900 } });
   await p.goto(base);
   const click = (name) => p.getByRole("button", { name }).click();
   await p.evaluate(() => document.fonts.ready);
-  for (const width of [320, 390, 768, 1440]) {
+  for (const width of [320, 390, 768, 981, 1041, 1440]) {
     await p.setViewportSize({ width, height: width === 1440 ? 900 : 844 });
     assert(
       await p.evaluate(

@@ -235,6 +235,7 @@ export default function Workshop() {
             >
               <textarea
                 aria-label="Fictional recipient and interests"
+                aria-describedby="privacy"
                 maxLength={500}
                 placeholder="Tell me about someone imaginary… What do they love? What do they already have?"
                 value={input.text}
@@ -295,6 +296,10 @@ export default function Workshop() {
                   </button>
                 ))}
               </div>
+              <p id="privacy">
+                Fictional recipients only. Our AI provider processes your
+                letter.
+              </p>
             </form>
           ) : (
             <>
@@ -334,7 +339,11 @@ export default function Workshop() {
               </div>
               <div aria-live="polite" className="scene">
                 {speaker && (
-                  <div key={speaker + step} className={"visitor " + speaker}>
+                  <div
+                    aria-hidden="true"
+                    key={speaker}
+                    className={"visitor " + speaker}
+                  >
                     <i className={speaker} />
                   </div>
                 )}
@@ -388,12 +397,12 @@ export default function Workshop() {
                   </div>
                 ) : note && target ? (
                   <div key={step} className="talk">
-                    <small>
-                      {note.speaker} on {note.target}’s gift
-                    </small>
+                    <small>On {note.target}’s suggestion</small>
                     <h3>{target.gift}</h3>
-                    <p className="question">“{note.question}”</p>
-                    <p className="response">
+                    <p className="question">
+                      <b>{note.speaker}</b> “{note.question}”
+                    </p>
+                    <p className={"response " + note.target}>
                       <b>{note.target}</b> “{note.answer}”
                     </p>
                   </div>

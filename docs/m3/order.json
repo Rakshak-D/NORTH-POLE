@@ -1,0 +1,53 @@
+[
+  {
+    "index": 0,
+    "original": "Bramble",
+    "reversed": "Bramble",
+    "attempts": 1,
+    "order": [
+      "Stargazing Night Invitation & Handwritten Map",
+      "Night Sky Puzzle Adventure",
+      "Foldable Star Chart for Stargazing Fun"
+    ],
+    "decision": {
+      "pick": "G3",
+      "reason": "Foldable Star Chart fits a tiny room and sparks stargazing stories.",
+      "tradeoff": "Missing a hands‑on puzzle adventure.",
+      "weighed": "G3"
+    }
+  },
+  {
+    "index": 1,
+    "original": "Pip",
+    "reversed": "Merry",
+    "attempts": 1,
+    "order": [
+      "Puzzle Piece Sorting Tray",
+      "Dinosaur Puzzle Letter",
+      "Dino Puzzle Hunt Card"
+    ],
+    "decision": {
+      "pick": "G2",
+      "reason": "Ivy loves puzzles and dinosaurs, and this letter invites her to solve a dinosaur-themed puzzle together.",
+      "tradeoff": "Choosing a regular puzzle would miss the shared experience and surprise of a letter invitation.",
+      "weighed": "G2"
+    }
+  },
+  {
+    "index": 6,
+    "original": "Bramble",
+    "reversed": "Merry",
+    "attempts": 1,
+    "order": [
+      "Hand‑made Sketchbook & Invitation",
+      "Bird Sketching Adventure: Share With Grandma",
+      "Art Portfolio Folder with Clear Sleeves"
+    ],
+    "decision": {
+      "pick": "G1",
+      "reason": "A hand‑made sketchbook invites Jun to draw birds and share with Grandma, fitting her love of art.",
+      "tradeoff": "A ready‑made sketchbook lacks the personal touch and durability for travel sketches.",
+      "weighed": "G1"
+    }
+  }
+]

@@ -7,9 +7,9 @@
     "build": "next build",
     "start": "next start",
     "test": "vitest run",
-    "evaluate": "tsx scripts/evaluate.ts",
+    "evaluate": "node scripts/final.mjs",
     "hosted": "node scripts/groq.mjs",
-    "verify": "node scripts/verify.mjs",
+    "verify": "node scripts/audit.mjs",
     "browser": "node scripts/browser.mjs"
   },
   "dependencies": {
