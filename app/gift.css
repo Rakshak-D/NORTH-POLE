@@ -335,7 +335,7 @@ body:has(.gift-post[open]) {
   padding: 16px 18px 12px;
   background: color-mix(in srgb, var(--glow) 22%, var(--paper));
   color: var(--ink);
-  border-left: 6px solid var(--accent);
+  border: 1.5px dashed var(--mid);
   border-radius: 3px;
 }
 .gp-sign label {

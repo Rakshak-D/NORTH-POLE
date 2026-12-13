@@ -106,7 +106,7 @@ blockquote{margin:18px 0;padding:0 0 0 16px;border-left:4px solid var(--accent);
 .lastbtn{display:flex;align-items:center;gap:12px;width:100%;margin:22px 0 4px;text-align:left;position:relative;padding:14px 16px}
 .lastbtn svg{flex:none;width:30px;height:30px}
 .lastbtn[aria-expanded=true]{display:none}
-.note{margin:22px 0 6px;padding:18px 18px 8px;background:color-mix(in srgb,var(--glow) 20%,var(--paper));border-left:5px solid var(--accent);border-radius:2px;animation:unfold .55s cubic-bezier(.2,.8,.2,1) both;transform-origin:50% 0}
+.note{margin:22px 0 6px;padding:18px 18px 8px;background:color-mix(in srgb,var(--glow) 20%,var(--paper));border:1.5px dashed var(--mid);border-radius:4px;animation:unfold .55s cubic-bezier(.2,.8,.2,1) both;transform-origin:50% 0}
 @keyframes unfold{from{opacity:0;transform:scaleY(.6) translateY(-8px)}}
 .note small{margin-bottom:6px}
 .words{font:1.34em/1.45 var(--pen);color:var(--ink);margin:0 0 14px}
