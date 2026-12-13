@@ -32,4 +32,4 @@ Hosted inference sends the letter to Groq, so write about made-up people. To wor
 
 [M4 review](docs/M4.md) · [Deployment](docs/m4/deployment.md) · [Devpost draft](docs/m4/devpost.md) · [Demo](docs/m4/demo.md) · [Credits](docs/credits.md) · [Design](DESIGN.md)
 
-Earlier milestones are kept at the tags m1-recovery, m2-recovery and m3-recovery. `docs/m2` and `docs/m3` describe those versions.
+Earlier milestones are kept at the tags m1-recovery, m2-recovery and m3-recovery. `docs/m2` and `docs/m3` describe those versions. Their large screen captures are not in the public copy.

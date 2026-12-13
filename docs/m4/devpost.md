@@ -20,13 +20,13 @@ Then every gift is challenged by a rival. Its owner can stand by it, adjust it o
 
 ## How I built it
 
-One illustrated desk in Next.js, React and TypeScript. The elves pitch in parallel, one call writes the argument and one call decides. Pitches come from two different models, so the elves do not share one imagination.
+One illustrated desk in Next.js, React and TypeScript. The elves pitch in parallel, one call writes the argument and one call decides. Pitches normally come from two different models, so the elves do not share one imagination.
 
-Their voices come from worked examples instead of lists of adjectives. The model writes the words and code keeps the rules: quotations come from your letter, prices are compared with your budget, owned or excluded things are stamped, and Santa can only choose a gift that passed. He reads the argument without being told whose gift is whose. Prices are the model’s estimates, not shop prices.
+Their voices come from worked examples instead of lists of adjectives. The model writes the words and code keeps the rules: quotations come from your letter, prices are compared with your budget, common cases of owned or excluded things are stamped, and Santa can only choose a gift that passed. He reads the argument without being told whose gift is whose. Prices are the model’s estimates, not shop prices.
 
 ## Challenges
 
-The first version used one model and its whole minute’s allowance. A second letter soon after could fail. Groq meters each model separately, so the workshop now moves a call to another model when the first is busy.
+An earlier version leaned on one model, and one letter could use most of its minute’s allowance. A second letter soon after could fail. Groq meters each model separately, so the workshop now moves a call to another model when the first is busy. The total is still limited, so a very busy day can fill the post room.
 
 The harder problem was making the argument worth reading. Early elves asked “Why choose this over that?” and answered politely. Short examples of funny, specific, honest lines did more than any instruction.
 
@@ -49,13 +49,3 @@ Next.js, React, TypeScript, Zod, Groq, OpenAI gpt-oss-120b, OpenAI gpt-oss-20b, 
 ## Credits
 
 Solo project. OpenAI Codex and Anthropic Claude Code assisted with planning, code, design, testing and documentation. OpenAI image generation made the original desk and cast. The blinking and talking frames were derived from that art with a script. Sounds are synthesized in the browser. Fonts are Fraunces and Kalam under the SIL Open Font License.
-
----
-
-**Private checklist. Leave this out of the story.**
-
-- Replace the M3 text, thumbnail, screenshots and video. They show the old version.
-- Thumbnail: `docs/m4/thumbnail.png`. Screenshots: `letter`, `beat4`, `choose` and `verdict` at 1440 and `beat4` at 390, from `output/playwright/m4/replay`. They show the finished page with saved live answers.
-- Add the public app or source link. None exists yet.
-- Check the AI assistance disclosure against the event rules. The rules page refused automated reading, so this review did not verify it.
-- Confirm the applicable deadline on the event page.

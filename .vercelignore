@@ -1,0 +1,9 @@
+# Upload only what the build needs. Evidence and captures stay in the repository.
+/*
+!/app
+!/lib
+!/public
+!/package.json
+!/package-lock.json
+!/next.config.mjs
+!/tsconfig.json

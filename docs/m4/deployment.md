@@ -19,11 +19,12 @@ When the wait is over 45 seconds, visitors get an honest message and a button fo
 
 ## Steps once release is authorized
 
-1. Deploy branch `m4/review` to a protected Vercel preview. Node 24, Next.js preset. Upload no `.env` files.
+1. Deploy branch `release/m4` to a protected Vercel preview. Node 24, Next.js preset. `.vercelignore` uploads only the application, because the captures exceed the 100 MB limit for Hobby uploads and no `.env` file may leave this machine.
+   Turn on **Protection Bypass for Automation** and automatic system environment variables first. Vercel’s [SDK guide](https://vercel.com/docs/vercel-firewall/vercel-waf/rate-limiting-sdk) requires both on a preview. Without them the firewall check fails and every letter gets a 503.
 2. Set `AI_PROVIDER=groq` and `GROQ_API_KEY`, marked sensitive. `GROQ_MODEL` is no longer read and can be removed.
 3. Add a Firewall rule with condition `@vercel/firewall` and rate limit ID `north-pole-letters`. Start with 10 letters per IP per 10 minutes, the longest window Vercel documents for [Hobby and Pro](https://vercel.com/docs/vercel-firewall/vercel-waf/rate-limiting). The M3 advice of one a minute would block anyone who adds a PS. This slows one visitor down but does not protect the daily allowance. Only a higher Groq plan does that.
 4. If the rule is missing the app answers 503 and spends nothing. Test that once, then test that the limit returns 429.
-5. Confirm the plan allows the 120-second function the route asks for.
+5. The route asks for 120 seconds. Vercel documents a 300-second maximum on [Hobby](https://vercel.com/docs/functions/configuring-functions/duration).
 6. Send one letter on desktop and one on a phone. Check that tags arrive one by one, which proves streaming works through the host.
 7. Open the final URL in a private window to confirm that judges need no account.
 
