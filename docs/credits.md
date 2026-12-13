@@ -1,10 +1,7 @@
 # Credits
-- OpenAI Codex assisted with planning, design, code, test execution and documentation. The user supplied the living-letter concept, event brief and constraints.
-- OpenAI image generation produced the original desk and four character cutouts in the files desk.png and cast.png for this project, kept at the m3-recovery tag. The cast uses separate CSS sprite positions and motion. The postal mark, plane, grain, tag and seal are project SVG or CSS work.
-- Fraunces by The Fraunces Project Authors and Kalam by Indian Type Foundry, distributed by Fontsource under the SIL Open Font License 1.1. See the two accompanying license files.
-- Live inference used the locally installed Google Gemma 4 E2B through Ollama. An exploratory local LFM3-VL run was not selected. No model weights are distributed here.
-- Third-party software versions and licenses are recorded in package-lock.json. Next.js generated AGENTS.md. No store or product endorsements.
-- M2 used OpenAI gpt-oss-20b through Groq for live hosted inference and Google Gemma 4 E2B locally for paired comparisons. Codex refined the existing art with CSS choreography, speaker ink, a threaded tag and a folded envelope with a tree seal. No new third-party artwork or audio.
-- M3 is a solo entrant project. OpenAI Codex assisted with implementation, moderation and validation logic, design refinements, evaluation, the submission draft and rehearsal tooling. OpenAI gpt-oss-20b served through Groq produced the final live examples. The Devpost cover was composed in Chrome from the existing desk, cast, postmark and licensed typefaces. The Playwright video is a live browser capture. No new stock illustrations, voice or music were added.
-- M4 was an independent review and rebuild with Anthropic Claude Code, which wrote code, prompts, tests and documentation. `scripts/faces.py` derived the closed-eye and talking frames from the original cast art and converted both paintings to WebP. No new artwork was generated. Sounds are synthesized with Web Audio. Live examples came from OpenAI gpt-oss-120b, OpenAI gpt-oss-20b and Qwen 3.8 27B, all served by Groq.
-- OpenAI Codex assisted with release engineering, Vercel OIDC, retry handling, testing, the recorded-council label and deployment checks. The hosted backup video shows real GPT-OSS 20B and 120B inference through Vercel AI Gateway. The in-app recording is an earlier saved council.
+
+A solo project with implementation, design, testing and documentation assistance from OpenAI Codex and Anthropic Claude Code. The elf artwork originated in OpenAI image generation. The sprite frames and print variants were derived from that artwork. The scenery is original vector work. Sound effects use Web Audio.
+
+[Fraunces](Fraunces-LICENSE.txt) by The Fraunces Project Authors and [Kalam](Kalam-LICENSE.txt) by Indian Type Foundry are distributed through Fontsource under the SIL Open Font License.
+
+The application uses Vercel AI Gateway, Groq and optional local Ollama inference. No model weights are distributed. See the lockfile for dependency versions.

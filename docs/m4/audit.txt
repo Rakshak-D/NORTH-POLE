@@ -1,5 +1,0 @@
-evaluation 14 runs {"finished":9,"stamped":0,"hold":15,"bend":8,"concede":4,"picks":{"Bramble":3,"Merry":2,"Pip":4}}
-pilot 14 runs {"finished":13,"stamped":0,"hold":19,"bend":15,"concede":5,"picks":{"Bramble":2,"Merry":7,"Pip":4}}
-spent 8 runs {"finished":8,"stamped":0,"hold":16,"bend":3,"concede":5,"picks":{"Bramble":4,"Merry":3,"Pip":1}}
-recording 1 runs {"finished":1,"stamped":0,"hold":1,"bend":0,"concede":2,"picks":{"Bramble":0,"Merry":1,"Pip":0}}
-Quotations, budgets, stamps and verdicts are consistent.

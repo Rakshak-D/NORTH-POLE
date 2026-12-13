@@ -7,7 +7,8 @@ node_modules/
 *.log
 next-env.d.ts
 .vercel/
-NORTH-POLE-M2-review.zip
-NORTH-POLE-M3-release.zip
-NORTH-POLE-M4-review.zip
+/archive/
 /submission/
+/output/
+/.impeccable/
+/*.zip

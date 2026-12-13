@@ -1,37 +1,28 @@
 # NORTH POLE
-Three elves. One letter. One verdict.
 
-[Open NORTH POLE](https://north-pole-dusky.vercel.app) · [Source code](https://github.com/Rakshak-D/NORTH-POLE)
+[Open the post office](https://north-pole-dusky.vercel.app)
 
-Write to Santa about someone imaginary and set a budget. Bramble (practical), Merry (sentimental) and Pip (chaotic) each tie on a gift, then argue about them. Say which one you would give, break the wax seal and read Santa’s reply. Add a PS to change his mind. Prices are estimates. No shop lookup, login or saved letters.
+Write Santa a letter about a fictional recipient and set a budget. Bramble looks for something useful, Merry looks for a personal connection and Pip takes a chance on the unexpected. Each proposes a gift, quotes the letter and faces a challenge from a rival.
 
-## Run it
+Read at your own pace or play the debate. Back a gift before breaking the seal to see Santa’s decision. A postscript starts another request. Prices are estimates. When inference is unavailable, the labelled replay shows a saved example.
 
-Node 24 and npm.
+## Local development
 
-1. `npm ci`
-2. Copy `.env.example` to `.env.local` and add your own Groq key. Never commit it and never use a `NEXT_PUBLIC` name.
-3. `npm run dev`, then open http://localhost:3000
+Use Node.js 24 and npm. Run `npm ci`, copy `.env.example` to `.env.local` and choose a provider. For local inference, set `AI_PROVIDER=ollama` and install the configured model in Ollama. For Groq, set `AI_PROVIDER=groq` and supply your own private key. Run `npm run dev` and open http://localhost:3000.
 
-For the production build run `npm run build`, then `npm start -- -H 127.0.0.1 -p 3198`.
+Use fictional details only. A live letter is sent to the configured inference providers. The app has no account or saved letter history.
 
-Use fictional letters only. On Vercel set `AI_PROVIDER=gateway`, enable OIDC, and configure the firewall and automation protection in [the deployment guide](docs/m4/deployment.md). The server uses Vercel-managed GPT-OSS 20B and 120B. A sensitive `GROQ_API_KEY` enables independent Groq fallback during throttling, capacity or transport failures. Local development supports `AI_PROVIDER=groq` and offline `AI_PROVIDER=ollama`.
+## Verification
 
-## How a letter travels
+- `npm test` runs unit and contract tests. `npm run verify` checks stored trials and the shipped recording offline.
+- Run `npx tsc --noEmit`, then `npm run build -- --webpack` and `npm start -- -p 3380`.
+- Install Chrome and run `npx playwright install firefox webkit`. In another shell run `npm run browser` for Chrome, then repeat with the environment variable `ENGINE` set to `firefox` and `webkit`. The suite uses simulated streams and the real recorded fixture. Set `AXE_PATH` to a local axe.min.js to include accessibility checks in Chrome. Output goes to `output/browser/`.
+- `npm run hosted` runs a single direct Groq trial. `npm run evaluate` runs a batch. Both consume provider quota. `scripts/stream.mjs` also submits a live letter to APP_URL (default http://127.0.0.1:3000).
 
-1. `lib/admission.ts` checks origin, size, shape and the firewall limit.
-2. `lib/workshop.ts` asks for three gifts in parallel, then one argument, then one verdict: five model calls when nothing needs a second try.
-3. `lib/model.ts` caps each generation at four attempts and a letter at ten provider requests. All three initial readings run in parallel. Retries share cooldowns and run one at a time. Cloud stages have a 45-second deadline inside a 110-second request deadline.
-4. Code, not the model, checks quotations, budget, ownership, exclusions and Santa’s eligible choices.
-5. `lib/voices.ts` holds the prompts and worked examples.
+## Deployment
 
-## Checks
+Use the Next.js preset on Vercel. Enable OIDC, set server-only `AI_PROVIDER=gateway` and configure `GROQ_API_KEY` for fallback. Never paste an OIDC token into the repository. Configure the `north-pole-letters` firewall rule for ten requests per IP per 600 seconds. Verify the Gateway project cap and automatic reload settings separately.
 
-- `npm test` runs the unit tests.
-- `npm run verify` rechecks the recorded runs offline.
-- `npm run browser` plays the journey in installed Chrome against port 3198 or `APP_URL`. It sends live letters. `-- --only widths` uses only the recording.
-- `npm run evaluate` sends 14 live letters and overwrites `docs/m4/evaluation.json`. It uses a noticeable share of a day’s free allowance.
+Stage with `vercel deploy --prod --skip-domain` on the linked project. Check the protected URL and confirm the current domain is unchanged. Promote the tested deployment with `vercel promote <deployment-url>`. Keep the previous production deployment available for rollback.
 
-[M4 review](docs/M4.md) · [Deployment](docs/m4/deployment.md) · [Devpost draft](docs/m4/devpost.md) · [Demo](docs/m4/demo.md) · [Credits](docs/credits.md) · [Design](DESIGN.md)
-
-Earlier milestones are kept at the tags m1-recovery, m2-recovery and m3-recovery. `docs/m2` and `docs/m3` describe those versions. Their large screen captures are not in the public copy.
+[Architecture and design](DESIGN.md) · [Credits and licenses](docs/credits.md)

@@ -45,7 +45,12 @@ export function Seal({ cracked = false }) {
   return (
     <span className={cracked ? "wax cracked" : "wax"} aria-hidden="true">
       {["left", "right"].map((half) => (
-        <svg key={half} className={half} viewBox="-12 -12 72 72">
+        <svg
+          aria-hidden="true"
+          key={half}
+          className={half}
+          viewBox="-12 -12 72 72"
+        >
           <path
             className="rim"
             d="M24-10C36-12 44-4 51 2s9 14 8 24-5 17-12 24-15 9-24 9-18-1-25-8S-10 35-10 25-8 8-1 1 12-9 24-10Z"
@@ -72,51 +77,20 @@ export function Plane() {
     </svg>
   );
 }
-export type Pose = "idle" | "reading" | "speaking" | "facing" | "sorry" | "won";
+export type Pose =
+  "idle" | "reading" | "speaking" | "listening" | "sorry" | "won";
+// One painted head cut out of the cast sheet. The rim is baked into the art;
+// speaking swaps mouth frames, blinking swaps eye frames. All pose motion is CSS.
 export function Figure({
   id,
   pose = "idle",
-  words = 0,
-  lean = 0,
 }: {
   id: Elf | "Santa";
   pose?: Pose;
-  words?: number;
-  lean?: number;
 }) {
   return (
-    <span
-      className={"figure " + id + " " + pose}
-      style={
-        {
-          "--lean": lean,
-          "--beats": Math.max(3, Math.round(words * 0.3)),
-          viewTransitionName: id,
-        } as React.CSSProperties
-      }
-      aria-hidden="true"
-    >
-      <i key={pose + words} />
+    <span className={"figure " + id + " " + pose} aria-hidden="true">
+      <i />
     </span>
-  );
-}
-export function Snow() {
-  return (
-    <div className="snow" aria-hidden="true">
-      {Array.from({ length: 26 }, (_, i) => (
-        <i
-          key={i}
-          style={
-            {
-              left: ((i * 37) % 100) + "%",
-              "--size": 5 + ((i * 7) % 8) + "px",
-              "--drift": ((i * 13) % 9) - 4 + "vw",
-              animationDelay: ((i * 0.43) % 5).toFixed(2) + "s",
-              animationDuration: 6 + ((i * 5) % 6) + "s",
-            } as React.CSSProperties
-          }
-        />
-      ))}
-    </div>
   );
 }

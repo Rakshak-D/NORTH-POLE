@@ -1,10 +1,20 @@
 // Small sounds made on the spot with Web Audio. Off until the visitor asks.
 let desk: AudioContext | null = null;
 export function listen(on: boolean) {
-  if (on) {
-    desk ??= new AudioContext();
-    void desk.resume();
-  } else void desk?.suspend();
+  const old = desk;
+  desk = null;
+  if (old) void old.close().catch(() => {});
+  if (!on || typeof AudioContext === "undefined") return false;
+  try {
+    desk = new AudioContext();
+    const current = desk;
+    void current.resume().catch(() => {
+      if (desk === current) listen(false);
+    });
+    return true;
+  } catch {
+    return false;
+  }
 }
 function tone(hz: number, at: number, length: number, volume: number) {
   if (!desk) return;
@@ -36,16 +46,22 @@ function rasp(at: number, length: number, hz: number, volume: number) {
   noise.connect(band).connect(gain).connect(desk.destination);
   noise.start(desk.currentTime + at);
 }
-const bell = (hz: number, at = 0, volume = 0.05) =>
-  [1, 2.76, 5.4].forEach((k, i) =>
-    tone(hz * k, at, 1.1 / (i + 1), volume / (i + 1)),
-  );
+const bell = (hz: number, at = 0, volume = 0.025) =>
+  [1, 2.76, 5.4].forEach((k, i) => {
+    tone(hz * k, at, 1.1 / (i + 1), volume / (i + 1));
+  });
 export const sounds = {
   // Each hat has its own bell.
   Bramble: () => bell(880),
   Merry: () => bell(1175),
-  Pip: () => [0, 0.09, 0.18].forEach((t) => bell(1568, t, 0.035)),
-  pencil: () => [0, 0.11, 0.2, 0.34].forEach((t) => rasp(t, 0.08, 3200, 0.05)),
+  Pip: () =>
+    [0, 0.09, 0.18].forEach((t) => {
+      bell(1568, t, 0.016);
+    }),
+  pencil: () =>
+    [0, 0.11, 0.2, 0.34].forEach((t) => {
+      rasp(t, 0.08, 3200, 0.05);
+    }),
   stamp: () => {
     tone(90, 0, 0.18, 0.25);
     rasp(0, 0.05, 900, 0.2);
@@ -55,5 +71,7 @@ export const sounds = {
     rasp(0.05, 0.12, 1200, 0.2);
   },
   verdict: () =>
-    [523, 659, 784, 1047].forEach((hz, i) => bell(hz, 0.25 + i * 0.13, 0.05)),
+    [523, 659, 784, 1047].forEach((hz, i) => {
+      bell(hz, 0.25 + i * 0.13, 0.05);
+    }),
 };

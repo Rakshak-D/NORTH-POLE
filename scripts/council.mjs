@@ -3,7 +3,7 @@
 //   node scripts/council.mjs              fourteen letters, one after another
 //   node scripts/council.mjs --pause 30   with half a minute between letters
 //   node scripts/council.mjs --crowd 4    four letters at the same moment
-import { writeFileSync, existsSync } from "node:fs";
+import { mkdirSync, writeFileSync, existsSync } from "node:fs";
 import { AsyncLocalStorage } from "node:async_hooks";
 import { run } from "../lib/workshop.ts";
 import { examples } from "../lib/letter.ts";
@@ -149,7 +149,8 @@ else
   }
 const out = process.argv.includes("--out")
   ? process.argv[process.argv.indexOf("--out") + 1]
-  : "docs/m4/" + (crowd ? "crowd" : "evaluation") + ".json";
+  : "output/" + (crowd ? "crowd" : "evaluation") + ".json";
+mkdirSync("output", { recursive: true });
 writeFileSync(out, JSON.stringify(results, null, 2) + "\n");
 const ms = results
   .filter((r) => !r.error)

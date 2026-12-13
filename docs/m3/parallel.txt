@@ -1,6 +1,0 @@
-2 2552 5 The elves are busy. Wait a minute and try again. [ 200, 200, 200, 200, 429 ] 903
-4 6861 7 Pip [
-  200, 200, 200,
-  200, 200, 429,
-  200
-] 183

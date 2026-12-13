@@ -8,7 +8,7 @@
     "start": "next start",
     "test": "vitest run",
     "evaluate": "node scripts/council.mjs --pause 30",
-    "hosted": "node scripts/council.mjs --only 6 --out .cache/hosted.json",
+    "hosted": "node scripts/council.mjs --only 6 --out output/hosted.json",
     "verify": "node scripts/audit.mjs",
     "browser": "node scripts/browser.mjs"
   },

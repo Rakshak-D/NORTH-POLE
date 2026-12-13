@@ -1,9 +1,0 @@
-
- RUN  v5.1.2 C:/RAKSHAK/MY CODE/NORTH-POLE
-
-
- Test Files  3 passed (3)
-      Tests  80 passed (80)
-   Start at  10:22:12
-   Duration  1.46s (tests 67%, import 27%, transform 4%, worker 1%)
-

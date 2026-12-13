@@ -1,4 +1,4 @@
-# Upload only what the build needs. Evidence and captures stay in the repository.
+# Upload only what the build needs. Keep evidence local.
 /*
 !/app
 !/lib
@@ -7,3 +7,5 @@
 !/package-lock.json
 !/next.config.mjs
 !/tsconfig.json
+/app/**/*.test.ts
+/lib/**/*.test.ts

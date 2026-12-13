@@ -1,7 +1,7 @@
 import { strict as assert } from "node:assert";
-import { writeFileSync } from "node:fs";
+import { mkdirSync, writeFileSync } from "node:fs";
 import { examples } from "../lib/letter.ts";
-const origin = "http://127.0.0.1:3198";
+const origin = process.env.APP_URL || "http://127.0.0.1:3000";
 const post = (letter, site = origin) =>
   fetch(origin + "/api/workshop", {
     method: "POST",
@@ -32,7 +32,8 @@ for await (const part of res.body.pipeThrough(new TextDecoderStream())) {
   events.push(...lines.map((line) => JSON.parse(line)));
 }
 const record = { input, events, chunks, ms: Date.now() - start };
-writeFileSync("docs/m4/stream.json", JSON.stringify(record, null, 2) + "\n");
+mkdirSync("output", { recursive: true });
+writeFileSync("output/stream.json", JSON.stringify(record, null, 2) + "\n");
 console.log(
   "Cross-site 403, invalid 400, size 413, streamed 200 no-store",
   chunks,

@@ -1,6 +1,0 @@
-> north-pole@1.0.0 browser
-> node scripts/browser.mjs
-
-1440 2472 Merry
-390 1994 Merry
-Browser checks passed

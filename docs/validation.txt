@@ -1,4 +1,0 @@
-workshop [ 4991, 5210, 5281, 5298, 5446 ] ms, eligible 14
-baseline [ 2078, 2083, 2109, 2156, 2181 ] ms, eligible 14
-browser [ 5577, 5993 ] ms, eligible 6
-Recorded clause references, competing gift IDs, prices, cited questions and verdict eligibility passed.
