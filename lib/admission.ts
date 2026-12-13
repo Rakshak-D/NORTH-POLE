@@ -1,5 +1,6 @@
 import { checkRateLimit } from "@vercel/firewall";
 import { letter } from "./letter";
+import { gatewayIdentity } from "./model";
 export async function admit(req: Request) {
   const reject = (status: number) =>
     new Response(null, {
@@ -28,7 +29,12 @@ export async function admit(req: Request) {
     return reject(415);
   if (Number(req.headers.get("content-length")) > 4096) return reject(413);
   if (process.env.VERCEL === "1") {
-    if (process.env.AI_PROVIDER !== "groq") return reject(503);
+    const provider = process.env.AI_PROVIDER;
+    if (
+      !(provider === "gateway" && gatewayIdentity()) &&
+      !(provider === "groq" && process.env.GROQ_API_KEY)
+    )
+      return reject(503);
     try {
       const gate = await checkRateLimit("north-pole-letters", {
         request: req,

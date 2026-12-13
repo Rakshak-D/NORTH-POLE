@@ -113,7 +113,7 @@ test("abort stops retries", async () => {
   await expect(
     ask(test1, z.string(), AbortSignal.abort()),
   ).rejects.toMatchObject({ name: "AbortError" });
-  expect(mock).toHaveBeenCalledTimes(1);
+  expect(mock).not.toHaveBeenCalled();
 });
 
 test("missing Groq credentials fail before network access", async () => {

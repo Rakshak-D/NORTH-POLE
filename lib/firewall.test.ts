@@ -10,6 +10,7 @@ test("production firewall SDK handles upstream limits, recovery and missing conf
   vi.stubEnv("NODE_ENV", "production");
   vi.stubEnv("VERCEL", "1");
   vi.stubEnv("AI_PROVIDER", "groq");
+  vi.stubEnv("GROQ_API_KEY", "test-only");
   const request = () =>
     new Request("https://workshop.example/api/workshop", {
       method: "POST",

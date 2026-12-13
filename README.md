@@ -13,13 +13,13 @@ Node 24 and npm.
 
 For the production build run `npm run build`, then `npm start -- -H 127.0.0.1 -p 3198`.
 
-Hosted inference sends the letter to Groq, so write about made-up people. To work offline set `AI_PROVIDER=ollama`. The prompts were tuned for the hosted models and the local path was not retested in M4.
+Use fictional letters only. On Vercel set `AI_PROVIDER=gateway`, enable OIDC, and configure the firewall and automation protection in [the deployment guide](docs/m4/deployment.md). The server uses Vercel-managed GPT-OSS 20B and 120B. A sensitive `GROQ_API_KEY` enables independent Groq fallback during throttling, capacity or transport failures. Local development supports `AI_PROVIDER=groq` and offline `AI_PROVIDER=ollama`.
 
 ## How a letter travels
 
 1. `lib/admission.ts` checks origin, size, shape and the firewall limit.
 2. `lib/workshop.ts` asks for three gifts in parallel, then one argument, then one verdict: five model calls when nothing needs a second try.
-3. `lib/model.ts` sends each call to the model that does it best and moves to another model’s allowance on a 429.
+3. `lib/model.ts` caps each generation at four attempts and a letter at ten provider requests. All three initial readings run in parallel. Retries share cooldowns and run one at a time. Cloud stages have a 45-second deadline inside a 110-second request deadline.
 4. Code, not the model, checks quotations, budget, ownership, exclusions and Santa’s eligible choices.
 5. `lib/voices.ts` holds the prompts and worked examples.
 

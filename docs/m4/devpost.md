@@ -4,7 +4,7 @@
 
 ## Elevator pitch
 
-Write Santa a letter about someone imaginary. Three elves who disagree about everything each tie on a gift, then argue over your words. Place your bet, break the wax seal and see whose gift Santa picks.
+Write Santa a letter about someone imaginary. Three elves with different priorities each tie on a gift, then argue over your words. Place your bet, break the wax seal and see whose gift Santa picks.
 
 ## Inspiration
 
@@ -26,7 +26,7 @@ Their voices come from worked examples instead of lists of adjectives. The model
 
 ## Challenges
 
-An earlier version leaned on one model, and one letter could use most of its minute’s allowance. A second letter soon after could fail. Groq meters each model separately, so the workshop now moves a call to another model when the first is busy. The total is still limited, so a very busy day can fill the post room.
+An earlier version leaned on one model, and one letter could use most of its minute’s allowance. A second letter soon after could fail. The workshop now uses Vercel AI Gateway with Groq as a backup. Parallel elves share a retry limit so they can’t keep asking a busy provider for the same letter. A busy day can still fill the post room.
 
 The harder problem was making the argument worth reading. Early elves asked “Why choose this over that?” and answered politely. Short examples of funny, specific, honest lines did more than any instruction.
 
@@ -44,7 +44,7 @@ Real shop prices, and a council that remembers what you gave last year.
 
 ## Built with
 
-Next.js, React, TypeScript, Zod, Groq, OpenAI gpt-oss-120b, OpenAI gpt-oss-20b, Qwen 3.8 27B, Web Audio, SVG, CSS, Vitest, Playwright, Vercel Firewall SDK
+Next.js, React, TypeScript, Zod, Vercel AI Gateway, Groq, OpenAI gpt-oss-120b, OpenAI gpt-oss-20b, Qwen 3.8 27B, Web Audio, SVG, CSS, Vitest, Playwright, Vercel Firewall SDK
 
 ## Credits
 

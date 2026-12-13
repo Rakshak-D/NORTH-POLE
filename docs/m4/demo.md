@@ -1,6 +1,6 @@
 # Three-minute demo
 
-Do not test on the demo key beforehand. The daily allowance is small and was spent once already. Send one letter an hour before to check it. Use a fresh page. Turn sound on. Keep `output/playwright/m4/after/workshop.webm` open in another tab.
+Keep the protected preview signed in for rehearsals. Have submission/recording-live.webm available as the backup. Introduce it as a recording of the hosted application.
 
 **0:00 Hook.** “Every family has three kinds of gift-giver. The practical one, the sentimental one, and the one who buys a rubber chicken. I put all three in a workshop and made them argue.”
 
@@ -14,7 +14,7 @@ Do not test on the demo key beforehand. The daily allowance is small and was spe
 
 **2:10 Seal.** Break it. Read Santa’s reply, then the line under the tags about your bet.
 
-**2:30 Engineering.** “Three models, each with its own allowance. When one is busy the work moves to another. The models write. Code handles the money, the quotations and what Santa may choose.”
+**2:30 Engineering.** “Two GPT-OSS models through Vercel AI Gateway, with Groq as a backup. Each letter has a shared retry limit. The models write. Code handles the money, the quotations and what Santa may choose.”
 
 **2:45 PS.** Choose Add a PS and type one new rule. “And it all starts again.” End there, or let it run during questions.
 

@@ -35,6 +35,7 @@ test("reject cross origin", async () =>
 test("Vercel refuses missing or unavailable limits, blocks floods and allows a checked request", async () => {
   vi.stubEnv("VERCEL", "1");
   vi.stubEnv("AI_PROVIDER", "groq");
+  vi.stubEnv("GROQ_API_KEY", "test-only");
   const gate = vi.mocked(checkRateLimit);
   gate
     .mockResolvedValueOnce({ rateLimited: false, error: "not-found" })
@@ -109,6 +110,16 @@ test("unsafe output never reaches a gift tag", async () => {
     run(examples[0], emit, new AbortController().signal),
   ).rejects.toThrow();
   expect(emit).not.toHaveBeenCalled();
+});
+test("Gateway needs OIDC and the same distributed firewall", async () => {
+  vi.stubEnv("VERCEL", "1");
+  vi.stubEnv("AI_PROVIDER", "gateway");
+  vi.stubEnv("VERCEL_OIDC_TOKEN", "");
+  await expect(admit(request())).resolves.toMatchObject({ status: 503 });
+  vi.stubEnv("VERCEL_OIDC_TOKEN", "mock-identity");
+  vi.mocked(checkRateLimit).mockResolvedValueOnce({ rateLimited: true });
+  await expect(admit(request())).resolves.toMatchObject({ status: 429 });
+  expect(checkRateLimit).toHaveBeenCalledTimes(1);
 });
 test("Groq strict contract is bounded, nonstreaming and validated locally", async () => {
   vi.stubEnv("AI_PROVIDER", "groq");

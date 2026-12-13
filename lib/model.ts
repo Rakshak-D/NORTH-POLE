@@ -1,7 +1,15 @@
 import { z } from "zod";
+import { getVercelOidcTokenSync } from "@vercel/oidc";
 import { setTimeout as pause } from "node:timers/promises";
 import type { Message } from "./voices.ts";
 export class Problem extends Error {}
+export function gatewayIdentity() {
+  try {
+    return getVercelOidcTokenSync();
+  } catch {
+    return undefined;
+  }
+}
 const bad = "The workshop received an unreadable reply. Please try again.";
 const busy = "The post room is full. Wait a minute, then resend your letter.";
 // A daily allowance refills over hours, so a minute would be a false promise.
@@ -74,87 +82,156 @@ function request(
         },
   };
 }
+// One shared ledger per letter. The first readings stay parallel. Recovery
+// is single-file so siblings see updated cooldowns before trying again.
+export function inferenceLedger() {
+  return {
+    remaining: 10,
+    cooldown: new Map<string, number>(),
+    queue: Promise.resolve(),
+    fallback: false,
+  };
+}
+
+export function retryDelay(header: string | null, now = Date.now()) {
+  if (!header?.trim()) return 5000;
+  const value = header.trim();
+  const ms = /^\d+(\.\d+)?$/.test(value)
+    ? Number(value) * 1000
+    : /^[A-Z][a-z]{2},/.test(value)
+      ? Date.parse(value) - now
+      : NaN;
+  return Number.isFinite(ms) ? Math.max(500, ms) : 5000;
+}
+
+const endpoints = {
+  gateway: "https://ai-gateway.vercel.sh/v1/chat/completions",
+  groq: "https://api.groq.com/openai/v1/chat/completions",
+  ollama: "http://127.0.0.1:11434/api/chat",
+};
+
 export async function ask<T extends z.ZodType>(
   messages: Message[],
   schema: T,
   signal: AbortSignal,
   {
+    ledger = inferenceLedger(),
     route = "deep" as keyof typeof routes,
     // Lapses worth another try, though not worth failing a whole letter over.
     lapse = (() => false) as (value: z.output<T>) => boolean,
     onWait = (() => {}) as (seconds: number) => void,
   } = {},
 ): Promise<z.output<T>> {
-  const cloud = process.env.AI_PROVIDER === "groq";
+  const primary = process.env.AI_PROVIDER || "ollama";
+  const groq = process.env.GROQ_API_KEY;
+  const oidc = primary === "gateway" ? gatewayIdentity() : undefined;
   if (
-    (cloud && !process.env.GROQ_API_KEY) ||
-    (!cloud && process.env.AI_PROVIDER && process.env.AI_PROVIDER !== "ollama")
+    !["gateway", "groq", "ollama"].includes(primary) ||
+    (primary === "gateway" && !oidc) ||
+    (primary === "groq" && !groq)
   )
     throw new Problem(
       "The workshop needs its server AI settings. Please try later.",
     );
-  let models = cloud
-    ? [...routes[route]]
-    : [process.env.OLLAMA_MODEL || "gemma4:e2b"];
-  const ready = new Map<string, number>();
-  const giveUp = Date.now() + patience;
+  const cloud = primary !== "ollama";
+  const duration = cloud ? patience : 60000;
+  const deadline = Date.now() + duration;
+  const stage = AbortSignal.any([signal, AbortSignal.timeout(duration)]);
   let failure = bad;
-  for (let attempt = 0; attempt < tries;) {
-    if (!models.length)
-      throw new Problem(
-        "The AI workshop is unavailable. Keep your letter and try again later.",
-      );
-    const free = (m: string) => ready.get(m) ?? 0;
-    const model =
-      models.find((m) => free(m) <= Date.now()) ??
-      models.reduce((a, b) => (free(b) < free(a) ? b : a));
-    const wait = free(model) - Date.now();
-    if (wait > 0) {
-      if (Date.now() + wait > giveUp)
-        throw new Problem(wait > 75_000 ? spent : busy);
-      onWait(Math.ceil(wait / 1000));
-      // A little spread keeps waiting letters from all returning together.
-      await pause(wait + Math.random() * 400, null, { signal });
+  let rotation = 0;
+  for (let attempt = 0; attempt < tries; attempt++) {
+    let unlock: (() => void) | undefined;
+    if (attempt || ledger.fallback) {
+      const previous = ledger.queue;
+      const turn = new Promise<void>((resolve) => {
+        unlock = resolve;
+      });
+      ledger.queue = previous.then(() => turn);
+      try {
+        await new Promise<void>((resolve, reject) => {
+          stage.throwIfAborted();
+          const stop = () => reject(stage.reason);
+          stage.addEventListener("abort", stop, { once: true });
+          void previous.then(() => {
+            stage.removeEventListener("abort", stop);
+            resolve();
+          });
+        });
+      } catch {
+        unlock?.();
+        signal.throwIfAborted();
+        throw new Problem(busy);
+      }
     }
     try {
-      const res = await fetch(
-        cloud
-          ? "https://api.groq.com/openai/v1/chat/completions"
-          : "http://127.0.0.1:11434/api/chat",
-        {
-          method: "POST",
-          redirect: "error",
-          cache: "no-store",
-          headers: {
-            "Content-Type": "application/json",
-            ...(cloud
-              ? { Authorization: "Bearer " + process.env.GROQ_API_KEY }
-              : {}),
-          },
-          signal: AbortSignal.any([
-            signal,
-            AbortSignal.timeout(cloud ? 20_000 : 60_000),
-          ]),
-          body: JSON.stringify(request(model, cloud, messages, schema)),
-        },
+      signal.throwIfAborted();
+      const gateway = primary === "gateway" && !ledger.fallback;
+      const provider = gateway ? "gateway" : cloud ? "groq" : "ollama";
+      const models = gateway
+        ? route === "deep"
+          ? [deep, spare]
+          : [spare, deep]
+        : cloud
+          ? routes[route]
+          : [process.env.OLLAMA_MODEL || "gemma4:e2b"];
+      const ordered = models.map(
+        (_, i) => models[(i + rotation) % models.length],
       );
-      if (res.status === 429) {
-        const seconds = Number(res.headers.get("retry-after"));
-        ready.set(
-          model,
-          Date.now() + 1000 * (seconds >= 0 ? Math.max(seconds, 0.5) : 5),
-        );
-        continue;
+      const key = (m: string) => provider + ":" + m;
+      const free = (m: string) => ledger.cooldown.get(key(m)) ?? 0;
+      const model =
+        ordered.find((m) => free(m) <= Date.now()) ??
+        ordered.reduce((a, b) => (free(a) < free(b) ? a : b));
+      const wait = free(model) - Date.now();
+      if (!ledger.remaining || Date.now() + Math.max(0, wait) >= deadline)
+        throw new Problem(wait > 75000 ? spent : busy);
+      if (wait > 0) {
+        onWait(Math.ceil(wait / 1000));
+        await pause(wait, null, { signal: stage });
       }
-      if (res.status === 401 || res.status === 403)
+      const left = deadline - Date.now();
+      if (left <= 0) throw new Problem(busy);
+      ledger.remaining--;
+      const res = await fetch(endpoints[provider], {
+        method: "POST",
+        redirect: "error",
+        cache: "no-store",
+        headers: {
+          "Content-Type": "application/json",
+          ...(cloud
+            ? { Authorization: "Bearer " + (gateway ? oidc : groq) }
+            : {}),
+        },
+        signal: AbortSignal.any([
+          stage,
+          AbortSignal.timeout(Math.min(left, cloud ? 20000 : 60000)),
+        ]),
+        body: JSON.stringify(request(model, cloud, messages, schema)),
+      });
+      if (!res.ok) {
+        void res.body?.cancel().catch(() => {});
+        const status = res.status;
+        if (
+          status === 429 ||
+          status === 402 ||
+          status === 404 ||
+          status >= 500
+        ) {
+          const delay =
+            status === 402 || status === 404
+              ? Infinity
+              : retryDelay(res.headers.get("retry-after"));
+          const until = Date.now() + delay;
+          for (const m of gateway && status !== 404 ? models : [model])
+            ledger.cooldown.set(key(m), Math.max(free(m), until));
+          if (gateway && groq && status !== 404) ledger.fallback = true;
+          failure = delay > 75000 ? spent : busy;
+          continue;
+        }
         throw new Problem(
           "The AI workshop is unavailable. Keep your letter and try again later.",
         );
-      if (res.status === 404) {
-        models = models.filter((m) => m !== model);
-        continue;
       }
-      if (!res.ok) throw new Error("provider " + res.status);
       const data = await res.json();
       const value = schema.parse(
         JSON.parse(
@@ -175,9 +252,17 @@ export async function ask<T extends z.ZodType>(
           : e instanceof TypeError && /fetch/i.test(e.message)
             ? "Cannot reach the model. Check your AI connection and retry."
             : bad;
-      attempt++;
-      // A second opinion beats asking the same model the same thing again.
-      if (models.length > 1) models = [...models.slice(1), models[0]];
+      if (
+        primary === "gateway" &&
+        groq &&
+        e instanceof Error &&
+        (e.name === "TimeoutError" ||
+          (e instanceof TypeError && /fetch/i.test(e.message)))
+      )
+        ledger.fallback = true;
+      rotation++;
+    } finally {
+      unlock?.();
     }
   }
   throw new Problem(failure);

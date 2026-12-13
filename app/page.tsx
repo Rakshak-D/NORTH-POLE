@@ -363,6 +363,11 @@ export default function Workshop() {
         <Postmark />
         {open && winner ? (
           <div className="reply">
+            {recorded && (
+              <div className="limit">
+                <b>{recorded}</b>
+              </div>
+            )}
             <h2>Dear friend,</h2>
             <h3>{winner.gift}</h3>
             <strong>{price(winner)}</strong>

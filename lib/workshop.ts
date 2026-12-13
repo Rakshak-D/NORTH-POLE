@@ -12,7 +12,7 @@ import {
   type EventData,
   type Elf,
 } from "./letter.ts";
-import { ask, Problem } from "./model.ts";
+import { ask, Problem, inferenceLedger } from "./model.ts";
 import { council, pitch, santa } from "./voices.ts";
 export { ask, Problem };
 // Reject concrete claims before they can enter the streamed record.
@@ -247,6 +247,7 @@ export async function run(
   signal: AbortSignal,
 ) {
   const input = letter.parse(raw);
+  const ledger = inferenceLedger();
   const lines = split(input.text).map((s) => s.trim());
   const refs = lines.map((_, i) => "L" + (i + 1));
   const quote = (ref: string) => ref + " " + lines[refs.indexOf(ref)];
@@ -286,6 +287,7 @@ export async function run(
           {
             // Two different models, so the elves do not share one imagination.
             route: id === "Bramble" ? "deep" : "lively",
+            ledger,
             lapse: (t) => off(t.pitch),
             onWait,
           },
@@ -333,7 +335,8 @@ export async function run(
     }),
     signal,
     {
-      route: "lively",
+      route: process.env.AI_PROVIDER === "gateway" ? "deep" : "lively",
+      ledger,
       // Nobody opens every line the same way or scolds themselves by name.
       lapse: (a) =>
         giftKeys.some((g, i) => {
@@ -391,7 +394,8 @@ export async function run(
     }),
     signal,
     {
-      route: "lively",
+      route: process.env.AI_PROVIDER === "gateway" ? "deep" : "lively",
+      ledger,
       lapse: (v) =>
         off(v.reason, v.tradeoff, v.moment) ||
         /\b(?:elf|elves|bramble|merry|pip)\b/i.test(

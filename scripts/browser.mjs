@@ -264,6 +264,7 @@ try {
       await page.locator("nav").getByRole("button", { name: "Next" }).click();
     await button("Break Santa").click();
     await page.locator(".reply").waitFor();
+    await page.locator(".reply").getByText("Recorded live").waitFor();
     await snap("verdict", true);
     await ctx.close();
     done(width + " wide");
