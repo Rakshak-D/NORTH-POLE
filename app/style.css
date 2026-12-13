@@ -2497,6 +2497,8 @@ main[data-scene="verdict"] .sheet {
 
 /* painted once, invisibly, ahead of the press (inert, so never reachable) */
 main[data-view="outside"][data-warm] .inside {
+  /* A delayed visibility change here can block focus when Send is pressed. */
+  transition-delay: 0s;
   visibility: visible;
   opacity: 0.002;
 }
