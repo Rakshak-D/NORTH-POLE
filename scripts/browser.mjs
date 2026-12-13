@@ -145,10 +145,10 @@ for (const size of sizes) {
   const ctx = await b.newContext({ viewport: { width: 1440, height: 900 } }); const p = await ctx.newPage(); p.setDefaultTimeout(20000);
   await mock(p, council(run.input.text, "40"));
   await p.goto(url); await ready(p); await p.locator("textarea").focus(); await p.keyboard.type(run.input.text); for (let i = 0; i < 5; i++) await p.keyboard.press("Tab"); /* three sample letters, currency, amount */ await p.keyboard.type("40");
-  await p.keyboard.press("Tab"); const name = await p.evaluate(() => document.activeElement.textContent); assert.match(name, /Send to the workshop/);
+  /* the optional gift checkbox sits before Send; some engines (Safari) skip checkboxes when tabbing */ let name = ""; for (let i = 0; i < 2 && !/Send to the workshop/.test(name); i++) { await p.keyboard.press("Tab"); name = await p.evaluate(() => document.activeElement.textContent); } assert.match(name, /Send to the workshop/);
   await p.keyboard.press("Enter"); await p.waitForTimeout(1500);
-  const where = await p.evaluate(() => ({ inside: !!document.activeElement.closest(".inside"), outsideFocusable: [...document.querySelectorAll(".outside button, .outside textarea")].some((e) => e.offsetParent && !e.closest("[inert]")) }));
-  assert.equal(where.inside, true, "focus moves into the room"); assert.equal(where.outsideFocusable, false, "the street is inert once you are inside");
+  const where = await p.evaluate(() => ({ at: document.activeElement.tagName + "." + document.activeElement.className + " in scene " + document.querySelector("main").dataset.scene, inside: !!document.activeElement.closest(".inside"), outsideFocusable: [...document.querySelectorAll(".outside button, .outside textarea")].some((e) => e.offsetParent && !e.closest("[inert]")) }));
+  assert.equal(where.inside, true, "focus moves into the room (focus was on " + where.at + ")"); assert.equal(where.outsideFocusable, false, "the street is inert once you are inside");
   const seen = new Set();
   for (let i = 0; i < 80; i++) { await p.keyboard.press("Tab"); const t = await p.evaluate(() => { const e = document.activeElement; return (e.getAttribute("aria-label") || e.textContent || e.tagName).trim().slice(0, 40); }); seen.add(t); if (/Read full council/.test(t)) break; }
   for (const need of [/show the sentence behind their gift/, /Back this gift/, /Replay this exchange/, /Break Santa/, /Edit letter/, /Read full council/]) assert.ok([...seen].some((s) => need.test(s)), "reachable by keyboard: " + need);

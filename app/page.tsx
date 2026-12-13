@@ -487,7 +487,7 @@ export default function Workshop() {
             New letter
           </button>
           {winner && !recorded && giftStatus && (
-            <span className="gift-status" role="status">
+            <span className="gift-status" role="status" data-state={giftStatus}>
               {giftStatus === "pending"
                 ? "Writing your three envelopes…"
                 : "Story gift unavailable. Santa’s choice is yours to keep."}
@@ -683,7 +683,7 @@ export default function Workshop() {
                   checked={makeGift}
                   onChange={(e) => requestGift(e.target.checked)}
                 />
-                Include a printable AI story gift after Santa chooses
+                Also wrap a playable gift: three envelopes to give, play or print
               </label>
               {error && !sent && <p role="alert">{error}</p>}
               <button type="submit" className="primary">

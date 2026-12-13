@@ -83,7 +83,15 @@ try {
     await p.locator("[data-scene=council]").waitFor();
     await click("Break Santa’s seal");
     await p.locator("[data-scene=verdict]").waitFor();
+    const ready = async () => {
+      const untie = p.getByRole("button", { name: "Untie the ribbon", exact: true });
+      if (await untie.count()) await untie.click();
+      await p.locator("#personal").waitFor();
+    };
     await click("Open story gift");
+    assert.equal(await p.locator("dialog").getAttribute("data-stage"), "wrap");
+    await shot("parcel");
+    await ready();
     await p.locator("#personal").fill("<script>");
     assert.ok(
       await p.getByRole("button", { name: "Wrap and play" }).isDisabled(),
@@ -101,6 +109,14 @@ try {
     await f.locator("#guess").press("Enter");
     await f.getByText(/still shut/).waitFor();
     await f.locator("#help").click();
+    await f.locator("#guess").fill("");
+    // The key is tappable: letters fill the slots and the word opens the seal.
+    for (const ch of "SOUP") await f.locator(".tile[data-l=" + ch + "]").click();
+    assert.equal(await f.locator("#guess").inputValue(), "SOUP");
+    assert.equal((await f.locator(".slot b").allTextContents()).join(""), "SOUP");
+    await f.getByText(/seal gives way/).waitFor();
+    await f.locator("#back").click();
+    assert.equal(await f.locator("#guess").inputValue(), "SOU");
     await f.locator("#guess").fill(" Soup ");
     await f.locator("#guess").press("Enter");
     await f.locator(".route").first().focus();
@@ -124,6 +140,20 @@ try {
       assert.equal(await f.locator("[data-ink=gold]").count(), 1);
       assert.equal(await f.locator("[data-ink=pine]").count(), 1);
     } else assert.match(await f.locator("#cue").textContent(), /answer/);
+    await f.locator("#lastbtn").click();
+    assert.match(
+      await f.locator("#noteBox").textContent(),
+      /Let.s invent the last verse together/,
+    );
+    await f.locator("body").evaluate(() => {
+      window.print = () => {};
+    });
+    await f.locator("#keep").click();
+    assert.equal(
+      await f.locator("#cardBody h2").textContent(),
+      await f.locator("#place").textContent(),
+    );
+    assert.ok(await f.locator("body.keeping").count());
     await f.locator("#again").click();
     assert.equal(await f.locator("[data-ink=pine]").count(), 0);
     await f.locator("#finish").click();
@@ -143,13 +173,23 @@ try {
       fileText.includes("Personalized dining stool") &&
         !fileText.includes(fixture.input.text),
     );
+    await click("Edit note");
+    assert.equal(
+      await p.locator("#personal").inputValue(),
+      "Let's invent the last verse together.",
+    );
+    await click("Wrap and play");
+    await f.locator("#guess").waitFor();
     await click("Back to Santa");
     assert.equal(await p.locator("dialog").count(), 0);
     await click("Replay council");
     await click("Break Santa’s seal");
     await click("Open story gift");
+    await ready();
     await click("Wrap and play");
     await f.locator("#guess").waitFor();
+    // Escape must close the gift even when focus is inside the sandboxed game.
+    await f.locator("#guess").focus();
     await p.keyboard.press("Escape");
     await p.locator("dialog").waitFor({ state: "detached" });
     await click("New letter");
