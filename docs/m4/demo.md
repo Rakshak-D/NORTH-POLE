@@ -1,6 +1,8 @@
 # Three-minute demo
 
-Keep the protected preview signed in for rehearsals. Have submission/recording-live.webm available as the backup. Introduce it as a recording of the hosted application.
+[Open NORTH POLE](https://north-pole-dusky.vercel.app) · [Source code](https://github.com/Rakshak-D/NORTH-POLE)
+
+Open the public link in a fresh window for rehearsals. Have submission/recording-live.webm available as the backup. Introduce it as a recording of the hosted application.
 
 **0:00 Hook.** “Every family has three kinds of gift-giver. The practical one, the sentimental one, and the one who buys a rubber chicken. I put all three in a workshop and made them argue.”
 
