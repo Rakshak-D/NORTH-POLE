@@ -1,0 +1,2342 @@
+[
+  {
+    "index": 7,
+    "input": {
+      "text": "Mina swims in the lake every morning, even in December. She already has a wetsuit. Her hands never warm up after.",
+      "budget": "35",
+      "currency": "EUR"
+    },
+    "ms": 2837,
+    "firstTag": 377,
+    "calls": [
+      {
+        "at": 154,
+        "model": "openai/gpt-oss-120b",
+        "status": 429
+      },
+      {
+        "at": 373,
+        "model": "qwen/qwen3.8-27b",
+        "status": 200,
+        "tokens": 596,
+        "content": {
+          "evidence": "L3",
+          "ideas": [
+            "electric hand warmers",
+            "merino wool gloves",
+            "warm compress pack"
+          ],
+          "gift": "Merino wool hand warmers",
+          "price": "25",
+          "pitch": "Cold fingers drain the joy from the plunge. These trap her own heat, so she feels the water, not the bite."
+        }
+      },
+      {
+        "at": 472,
+        "model": "qwen/qwen3.8-27b",
+        "status": 200,
+        "tokens": 624,
+        "content": {
+          "evidence": "Her hands never warm up after.",
+          "ideas": [
+            "Neoprene hand warmers",
+            "Insulated swim cap",
+            "Cold plunge thermometer"
+          ],
+          "gift": "Neoprene hand warmers",
+          "price": "24",
+          "pitch": "Her hands are ice blocks! These traps heat before you even dive in. She’ll feel like a dragon."
+        }
+      },
+      {
+        "at": 516,
+        "model": "openai/gpt-oss-120b",
+        "status": 429
+      },
+      {
+        "at": 519,
+        "model": "qwen/qwen3.8-27b",
+        "status": 200,
+        "tokens": 601,
+        "content": {
+          "evidence": "L3",
+          "ideas": [
+            "fleece lined mittens",
+            "hand warmers",
+            "thermal swim gloves"
+          ],
+          "gift": "fleece lined mittens",
+          "price": "15",
+          "pitch": "Wetsuit keeps the body warm, not the fingers. Mittens solve the cold hand problem instantly."
+        }
+      },
+      {
+        "at": 780,
+        "model": "openai/gpt-oss-20b",
+        "status": 200,
+        "tokens": 768,
+        "content": {
+          "evidence": "L3",
+          "ideas": [
+            "reusable heat‑able hand warmers",
+            "thermal gloves",
+            "hand‑warmers pack"
+          ],
+          "gift": "Reusable heat‑able hand warmers",
+          "price": "28",
+          "pitch": "Mina swims cold, her hands stay chilly. These reusable warmers heat in her pocket, stay warm for hours, and are a splash‑proof, budget‑friendly fix."
+        }
+      },
+      {
+        "at": 1320,
+        "model": "qwen/qwen3.8-27b",
+        "status": 200,
+        "tokens": 649,
+        "content": {
+          "evidence": "L3",
+          "ideas": [
+            "Insulated neoprene gloves",
+            "Chemical hand warmers",
+            "Hand warmers"
+          ],
+          "gift": "Insulated neoprene gloves",
+          "price": "25",
+          "pitch": "Wool soaks, but neoprene keeps the lake out! Her hands stay dry and toasty, ready to wave goodbye to the cold."
+        }
+      },
+      {
+        "at": 2446,
+        "model": "qwen/qwen3.8-27b",
+        "status": 200,
+        "tokens": 1092,
+        "content": {
+          "G1": {
+            "by": "Pip",
+            "evidence": "L1",
+            "challenge": "Mittens? In a lake? They turn into sponges. Then she is swimming with wet mittens.",
+            "answer": "They do not. She wears them on the shore. The fingers stop crying there.",
+            "outcome": "hold"
+          },
+          "G2": {
+            "by": "Bramble",
+            "evidence": "L1",
+            "challenge": "Merino soaks through in seconds. She will freeze solid before she can even paddle back.",
+            "answer": "True. But if she hates the cold, she stops swimming. I want her to keep going.",
+            "outcome": "concede"
+          },
+          "G3": {
+            "by": "Merry",
+            "evidence": "L2",
+            "challenge": "Neoprene is thick. It blocks the water. She will feel like a clumsy penguin, not a swimmer.",
+            "answer": "She waves goodbye to the cold, not the water. The thickness is the point, Merry.",
+            "outcome": "hold"
+          }
+        }
+      },
+      {
+        "at": 2501,
+        "model": "openai/gpt-oss-120b",
+        "status": 429
+      },
+      {
+        "at": 2835,
+        "model": "qwen/qwen3.8-27b",
+        "status": 200,
+        "tokens": 1026,
+        "content": {
+          "weighed": "G3",
+          "pick": "G1",
+          "reason": "Her hands never warm up, so the cold follows her home. Mittens fix that on the shore, where the wetsuit cannot.",
+          "tradeoff": "Neoprene gloves would have kept her dry in the water, but she needs the touch of the lake.",
+          "moment": "Leave them on the table by the door, ready for the morning walk."
+        }
+      }
+    ],
+    "events": [
+      {
+        "tag": {
+          "evidence": "L3 Her hands never warm up after.",
+          "gift": "Merino wool hand warmers",
+          "price": "25",
+          "currency": "EUR",
+          "why": "Cold fingers drain the joy from the plunge. These trap her own heat, so she feels the water, not the bite.",
+          "id": "Merry",
+          "clause": "L3",
+          "stamp": ""
+        }
+      },
+      {
+        "tag": {
+          "evidence": "L3 Her hands never warm up after.",
+          "gift": "Fleece lined mittens",
+          "price": "15",
+          "currency": "EUR",
+          "why": "Wetsuit keeps the body warm, not the fingers. Mittens solve the cold hand problem instantly.",
+          "id": "Bramble",
+          "clause": "L3",
+          "stamp": ""
+        }
+      },
+      {
+        "tag": {
+          "evidence": "L3 Her hands never warm up after.",
+          "gift": "Insulated neoprene gloves",
+          "price": "25",
+          "currency": "EUR",
+          "why": "Wool soaks, but neoprene keeps the lake out! Her hands stay dry and toasty, ready to wave goodbye to the cold.",
+          "id": "Pip",
+          "clause": "L3",
+          "stamp": ""
+        }
+      },
+      {
+        "notes": [
+          {
+            "speaker": "Pip",
+            "target": "Bramble",
+            "gift": "Fleece lined mittens",
+            "evidence": "L1 Mina swims in the lake every morning, even in December.",
+            "question": "Mittens? In a lake? They turn into sponges. Then she is swimming with wet mittens.",
+            "answer": "They do not. She wears them on the shore. The fingers stop crying there.",
+            "outcome": "hold"
+          },
+          {
+            "speaker": "Bramble",
+            "target": "Merry",
+            "gift": "Merino wool hand warmers",
+            "evidence": "L1 Mina swims in the lake every morning, even in December.",
+            "question": "Merino soaks through in seconds. She will freeze solid before she can even paddle back.",
+            "answer": "True. But if she hates the cold, she stops swimming. I want her to keep going.",
+            "outcome": "concede"
+          },
+          {
+            "speaker": "Merry",
+            "target": "Pip",
+            "gift": "Insulated neoprene gloves",
+            "evidence": "L2 She already has a wetsuit.",
+            "question": "Neoprene is thick. It blocks the water. She will feel like a clumsy penguin, not a swimmer.",
+            "answer": "She waves goodbye to the cold, not the water. The thickness is the point, Merry.",
+            "outcome": "hold"
+          }
+        ]
+      },
+      {
+        "verdict": {
+          "pick": "Bramble",
+          "weighed": "Merino soaks through in seconds. She will freeze solid before she can even paddle back.",
+          "reason": "Her hands never warm up, so the cold follows her home. Mittens fix that on the shore, where the wetsuit cannot.",
+          "tradeoff": "Neoprene gloves would have kept her dry in the water, but she needs the touch of the lake.",
+          "moment": "Leave them on the table by the door, ready for the morning walk."
+        }
+      }
+    ]
+  },
+  {
+    "index": 8,
+    "input": {
+      "text": "My neighbour Sef feeds everyone on our street. He never sits down to eat himself. He has too many pans.",
+      "budget": "40",
+      "currency": "USD"
+    },
+    "ms": 13843,
+    "firstTag": 286,
+    "calls": [
+      {
+        "at": 48,
+        "model": "openai/gpt-oss-120b",
+        "status": 429
+      },
+      {
+        "at": 284,
+        "model": "qwen/qwen3.8-27b",
+        "status": 200,
+        "tokens": 596,
+        "content": {
+          "evidence": "L2",
+          "ideas": [
+            "Large ceramic bowl",
+            "Personalized dining stool",
+            "Heavy weighted mug"
+          ],
+          "gift": "Personalized dining stool",
+          "price": "35",
+          "pitch": "He feeds the whole street but forgets himself. Give him a chair to claim his place. It’s not just wood; it’s permission to stay."
+        }
+      },
+      {
+        "at": 327,
+        "model": "qwen/qwen3.8-27b",
+        "status": 200,
+        "tokens": 595,
+        "content": {
+          "evidence": "L2",
+          "ideas": [
+            "folding stool",
+            "lap desk",
+            "kitchen timer"
+          ],
+          "gift": "Folding stool",
+          "price": "15",
+          "pitch": "He feeds the street but starves himself? Hand him a stool that fits in a pocket. Now the neighborhood has a chef, not a ghost."
+        }
+      },
+      {
+        "at": 381,
+        "model": "qwen/qwen3.8-27b",
+        "status": 200,
+        "tokens": 594,
+        "content": {
+          "evidence": "L2",
+          "ideas": [
+            "cast iron skillet",
+            "stainless steel lunch pail",
+            "thermal food jar"
+          ],
+          "gift": "stainless steel lunch pail",
+          "price": "25",
+          "pitch": "Too many pans means he cooks too much. A pail keeps his own meal warm while he feeds the street. Practical and durable."
+        }
+      },
+      {
+        "at": 608,
+        "model": "qwen/qwen3.8-27b",
+        "status": 200,
+        "tokens": 608,
+        "content": {
+          "evidence": "L2",
+          "ideas": [
+            "hands free phone holder",
+            "clip on cup holder",
+            "lanyard for utensil"
+          ],
+          "gift": "Clip on cup holder",
+          "price": "12",
+          "pitch": "He feeds the whole street, so his hands are always full. Clip a drink to his shirt and he can sip while he serves. Genius."
+        }
+      },
+      {
+        "at": 652,
+        "model": "qwen/qwen3.8-27b",
+        "status": 429
+      },
+      {
+        "at": 701,
+        "model": "openai/gpt-oss-120b",
+        "status": 429
+      },
+      {
+        "at": 1472,
+        "model": "openai/gpt-oss-20b",
+        "status": 200,
+        "tokens": 1468,
+        "content": {
+          "G1": {
+            "by": "Bramble",
+            "evidence": "L3",
+            "challenge": "He has too many pans, but he never sits. So a lunch pail? He’ll just drop it in the sink.",
+            "answer": "It’s not for him to sit, it’s for him to keep his own lunch warm. That way he won’t have to drop it in the sink.",
+            "outcome": "hold"
+          },
+          "G2": {
+            "by": "Merry",
+            "evidence": "L2",
+            "challenge": "He never sits down to eat. So a dining stool? He’ll just use it to prop his head up and stare at the street.",
+            "answer": "You’re right. The stool is a statement, not a solution. He’ll keep staring, but at least he has a seat.",
+            "outcome": "concede"
+          },
+          "G3": {
+            "by": "Pip",
+            "evidence": "L1",
+            "challenge": "He feeds the whole street, but the cup holder? He’ll just clip it on and still spill over.",
+            "answer": "Fine, I’ll clip it on to his shirt. He’ll sip while he serves, and the street will thank him for the extra drink.",
+            "outcome": "bend"
+          }
+        }
+      },
+      {
+        "at": 2003,
+        "model": "openai/gpt-oss-20b",
+        "status": 200,
+        "tokens": 1445,
+        "content": {
+          "G1": {
+            "by": "Bramble",
+            "evidence": "L3",
+            "challenge": "Too many pans, he already has a lunch pail that’s probably in the sink.",
+            "answer": "It’s in the fridge, not the sink. It keeps his food warm, not his pans.",
+            "outcome": "hold"
+          },
+          "G2": {
+            "by": "Pip",
+            "evidence": "L2",
+            "challenge": "He never sits, Pip. The stool is just a piece of wood that will collect crumbs.",
+            "answer": "Fine, I’ll attach a crumb tray. He can sit, sip, and still feed the street.",
+            "outcome": "bend"
+          },
+          "G3": {
+            "by": "Merry",
+            "evidence": "L2",
+            "challenge": "He never sits to eat, but he never drinks either, Pip. The cup will just be a shiny decoration.",
+            "answer": "I’ll add a spill‑proof liner. He’ll sip, serve, and never spill a drop.",
+            "outcome": "hold"
+          }
+        }
+      },
+      {
+        "at": 2127,
+        "model": "openai/gpt-oss-20b",
+        "status": 429
+      },
+      {
+        "at": 7774,
+        "model": "qwen/qwen3.8-27b",
+        "status": 200,
+        "tokens": 1052,
+        "content": {
+          "G1": {
+            "by": "Merry",
+            "evidence": "L2",
+            "challenge": "It is a box, Bramble. He has plates. He has bowls. He has no seat. It is a cold metal coffin for soup.",
+            "answer": "You are right. He needs to sit, not just carry. A pail does not make him stay. It is hopeless.",
+            "outcome": "concede"
+          },
+          "G2": {
+            "by": "Pip",
+            "evidence": "L3",
+            "challenge": "He has too many pans! He is juggling cast iron. This stool is so heavy he cannot move it to the table!",
+            "answer": "Then he eats standing up? No. He must sit. If he cannot move it, he will move his eating to it.",
+            "outcome": "hold"
+          },
+          "G3": {
+            "by": "Bramble",
+            "evidence": "L3",
+            "challenge": "He has too many pans. His hands are full of heat. A cup will tip. You have invented a soup explosion.",
+            "answer": "Fair point. I will fill it with water and test it. If it spills, I am buying you a mop. Sorry Sef.",
+            "outcome": "concede"
+          }
+        }
+      },
+      {
+        "at": 7831,
+        "model": "openai/gpt-oss-120b",
+        "status": 429
+      },
+      {
+        "at": 7946,
+        "model": "qwen/qwen3.8-27b",
+        "status": 429
+      },
+      {
+        "at": 7997,
+        "model": "openai/gpt-oss-20b",
+        "status": 429
+      },
+      {
+        "at": 13841,
+        "model": "qwen/qwen3.8-27b",
+        "status": 200,
+        "tokens": 1087,
+        "content": {
+          "weighed": "G2",
+          "pick": "G2",
+          "reason": "You say he feeds the street but never sits. The stool is the only thing that forces him to stop.",
+          "tradeoff": "The cup holder was clever, but a spill would have been a mess. The stool is safer for his pride.",
+          "moment": "Put it by the stove so he has no choice but to use it during his break."
+        }
+      }
+    ],
+    "events": [
+      {
+        "tag": {
+          "evidence": "L2 He never sits down to eat himself.",
+          "gift": "Personalized dining stool",
+          "price": "35",
+          "currency": "USD",
+          "why": "He feeds the whole street but forgets himself. Give him a chair to claim his place. It’s not just wood; it’s permission to stay.",
+          "id": "Merry",
+          "clause": "L2",
+          "stamp": ""
+        }
+      },
+      {
+        "tag": {
+          "evidence": "L2 He never sits down to eat himself.",
+          "gift": "Stainless steel lunch pail",
+          "price": "25",
+          "currency": "USD",
+          "why": "Too many pans means he cooks too much. A pail keeps his own meal warm while he feeds the street. Practical and durable.",
+          "id": "Bramble",
+          "clause": "L2",
+          "stamp": ""
+        }
+      },
+      {
+        "tag": {
+          "evidence": "L2 He never sits down to eat himself.",
+          "gift": "Clip on cup holder",
+          "price": "12",
+          "currency": "USD",
+          "why": "He feeds the whole street, so his hands are always full. Clip a drink to his shirt and he can sip while he serves. Genius.",
+          "id": "Pip",
+          "clause": "L2",
+          "stamp": ""
+        }
+      },
+      {
+        "wait": 5
+      },
+      {
+        "notes": [
+          {
+            "speaker": "Merry",
+            "target": "Bramble",
+            "gift": "Stainless steel lunch pail",
+            "evidence": "L2 He never sits down to eat himself.",
+            "question": "It is a box, Bramble. He has plates. He has bowls. He has no seat. It is a cold metal coffin for soup.",
+            "answer": "You are right. He needs to sit, not just carry. A pail does not make him stay. It is hopeless.",
+            "outcome": "concede"
+          },
+          {
+            "speaker": "Pip",
+            "target": "Merry",
+            "gift": "Personalized dining stool",
+            "evidence": "L3 He has too many pans.",
+            "question": "He has too many pans! He is juggling cast iron. This stool is so heavy he cannot move it to the table!",
+            "answer": "Then he eats standing up? No. He must sit. If he cannot move it, he will move his eating to it.",
+            "outcome": "hold"
+          },
+          {
+            "speaker": "Bramble",
+            "target": "Pip",
+            "gift": "Clip on cup holder",
+            "evidence": "L3 He has too many pans.",
+            "question": "He has too many pans. His hands are full of heat. A cup will tip. You have invented a soup explosion.",
+            "answer": "Fair point. I will fill it with water and test it. If it spills, I am buying you a mop. Sorry Sef.",
+            "outcome": "concede"
+          }
+        ]
+      },
+      {
+        "wait": 5
+      },
+      {
+        "verdict": {
+          "pick": "Merry",
+          "weighed": "He has too many pans! He is juggling cast iron. This stool is so heavy he cannot move it to the table!",
+          "reason": "You say he feeds the street but never sits. The stool is the only thing that forces him to stop.",
+          "tradeoff": "The cup holder was clever, but a spill would have been a mess. The stool is safer for his pride.",
+          "moment": "Put it by the stove so he has no choice but to use it during his break."
+        }
+      }
+    ]
+  },
+  {
+    "index": 9,
+    "input": {
+      "text": "Theo is eleven and wants to be a magician. His card tricks go wrong and he laughs. He shares a bedroom with his brother.",
+      "budget": "20",
+      "currency": "GBP"
+    },
+    "ms": 29321,
+    "firstTag": 14575,
+    "calls": [
+      {
+        "at": 48,
+        "model": "openai/gpt-oss-120b",
+        "status": 429
+      },
+      {
+        "at": 88,
+        "model": "qwen/qwen3.8-27b",
+        "status": 429
+      },
+      {
+        "at": 89,
+        "model": "qwen/qwen3.8-27b",
+        "status": 429
+      },
+      {
+        "at": 130,
+        "model": "openai/gpt-oss-120b",
+        "status": 429
+      },
+      {
+        "at": 131,
+        "model": "qwen/qwen3.8-27b",
+        "status": 429
+      },
+      {
+        "at": 165,
+        "model": "openai/gpt-oss-120b",
+        "status": 429
+      },
+      {
+        "at": 177,
+        "model": "openai/gpt-oss-20b",
+        "status": 429
+      },
+      {
+        "at": 177,
+        "model": "openai/gpt-oss-20b",
+        "status": 429
+      },
+      {
+        "at": 210,
+        "model": "openai/gpt-oss-20b",
+        "status": 429
+      },
+      {
+        "at": 5430,
+        "model": "qwen/qwen3.8-27b",
+        "status": 429
+      },
+      {
+        "at": 5527,
+        "model": "qwen/qwen3.8-27b",
+        "status": 429
+      },
+      {
+        "at": 6510,
+        "model": "qwen/qwen3.8-27b",
+        "status": 429
+      },
+      {
+        "at": 6879,
+        "model": "qwen/qwen3.8-27b",
+        "status": 429
+      },
+      {
+        "at": 14413,
+        "model": "qwen/qwen3.8-27b",
+        "status": 429
+      },
+      {
+        "at": 14573,
+        "model": "qwen/qwen3.8-27b",
+        "status": 200,
+        "tokens": 602,
+        "content": {
+          "evidence": "L2",
+          "ideas": [
+            "big comedy magic box",
+            "slapstick magic kit",
+            "laughing rabbit plush"
+          ],
+          "gift": "Slapstick magic kit",
+          "price": "15",
+          "pitch": "The laughs are the real magic, aren't they? A kit where the mess is the point, so he can giggle with his brother."
+        }
+      },
+      {
+        "at": 14767,
+        "model": "qwen/qwen3.8-27b",
+        "status": 429
+      },
+      {
+        "at": 19277,
+        "model": "qwen/qwen3.8-27b",
+        "status": 200,
+        "tokens": 619,
+        "content": {
+          "evidence": "L2",
+          "ideas": [
+            "loud party hat",
+            "giant rubber chicken",
+            "red bow tie"
+          ],
+          "gift": "Giant rubber chicken",
+          "price": "10",
+          "pitch": "When the cards slip, he squeaks the chicken! His brother will think it's hilarious and Theo will look like a genius."
+        }
+      },
+      {
+        "at": 20917,
+        "model": "qwen/qwen3.8-27b",
+        "status": 200,
+        "tokens": 581,
+        "content": {
+          "evidence": "L2",
+          "ideas": [
+            "self shuffling deck",
+            "card trick kit",
+            "folding card table"
+          ],
+          "gift": "Self shuffling card deck",
+          "price": "12",
+          "pitch": "If the tricks keep going wrong, the deck is likely the culprit. This one shuffles itself, so Theo can blame the magic instead of his hands."
+        }
+      },
+      {
+        "at": 21579,
+        "model": "qwen/qwen3.8-27b",
+        "status": 200,
+        "tokens": 1083,
+        "content": {
+          "G1": {
+            "by": "Merry",
+            "evidence": "L2",
+            "challenge": "It fixes the shuffle, not the laugh. He will still giggle when it fails.",
+            "answer": "True. But now he blames the machine, not himself. He stops apologising.",
+            "outcome": "hold"
+          },
+          "G2": {
+            "by": "Pip",
+            "evidence": "L3",
+            "challenge": "Slapstick kits are loud, Merry. His brother hates noise in the shared room.",
+            "answer": "Oops. I’ll fill it with silent props. Quiet chaos is still chaos.",
+            "outcome": "bend"
+          },
+          "G3": {
+            "by": "Bramble",
+            "evidence": "L1",
+            "challenge": "A chicken is not a magic prop, Pip. It undermines his serious ambition.",
+            "answer": "It’s a prop for failure, Bramble. If the cards slip, it’s a feature, not a bug.",
+            "outcome": "hold"
+          }
+        }
+      },
+      {
+        "at": 21635,
+        "model": "openai/gpt-oss-120b",
+        "status": 429
+      },
+      {
+        "at": 21716,
+        "model": "qwen/qwen3.8-27b",
+        "status": 429
+      },
+      {
+        "at": 21764,
+        "model": "openai/gpt-oss-20b",
+        "status": 429
+      },
+      {
+        "at": 29320,
+        "model": "qwen/qwen3.8-27b",
+        "status": 200,
+        "tokens": 1042,
+        "content": {
+          "weighed": "G2",
+          "pick": "G2",
+          "reason": "He laughs when things go wrong, not because he is silly, but because he is trying. Let the machine take the blame so he can keep trying.",
+          "tradeoff": "The rubber chicken would have made his brother laugh instantly, but it would have mocked the ambition.",
+          "moment": "Wrap the deck in plain paper and hide the 'magic' label until the first trick works."
+        }
+      }
+    ],
+    "events": [
+      {
+        "wait": 14
+      },
+      {
+        "wait": 5
+      },
+      {
+        "wait": 5
+      },
+      {
+        "wait": 1
+      },
+      {
+        "wait": 1
+      },
+      {
+        "wait": 8
+      },
+      {
+        "wait": 7
+      },
+      {
+        "wait": 6
+      },
+      {
+        "tag": {
+          "evidence": "L2 His card tricks go wrong and he laughs.",
+          "gift": "Slapstick magic kit",
+          "price": "15",
+          "currency": "GBP",
+          "why": "The laughs are the real magic, aren't they? A kit where the mess is the point, so he can giggle with his brother.",
+          "id": "Merry",
+          "clause": "L2",
+          "stamp": ""
+        }
+      },
+      {
+        "wait": 4
+      },
+      {
+        "tag": {
+          "evidence": "L2 His card tricks go wrong and he laughs.",
+          "gift": "Giant rubber chicken",
+          "price": "10",
+          "currency": "GBP",
+          "why": "When the cards slip, he squeaks the chicken! His brother will think it's hilarious and Theo will look like a genius.",
+          "id": "Pip",
+          "clause": "L2",
+          "stamp": ""
+        }
+      },
+      {
+        "tag": {
+          "evidence": "L2 His card tricks go wrong and he laughs.",
+          "gift": "Self shuffling card deck",
+          "price": "12",
+          "currency": "GBP",
+          "why": "If the tricks keep going wrong, the deck is likely the culprit. This one shuffles itself, so Theo can blame the magic instead of his hands.",
+          "id": "Bramble",
+          "clause": "L2",
+          "stamp": ""
+        }
+      },
+      {
+        "notes": [
+          {
+            "speaker": "Merry",
+            "target": "Bramble",
+            "gift": "Self shuffling card deck",
+            "evidence": "L2 His card tricks go wrong and he laughs.",
+            "question": "It fixes the shuffle, not the laugh. He will still giggle when it fails.",
+            "answer": "True. But now he blames the machine, not himself. He stops apologising.",
+            "outcome": "hold"
+          },
+          {
+            "speaker": "Pip",
+            "target": "Merry",
+            "gift": "Slapstick magic kit",
+            "evidence": "L3 He shares a bedroom with his brother.",
+            "question": "Slapstick kits are loud, Merry. His brother hates noise in the shared room.",
+            "answer": "Oops. I’ll fill it with silent props. Quiet chaos is still chaos.",
+            "outcome": "bend"
+          },
+          {
+            "speaker": "Bramble",
+            "target": "Pip",
+            "gift": "Giant rubber chicken",
+            "evidence": "L1 Theo is eleven and wants to be a magician.",
+            "question": "A chicken is not a magic prop, Pip. It undermines his serious ambition.",
+            "answer": "It’s a prop for failure, Bramble. If the cards slip, it’s a feature, not a bug.",
+            "outcome": "hold"
+          }
+        ]
+      },
+      {
+        "wait": 7
+      },
+      {
+        "verdict": {
+          "pick": "Bramble",
+          "weighed": "It fixes the shuffle, not the laugh. He will still giggle when it fails.",
+          "reason": "He laughs when things go wrong, not because he is silly, but because he is trying. Let the machine take the blame so he can keep trying.",
+          "tradeoff": "The rubber chicken would have made his brother laugh instantly, but it would have mocked the ambition.",
+          "moment": "Wrap the deck in plain paper and hide the 'magic' label until the first trick works."
+        }
+      }
+    ]
+  },
+  {
+    "index": 11,
+    "input": {
+      "text": "Remy likes plants but kills them all.",
+      "budget": "18",
+      "currency": "EUR"
+    },
+    "ms": 49578,
+    "firstTag": 6583,
+    "calls": [
+      {
+        "at": 48,
+        "model": "openai/gpt-oss-120b",
+        "status": 429
+      },
+      {
+        "at": 76,
+        "model": "qwen/qwen3.8-27b",
+        "status": 429
+      },
+      {
+        "at": 80,
+        "model": "qwen/qwen3.8-27b",
+        "status": 429
+      },
+      {
+        "at": 118,
+        "model": "openai/gpt-oss-120b",
+        "status": 429
+      },
+      {
+        "at": 124,
+        "model": "openai/gpt-oss-120b",
+        "status": 429
+      },
+      {
+        "at": 142,
+        "model": "qwen/qwen3.8-27b",
+        "status": 429
+      },
+      {
+        "at": 160,
+        "model": "openai/gpt-oss-20b",
+        "status": 429
+      },
+      {
+        "at": 164,
+        "model": "openai/gpt-oss-20b",
+        "status": 429
+      },
+      {
+        "at": 183,
+        "model": "openai/gpt-oss-20b",
+        "status": 429
+      },
+      {
+        "at": 4294,
+        "model": "qwen/qwen3.8-27b",
+        "status": 429
+      },
+      {
+        "at": 6561,
+        "model": "qwen/qwen3.8-27b",
+        "status": 429
+      },
+      {
+        "at": 6583,
+        "model": "qwen/qwen3.8-27b",
+        "status": 429
+      },
+      {
+        "at": 6583,
+        "model": "qwen/qwen3.8-27b",
+        "status": 200,
+        "tokens": 598,
+        "content": {
+          "evidence": "L1",
+          "ideas": [
+            "succulent plant",
+            "watering can",
+            "plant identification app"
+          ],
+          "gift": "snake plant succulent",
+          "price": "12",
+          "pitch": "Snake plants ignore neglect and survive bad light. It is the only plant that outlasts the owner."
+        }
+      },
+      {
+        "at": 12247,
+        "model": "qwen/qwen3.8-27b",
+        "status": 200,
+        "tokens": 615,
+        "content": {
+          "evidence": "L1",
+          "ideas": [
+            "succulent plant",
+            "plant care guide",
+            "ceramic pot"
+          ],
+          "gift": "ceramic pot",
+          "price": "15",
+          "pitch": "A plain, sturdy pot lets them try again without the guilt. It’s just a pot, but it holds the hope."
+        }
+      },
+      {
+        "at": 12930,
+        "model": "qwen/qwen3.8-27b",
+        "status": 429
+      },
+      {
+        "at": 17065,
+        "model": "qwen/qwen3.8-27b",
+        "status": 429
+      },
+      {
+        "at": 24789,
+        "model": "qwen/qwen3.8-27b",
+        "status": 200,
+        "tokens": 612,
+        "content": {
+          "evidence": "L1",
+          "ideas": [
+            "Self-watering planter",
+            "Snake plant",
+            "Plant care calendar"
+          ],
+          "gift": "Snake plant",
+          "price": "15",
+          "pitch": "It laughs at neglect. Remy can forget it for a month and it just grows. Perfect for a plant killer."
+        }
+      },
+      {
+        "at": 24841,
+        "model": "qwen/qwen3.8-27b",
+        "status": 429
+      },
+      {
+        "at": 24924,
+        "model": "openai/gpt-oss-120b",
+        "status": 429
+      },
+      {
+        "at": 24973,
+        "model": "openai/gpt-oss-20b",
+        "status": 429
+      },
+      {
+        "at": 30435,
+        "model": "qwen/qwen3.8-27b",
+        "status": 200,
+        "tokens": 640,
+        "content": {
+          "evidence": "Remy likes plants but kills them all.",
+          "ideas": [
+            "Cactus",
+            "Plastic plant",
+            "Vine garland"
+          ],
+          "gift": "Artificial hanging vine",
+          "price": "15",
+          "pitch": "They love plants but kill them, so why not a plant that can't die? It looks real and needs zero water or love."
+        }
+      },
+      {
+        "at": 30701,
+        "model": "qwen/qwen3.8-27b",
+        "status": 200,
+        "tokens": 608,
+        "content": {
+          "evidence": "L1",
+          "ideas": [
+            "self-watering planter",
+            "plant care calendar",
+            "magic garden gloves"
+          ],
+          "gift": "Self-watering planter",
+          "price": "15",
+          "pitch": "Stop blaming Remy. This pot waters itself while Remy ignores it. Give them a plant that survives neglect, not just one that needs a nurse."
+        }
+      },
+      {
+        "at": 30752,
+        "model": "qwen/qwen3.8-27b",
+        "status": 429
+      },
+      {
+        "at": 30835,
+        "model": "openai/gpt-oss-120b",
+        "status": 429
+      },
+      {
+        "at": 30883,
+        "model": "openai/gpt-oss-20b",
+        "status": 429
+      },
+      {
+        "at": 34702,
+        "model": "qwen/qwen3.8-27b",
+        "status": 200,
+        "tokens": 1092,
+        "content": {
+          "G1": {
+            "by": "Pip",
+            "evidence": "L1",
+            "challenge": "It is a snake plant. They will kill it by overwatering in week two. You have given them a corpse.",
+            "answer": "No. It ignores neglect. If they kill it, they are simply killing the hardest thing in the room.",
+            "outcome": "hold"
+          },
+          "G2": {
+            "by": "Bramble",
+            "evidence": "L1",
+            "challenge": "A pot without a plant is just clay. It does not fix the killing. It just decorates the failure.",
+            "answer": "It holds space for the next try. Hope is practical, Bramble, even if it is empty.",
+            "outcome": "hold"
+          },
+          "G3": {
+            "by": "Merry",
+            "evidence": "L1",
+            "challenge": "It is a plastic bucket with a tube. It looks like a science project. They will feel silly using it.",
+            "answer": "Silly is better than dead. Let them be silly. Let the water do the work.",
+            "outcome": "hold"
+          }
+        }
+      },
+      {
+        "at": 34744,
+        "model": "openai/gpt-oss-120b",
+        "status": 429
+      },
+      {
+        "at": 34791,
+        "model": "qwen/qwen3.8-27b",
+        "status": 429
+      },
+      {
+        "at": 34833,
+        "model": "openai/gpt-oss-20b",
+        "status": 429
+      },
+      {
+        "at": 49577,
+        "model": "qwen/qwen3.8-27b",
+        "status": 200,
+        "tokens": 1029,
+        "content": {
+          "weighed": "G2",
+          "pick": "G2",
+          "reason": "They keep trying despite the dead plants. This removes the blame and lets the water do the work.",
+          "tradeoff": "The ceramic pot held more hope, but it left them to fail again alone.",
+          "moment": "Place it on the sill and leave the water reservoir empty for them to fill."
+        }
+      }
+    ],
+    "events": [
+      {
+        "wait": 6
+      },
+      {
+        "wait": 4
+      },
+      {
+        "wait": 6
+      },
+      {
+        "wait": 2
+      },
+      {
+        "wait": 6
+      },
+      {
+        "wait": 5
+      },
+      {
+        "tag": {
+          "evidence": "L1 Remy likes plants but kills them all.",
+          "gift": "Snake plant succulent",
+          "price": "12",
+          "currency": "EUR",
+          "why": "Snake plants ignore neglect and survive bad light. It is the only plant that outlasts the owner.",
+          "id": "Bramble",
+          "clause": "L1",
+          "stamp": ""
+        }
+      },
+      {
+        "tag": {
+          "evidence": "L1 Remy likes plants but kills them all.",
+          "gift": "Ceramic pot",
+          "price": "15",
+          "currency": "EUR",
+          "why": "A plain, sturdy pot lets them try again without the guilt. It’s just a pot, but it holds the hope.",
+          "id": "Merry",
+          "clause": "L1",
+          "stamp": ""
+        }
+      },
+      {
+        "wait": 4
+      },
+      {
+        "wait": 7
+      },
+      {
+        "wait": 5
+      },
+      {
+        "tag": {
+          "evidence": "L1 Remy likes plants but kills them all.",
+          "gift": "Self-watering planter",
+          "price": "15",
+          "currency": "EUR",
+          "why": "Stop blaming Remy. This pot waters itself while Remy ignores it. Give them a plant that survives neglect, not just one that needs a nurse.",
+          "id": "Pip",
+          "clause": "L1",
+          "stamp": ""
+        }
+      },
+      {
+        "wait": 3
+      },
+      {
+        "notes": [
+          {
+            "speaker": "Pip",
+            "target": "Bramble",
+            "gift": "Snake plant succulent",
+            "evidence": "L1 Remy likes plants but kills them all.",
+            "question": "It is a snake plant. They will kill it by overwatering in week two. You have given them a corpse.",
+            "answer": "No. It ignores neglect. If they kill it, they are simply killing the hardest thing in the room.",
+            "outcome": "hold"
+          },
+          {
+            "speaker": "Bramble",
+            "target": "Merry",
+            "gift": "Ceramic pot",
+            "evidence": "L1 Remy likes plants but kills them all.",
+            "question": "A pot without a plant is just clay. It does not fix the killing. It just decorates the failure.",
+            "answer": "It holds space for the next try. Hope is practical, Bramble, even if it is empty.",
+            "outcome": "hold"
+          },
+          {
+            "speaker": "Merry",
+            "target": "Pip",
+            "gift": "Self-watering planter",
+            "evidence": "L1 Remy likes plants but kills them all.",
+            "question": "It is a plastic bucket with a tube. It looks like a science project. They will feel silly using it.",
+            "answer": "Silly is better than dead. Let them be silly. Let the water do the work.",
+            "outcome": "hold"
+          }
+        ]
+      },
+      {
+        "wait": 14
+      },
+      {
+        "verdict": {
+          "pick": "Pip",
+          "weighed": "It is a plastic bucket with a tube. It looks like a science project. They will feel silly using it.",
+          "reason": "They keep trying despite the dead plants. This removes the blame and lets the water do the work.",
+          "tradeoff": "The ceramic pot held more hope, but it left them to fail again alone.",
+          "moment": "Place it on the sill and leave the water reservoir empty for them to fill."
+        }
+      }
+    ]
+  },
+  {
+    "index": 12,
+    "input": {
+      "text": "Priya studies for exams at the kitchen table. Her little cousins climb on everything. No scented candles.",
+      "budget": "700",
+      "currency": "INR"
+    },
+    "ms": 64302,
+    "firstTag": 362,
+    "calls": [
+      {
+        "at": 47,
+        "model": "openai/gpt-oss-120b",
+        "status": 429
+      },
+      {
+        "at": 85,
+        "model": "qwen/qwen3.8-27b",
+        "status": 429
+      },
+      {
+        "at": 129,
+        "model": "qwen/qwen3.8-27b",
+        "status": 429
+      },
+      {
+        "at": 131,
+        "model": "openai/gpt-oss-120b",
+        "status": 429
+      },
+      {
+        "at": 174,
+        "model": "openai/gpt-oss-20b",
+        "status": 429
+      },
+      {
+        "at": 175,
+        "model": "openai/gpt-oss-20b",
+        "status": 429
+      },
+      {
+        "at": 361,
+        "model": "qwen/qwen3.8-27b",
+        "status": 200,
+        "tokens": 614,
+        "content": {
+          "evidence": "L2",
+          "ideas": [
+            "sticky note wall",
+            "loud bell",
+            "bubble wrap"
+          ],
+          "gift": "Roll of bubble wrap",
+          "price": "350",
+          "pitch": "The cousins need a job. Give them bubble wrap to pop at the table. Total chaos, but it keeps their hands busy."
+        }
+      },
+      {
+        "at": 4310,
+        "model": "qwen/qwen3.8-27b",
+        "status": 429
+      },
+      {
+        "at": 5377,
+        "model": "qwen/qwen3.8-27b",
+        "status": 429
+      },
+      {
+        "at": 10860,
+        "model": "qwen/qwen3.8-27b",
+        "status": 200,
+        "tokens": 630,
+        "content": {
+          "evidence": "L2",
+          "ideas": [
+            "heavy smooth stone paperweights",
+            "miniature indoor plant",
+            "cat-shaped desk bell"
+          ],
+          "gift": "Smooth river stone paperweights",
+          "price": "450",
+          "pitch": "Kids climb because they are curious. Heavy stones hold papers flat and are impossible to break. It turns the chaos into a quiet anchor."
+        }
+      },
+      {
+        "at": 11697,
+        "model": "qwen/qwen3.8-27b",
+        "status": 429
+      },
+      {
+        "at": 17097,
+        "model": "qwen/qwen3.8-27b",
+        "status": 200,
+        "tokens": 579,
+        "content": {
+          "evidence": "Her little cousins climb on everything.",
+          "ideas": [
+            "Felt desk mat",
+            "Heavy bookends",
+            "Sticky note dispenser"
+          ],
+          "gift": "Felt desk mat",
+          "price": "350",
+          "pitch": "It stops the cup from sliding when a child kicks the leg. It is quiet, flat, and easy to wipe. No sparkle required."
+        }
+      },
+      {
+        "at": 17413,
+        "model": "qwen/qwen3.8-27b",
+        "status": 200,
+        "tokens": 608,
+        "content": {
+          "evidence": "L2",
+          "ideas": [
+            "Sticky note pad",
+            "Weighted table edge guard",
+            "Silent vibration timer"
+          ],
+          "gift": "Silent vibration timer",
+          "price": "350",
+          "pitch": "Cousins climb, noise spikes, focus dies. A vibrating timer wakes her without shouting or scent. It wins in March."
+        }
+      },
+      {
+        "at": 17467,
+        "model": "qwen/qwen3.8-27b",
+        "status": 429
+      },
+      {
+        "at": 17540,
+        "model": "openai/gpt-oss-120b",
+        "status": 429
+      },
+      {
+        "at": 17597,
+        "model": "openai/gpt-oss-20b",
+        "status": 429
+      },
+      {
+        "at": 28494,
+        "model": "qwen/qwen3.8-27b",
+        "status": 200,
+        "tokens": 1030,
+        "content": {
+          "G1": {
+            "by": "Pip",
+            "evidence": "L2",
+            "challenge": "A vibrating timer? The cousins will find it. They will shake it like a rattle. It is a toy, not a timer.",
+            "answer": "True. But it survives the shaking. A glass bell would not. It stays silent until I need it.",
+            "outcome": "hold"
+          },
+          "G2": {
+            "by": "Bramble",
+            "evidence": "L2",
+            "challenge": "Stones are heavy. If a cousin climbs, they grab the stone. It becomes a projectile. Your anchor is a weapon.",
+            "answer": "You're right. I'll give them the smallest ones, and tell Priya to keep those on the top shelf.",
+            "outcome": "concede"
+          },
+          "G3": {
+            "by": "Merry",
+            "evidence": "L1",
+            "challenge": "She is studying for exams, Pip. Bubble wrap is a distraction. She will pop it instead of reading. It is pure chaos.",
+            "answer": "Fair. But I'll tell her to pop it only when she feels stuck. It’s a reset button, not a toy.",
+            "outcome": "bend"
+          }
+        }
+      },
+      {
+        "at": 28541,
+        "model": "qwen/qwen3.8-27b",
+        "status": 429
+      },
+      {
+        "at": 34028,
+        "model": "qwen/qwen3.8-27b",
+        "status": 429
+      },
+      {
+        "at": 45032,
+        "model": "qwen/qwen3.8-27b",
+        "status": 200,
+        "tokens": 1112,
+        "content": {
+          "G1": {
+            "by": "Pip",
+            "evidence": "L1",
+            "challenge": "Bramble, you gave a vibrater. Priya is holding it, not the phone. It buzzes against the wood. Useless.",
+            "answer": "Correct. It vibrates the table, not her wrist. The cousins hear it too. It is a very bad gift.",
+            "outcome": "concede"
+          },
+          "G2": {
+            "by": "Bramble",
+            "evidence": "L2",
+            "challenge": "Merry, a child lifts a heavy stone. It flies. It hits a lamp. You have created a projectile.",
+            "answer": "Fair point. But it is smooth. A flying stone bounces. A flying glass lamp shatters. Stone wins on durability.",
+            "outcome": "hold"
+          },
+          "G3": {
+            "by": "Merry",
+            "evidence": "L1",
+            "challenge": "Pip, they pop bubbles while she reads. The sound is a wall of noise. It is not quiet study.",
+            "answer": "True. But they are happy. And they are at the table, not under the table. That is a win.",
+            "outcome": "hold"
+          }
+        }
+      },
+      {
+        "at": 45081,
+        "model": "openai/gpt-oss-120b",
+        "status": 429
+      },
+      {
+        "at": 45162,
+        "model": "qwen/qwen3.8-27b",
+        "status": 429
+      },
+      {
+        "at": 45214,
+        "model": "openai/gpt-oss-20b",
+        "status": 429
+      },
+      {
+        "at": 59509,
+        "model": "qwen/qwen3.8-27b",
+        "status": 429
+      },
+      {
+        "at": 64301,
+        "model": "qwen/qwen3.8-27b",
+        "status": 200,
+        "tokens": 1065,
+        "content": {
+          "weighed": "G2",
+          "pick": "G3",
+          "reason": "You know exactly how her study space becomes a playground. Heavy, smooth stones hold the papers down and the chaos in check.",
+          "tradeoff": "I gave up the bubble wrap, which would have made the cousins smile, but it would have drowned out her books.",
+          "moment": "Wrap them in a soft cloth so they feel like something special, not just rocks."
+        }
+      }
+    ],
+    "events": [
+      {
+        "wait": 5
+      },
+      {
+        "wait": 4
+      },
+      {
+        "tag": {
+          "evidence": "L2 Her little cousins climb on everything.",
+          "gift": "Roll of bubble wrap",
+          "price": "350",
+          "currency": "INR",
+          "why": "The cousins need a job. Give them bubble wrap to pop at the table. Total chaos, but it keeps their hands busy.",
+          "id": "Pip",
+          "clause": "L2",
+          "stamp": ""
+        }
+      },
+      {
+        "wait": 7
+      },
+      {
+        "wait": 5
+      },
+      {
+        "tag": {
+          "evidence": "L2 Her little cousins climb on everything.",
+          "gift": "Smooth river stone paperweights",
+          "price": "450",
+          "currency": "INR",
+          "why": "Kids climb because they are curious. Heavy stones hold papers flat and are impossible to break. It turns the chaos into a quiet anchor.",
+          "id": "Merry",
+          "clause": "L2",
+          "stamp": ""
+        }
+      },
+      {
+        "wait": 5
+      },
+      {
+        "tag": {
+          "evidence": "L2 Her little cousins climb on everything.",
+          "gift": "Silent vibration timer",
+          "price": "350",
+          "currency": "INR",
+          "why": "Cousins climb, noise spikes, focus dies. A vibrating timer wakes her without shouting or scent. It wins in March.",
+          "id": "Bramble",
+          "clause": "L2",
+          "stamp": ""
+        }
+      },
+      {
+        "wait": 10
+      },
+      {
+        "wait": 5
+      },
+      {
+        "wait": 10
+      },
+      {
+        "notes": [
+          {
+            "speaker": "Pip",
+            "target": "Bramble",
+            "gift": "Silent vibration timer",
+            "evidence": "L1 Priya studies for exams at the kitchen table.",
+            "question": "Bramble, you gave a vibrater. Priya is holding it, not the phone. It buzzes against the wood. Useless.",
+            "answer": "Correct. It vibrates the table, not her wrist. The cousins hear it too. It is a very bad gift.",
+            "outcome": "concede"
+          },
+          {
+            "speaker": "Bramble",
+            "target": "Merry",
+            "gift": "Smooth river stone paperweights",
+            "evidence": "L2 Her little cousins climb on everything.",
+            "question": "Merry, a child lifts a heavy stone. It flies. It hits a lamp. You have created a projectile.",
+            "answer": "Fair point. But it is smooth. A flying stone bounces. A flying glass lamp shatters. Stone wins on durability.",
+            "outcome": "hold"
+          },
+          {
+            "speaker": "Merry",
+            "target": "Pip",
+            "gift": "Roll of bubble wrap",
+            "evidence": "L1 Priya studies for exams at the kitchen table.",
+            "question": "Pip, they pop bubbles while she reads. The sound is a wall of noise. It is not quiet study.",
+            "answer": "True. But they are happy. And they are at the table, not under the table. That is a win.",
+            "outcome": "hold"
+          }
+        ]
+      },
+      {
+        "wait": 14
+      },
+      {
+        "wait": 4
+      },
+      {
+        "verdict": {
+          "pick": "Merry",
+          "weighed": "Bramble, you gave a vibrater. Priya is holding it, not the phone. It buzzes against the wood. Useless.",
+          "reason": "You know exactly how her study space becomes a playground. Heavy, smooth stones hold the papers down and the chaos in check.",
+          "tradeoff": "I gave up the bubble wrap, which would have made the cousins smile, but it would have drowned out her books.",
+          "moment": "Wrap them in a soft cloth so they feel like something special, not just rocks."
+        }
+      }
+    ]
+  },
+  {
+    "index": 13,
+    "input": {
+      "text": "Dax is new in town and loves football. He misses home.",
+      "budget": "30",
+      "currency": "AUD"
+    },
+    "ms": 35955,
+    "firstTag": 588,
+    "calls": [
+      {
+        "at": 46,
+        "model": "openai/gpt-oss-120b",
+        "status": 429
+      },
+      {
+        "at": 90,
+        "model": "qwen/qwen3.8-27b",
+        "status": 429
+      },
+      {
+        "at": 92,
+        "model": "qwen/qwen3.8-27b",
+        "status": 429
+      },
+      {
+        "at": 136,
+        "model": "openai/gpt-oss-120b",
+        "status": 429
+      },
+      {
+        "at": 138,
+        "model": "openai/gpt-oss-120b",
+        "status": 429
+      },
+      {
+        "at": 184,
+        "model": "openai/gpt-oss-20b",
+        "status": 429
+      },
+      {
+        "at": 185,
+        "model": "openai/gpt-oss-20b",
+        "status": 429
+      },
+      {
+        "at": 588,
+        "model": "qwen/qwen3.8-27b",
+        "status": 200,
+        "tokens": 551,
+        "content": {
+          "evidence": "L1",
+          "ideas": [
+            "football training kit",
+            "match day snack box",
+            "portable soundbar"
+          ],
+          "gift": "Match day snack box",
+          "price": "25",
+          "pitch": "Football is better with a snack. Familiar tastes help ease the homesickness without adding clutter."
+        }
+      },
+      {
+        "at": 6260,
+        "model": "qwen/qwen3.8-27b",
+        "status": 429
+      },
+      {
+        "at": 6412,
+        "model": "qwen/qwen3.8-27b",
+        "status": 200,
+        "tokens": 575,
+        "content": {
+          "evidence": "L2",
+          "ideas": [
+            "Coca-Cola football kit",
+            "Home football",
+            "World map with pins"
+          ],
+          "gift": "World map football",
+          "price": "25",
+          "pitch": "He misses home, but home is where his feet are now. A football with a world map makes that familiar."
+        }
+      },
+      {
+        "at": 12628,
+        "model": "qwen/qwen3.8-27b",
+        "status": 429
+      },
+      {
+        "at": 14168,
+        "model": "qwen/qwen3.8-27b",
+        "status": 200,
+        "tokens": 613,
+        "content": {
+          "evidence": "L1 Dax is new in town and loves football.",
+          "ideas": [
+            "Custom nameplate football boot bag",
+            "Large world map poster",
+            "Magnetic photo fridge magnet"
+          ],
+          "gift": "Magnetic photo fridge magnet",
+          "price": "12",
+          "pitch": "He misses home, so let's stick it on the fridge! It’s a tiny piece of home he can kick around his mind."
+        }
+      },
+      {
+        "at": 14212,
+        "model": "qwen/qwen3.8-27b",
+        "status": 429
+      },
+      {
+        "at": 14301,
+        "model": "openai/gpt-oss-120b",
+        "status": 429
+      },
+      {
+        "at": 14347,
+        "model": "openai/gpt-oss-20b",
+        "status": 429
+      },
+      {
+        "at": 16105,
+        "model": "qwen/qwen3.8-27b",
+        "status": 200,
+        "tokens": 1047,
+        "content": {
+          "G1": {
+            "by": "Pip",
+            "evidence": "L1",
+            "challenge": "Snacks are boring. Where is the chaos? Where is the fun for a new kid?",
+            "answer": "He is new. Boring is safe. Snacks are easy when you are scared.",
+            "outcome": "hold"
+          },
+          "G2": {
+            "by": "Bramble",
+            "evidence": "L2",
+            "challenge": "Maps are for looking at. They are not for playing with. It will gather dust.",
+            "answer": "Fair point. But a standard ball is just a ball. This one is a story.",
+            "outcome": "hold"
+          },
+          "G3": {
+            "by": "Merry",
+            "evidence": "L2",
+            "challenge": "It is a magnet. It is not a toy. It is just a sad little picture on metal.",
+            "answer": "You’re right. It’s too small to comfort him. I’ll concede. It’s not enough.",
+            "outcome": "concede"
+          }
+        }
+      },
+      {
+        "at": 16153,
+        "model": "openai/gpt-oss-120b",
+        "status": 429
+      },
+      {
+        "at": 16208,
+        "model": "qwen/qwen3.8-27b",
+        "status": 429
+      },
+      {
+        "at": 16250,
+        "model": "openai/gpt-oss-20b",
+        "status": 429
+      },
+      {
+        "at": 35954,
+        "model": "qwen/qwen3.8-27b",
+        "status": 200,
+        "tokens": 989,
+        "content": {
+          "weighed": "G2",
+          "pick": "G2",
+          "reason": "Dax is new and missing home, so safe tastes matter more than chaos. The snacks bridge the gap between old friends and new ones.",
+          "tradeoff": "I gave up the visual novelty and story of the map football. That was a harder choice to make.",
+          "moment": "Put it on the table before the first match, and let him open it slowly."
+        }
+      }
+    ],
+    "events": [
+      {
+        "wait": 6
+      },
+      {
+        "wait": 6
+      },
+      {
+        "tag": {
+          "evidence": "L1 Dax is new in town and loves football.",
+          "gift": "Match day snack box",
+          "price": "25",
+          "currency": "AUD",
+          "why": "Football is better with a snack. Familiar tastes help ease the homesickness without adding clutter.",
+          "id": "Bramble",
+          "clause": "L1",
+          "stamp": ""
+        }
+      },
+      {
+        "wait": 6
+      },
+      {
+        "tag": {
+          "evidence": "L2 He misses home.",
+          "gift": "World map football",
+          "price": "25",
+          "currency": "AUD",
+          "why": "He misses home, but home is where his feet are now. A football with a world map makes that familiar.",
+          "id": "Merry",
+          "clause": "L2",
+          "stamp": ""
+        }
+      },
+      {
+        "wait": 1
+      },
+      {
+        "tag": {
+          "evidence": "L1 Dax is new in town and loves football.",
+          "gift": "Magnetic photo fridge magnet",
+          "price": "12",
+          "currency": "AUD",
+          "why": "He misses home, so let's stick it on the fridge! It’s a tiny piece of home he can kick around his mind.",
+          "id": "Pip",
+          "clause": "L1",
+          "stamp": ""
+        }
+      },
+      {
+        "wait": 1
+      },
+      {
+        "notes": [
+          {
+            "speaker": "Pip",
+            "target": "Bramble",
+            "gift": "Match day snack box",
+            "evidence": "L1 Dax is new in town and loves football.",
+            "question": "Snacks are boring. Where is the chaos? Where is the fun for a new kid?",
+            "answer": "He is new. Boring is safe. Snacks are easy when you are scared.",
+            "outcome": "hold"
+          },
+          {
+            "speaker": "Bramble",
+            "target": "Merry",
+            "gift": "World map football",
+            "evidence": "L2 He misses home.",
+            "question": "Maps are for looking at. They are not for playing with. It will gather dust.",
+            "answer": "Fair point. But a standard ball is just a ball. This one is a story.",
+            "outcome": "hold"
+          },
+          {
+            "speaker": "Merry",
+            "target": "Pip",
+            "gift": "Magnetic photo fridge magnet",
+            "evidence": "L2 He misses home.",
+            "question": "It is a magnet. It is not a toy. It is just a sad little picture on metal.",
+            "answer": "You’re right. It’s too small to comfort him. I’ll concede. It’s not enough.",
+            "outcome": "concede"
+          }
+        ]
+      },
+      {
+        "wait": 19
+      },
+      {
+        "verdict": {
+          "pick": "Bramble",
+          "weighed": "Snacks are boring. Where is the chaos? Where is the fun for a new kid?",
+          "reason": "Dax is new and missing home, so safe tastes matter more than chaos. The snacks bridge the gap between old friends and new ones.",
+          "tradeoff": "I gave up the visual novelty and story of the map football. That was a harder choice to make.",
+          "moment": "Put it on the table before the first match, and let him open it slowly."
+        }
+      }
+    ]
+  },
+  {
+    "index": 1,
+    "input": {
+      "text": "Ivy loves puzzles and dinosaurs. No sweets.",
+      "budget": "4",
+      "currency": "USD"
+    },
+    "ms": 19336,
+    "firstTag": 397,
+    "calls": [
+      {
+        "at": 46,
+        "model": "openai/gpt-oss-120b",
+        "status": 429
+      },
+      {
+        "at": 124,
+        "model": "qwen/qwen3.8-27b",
+        "status": 429
+      },
+      {
+        "at": 165,
+        "model": "openai/gpt-oss-20b",
+        "status": 429
+      },
+      {
+        "at": 396,
+        "model": "qwen/qwen3.8-27b",
+        "status": 200,
+        "tokens": 590,
+        "content": {
+          "evidence": "L1",
+          "ideas": [
+            "dino sticker sheet",
+            "mini puzzle book",
+            "dino eraser set"
+          ],
+          "gift": "dinosaur sticker sheet",
+          "price": "3",
+          "pitch": "They love puzzles and dinosaurs. A sheet of stickers to place on their next puzzle box makes them feel seen."
+        }
+      },
+      {
+        "at": 444,
+        "model": "qwen/qwen3.8-27b",
+        "status": 200,
+        "tokens": 591,
+        "content": {
+          "evidence": "L1",
+          "ideas": [
+            "dino puzzle book",
+            "t-rex cookie cutter",
+            "dino puzzle mat"
+          ],
+          "gift": "Dino puzzle mat",
+          "price": "3",
+          "pitch": "It is a puzzle board shaped like a T-Rex! Ivy will drag it to every room and hide their pieces in the raptor's mouth."
+        }
+      },
+      {
+        "at": 15587,
+        "model": "qwen/qwen3.8-27b",
+        "status": 200,
+        "tokens": 595,
+        "content": {
+          "evidence": "L1",
+          "ideas": [
+            "Puzzle mat",
+            "Puzzle pieces",
+            "Dinosaur puzzle book"
+          ],
+          "gift": "Dinosaur puzzle book",
+          "price": "4",
+          "pitch": "They like puzzles and dinosaurs. This costs less than a sandwich and lasts longer."
+        }
+      },
+      {
+        "at": 15636,
+        "model": "qwen/qwen3.8-27b",
+        "status": 429
+      },
+      {
+        "at": 15729,
+        "model": "openai/gpt-oss-120b",
+        "status": 429
+      },
+      {
+        "at": 15842,
+        "model": "openai/gpt-oss-20b",
+        "status": 429
+      },
+      {
+        "at": 18930,
+        "model": "qwen/qwen3.8-27b",
+        "status": 200,
+        "tokens": 997,
+        "content": {
+          "G1": {
+            "by": "Merry",
+            "evidence": "L1",
+            "challenge": "They love puzzles. A book is just flat pages. Where is the joy in reading about a raptor?",
+            "answer": "It is a puzzle. They will cut out the T-Rex. It is still a puzzle, just with words.",
+            "outcome": "hold"
+          },
+          "G2": {
+            "by": "Bramble",
+            "evidence": "L2",
+            "challenge": "Stickers are sticky. If they stick to fingers, they stick to clothes. It is a mess.",
+            "answer": "No sweets, but glue is not candy. It is just shiny dinosaur skin for their box.",
+            "outcome": "hold"
+          },
+          "G3": {
+            "by": "Merry",
+            "evidence": "L1",
+            "challenge": "It is a mat. It is not a puzzle. It is a rug with a face.",
+            "answer": "Correct. But they will draw the pieces on it. It is a blank canvas for their chaos.",
+            "outcome": "bend"
+          }
+        }
+      },
+      {
+        "at": 18975,
+        "model": "openai/gpt-oss-120b",
+        "status": 429
+      },
+      {
+        "at": 19335,
+        "model": "qwen/qwen3.8-27b",
+        "status": 200,
+        "tokens": 1018,
+        "content": {
+          "weighed": "G1",
+          "pick": "G2",
+          "reason": "They love puzzles, not just looking at them. A book lets them work with their hands all day.",
+          "tradeoff": "The mat was a bigger laugh, but the book is a longer friend.",
+          "moment": "Leave it in a drawer with a pair of scissors nearby."
+        }
+      }
+    ],
+    "events": [
+      {
+        "wait": 15
+      },
+      {
+        "tag": {
+          "evidence": "L1 Ivy loves puzzles and dinosaurs.",
+          "gift": "Dinosaur sticker sheet",
+          "price": "3",
+          "currency": "USD",
+          "why": "They love puzzles and dinosaurs. A sheet of stickers to place on their next puzzle box makes them feel seen.",
+          "id": "Merry",
+          "clause": "L1",
+          "stamp": ""
+        }
+      },
+      {
+        "tag": {
+          "evidence": "L1 Ivy loves puzzles and dinosaurs.",
+          "gift": "Dino puzzle mat",
+          "price": "3",
+          "currency": "USD",
+          "why": "It is a puzzle board shaped like a T-Rex! Ivy will drag it to every room and hide their pieces in the raptor's mouth.",
+          "id": "Pip",
+          "clause": "L1",
+          "stamp": ""
+        }
+      },
+      {
+        "tag": {
+          "evidence": "L1 Ivy loves puzzles and dinosaurs.",
+          "gift": "Dinosaur puzzle book",
+          "price": "4",
+          "currency": "USD",
+          "why": "They like puzzles and dinosaurs. This costs less than a sandwich and lasts longer.",
+          "id": "Bramble",
+          "clause": "L1",
+          "stamp": ""
+        }
+      },
+      {
+        "wait": 2
+      },
+      {
+        "notes": [
+          {
+            "speaker": "Merry",
+            "target": "Bramble",
+            "gift": "Dinosaur puzzle book",
+            "evidence": "L1 Ivy loves puzzles and dinosaurs.",
+            "question": "They love puzzles. A book is just flat pages. Where is the joy in reading about a raptor?",
+            "answer": "It is a puzzle. They will cut out the T-Rex. It is still a puzzle, just with words.",
+            "outcome": "hold"
+          },
+          {
+            "speaker": "Bramble",
+            "target": "Merry",
+            "gift": "Dinosaur sticker sheet",
+            "evidence": "L2 No sweets.",
+            "question": "Stickers are sticky. If they stick to fingers, they stick to clothes. It is a mess.",
+            "answer": "No sweets, but glue is not candy. It is just shiny dinosaur skin for their box.",
+            "outcome": "hold"
+          },
+          {
+            "speaker": "Merry",
+            "target": "Pip",
+            "gift": "Dino puzzle mat",
+            "evidence": "L1 Ivy loves puzzles and dinosaurs.",
+            "question": "It is a mat. It is not a puzzle. It is a rug with a face.",
+            "answer": "Correct. But they will draw the pieces on it. It is a blank canvas for their chaos.",
+            "outcome": "bend"
+          }
+        ]
+      },
+      {
+        "verdict": {
+          "pick": "Bramble",
+          "weighed": "It is a mat. It is not a puzzle. It is a rug with a face.",
+          "reason": "They love puzzles, not just looking at them. A book lets them work with their hands all day.",
+          "tradeoff": "The mat was a bigger laugh, but the book is a longer friend.",
+          "moment": "Leave it in a drawer with a pair of scissors nearby."
+        }
+      }
+    ]
+  },
+  {
+    "index": 3,
+    "input": {
+      "text": "Sol draws maps of imaginary cities. Their desk folds away every evening. No more books.",
+      "budget": "15",
+      "currency": "AUD"
+    },
+    "ms": 49627,
+    "firstTag": 577,
+    "calls": [
+      {
+        "at": 58,
+        "model": "qwen/qwen3.8-27b",
+        "status": 429
+      },
+      {
+        "at": 99,
+        "model": "qwen/qwen3.8-27b",
+        "status": 429
+      },
+      {
+        "at": 133,
+        "model": "openai/gpt-oss-120b",
+        "status": 429
+      },
+      {
+        "at": 148,
+        "model": "openai/gpt-oss-120b",
+        "status": 429
+      },
+      {
+        "at": 178,
+        "model": "openai/gpt-oss-20b",
+        "status": 429
+      },
+      {
+        "at": 194,
+        "model": "openai/gpt-oss-20b",
+        "status": 429
+      },
+      {
+        "at": 577,
+        "model": "openai/gpt-oss-120b",
+        "status": 200,
+        "tokens": 800,
+        "content": {
+          "evidence": "L1",
+          "ideas": [
+            "set of fine‑line pens",
+            "compact drafting ruler",
+            "magnetic drafting board"
+          ],
+          "gift": "Magnetic drafting board",
+          "price": "13",
+          "pitch": "Their desk disappears, so the board sticks to any surface and stays ready. No more lost maps, and it fits the budget."
+        }
+      },
+      {
+        "at": 13573,
+        "model": "qwen/qwen3.8-27b",
+        "status": 429
+      },
+      {
+        "at": 13770,
+        "model": "qwen/qwen3.8-27b",
+        "status": 200,
+        "tokens": 645,
+        "content": {
+          "evidence": "L2 Their desk folds away every evening.",
+          "ideas": [
+            "Roll-up map tube",
+            "Magnetic map display",
+            "Pocket atlas"
+          ],
+          "gift": "Magnetic map display",
+          "price": "10",
+          "pitch": "Their city disappears because the desk folds away. Stick it on the fridge. The city stays up, always visible, never lost."
+        }
+      },
+      {
+        "at": 32224,
+        "model": "qwen/qwen3.8-27b",
+        "status": 200,
+        "tokens": 598,
+        "content": {
+          "evidence": "L2",
+          "ideas": [
+            "roll-up drawing mat",
+            "magnetic map board",
+            "sticky-note city wall"
+          ],
+          "gift": "Roll-up drawing mat",
+          "price": "12",
+          "pitch": "When the desk vanishes, the map stays! Unroll it, draw the city, roll it up for bed."
+        }
+      },
+      {
+        "at": 32848,
+        "model": "qwen/qwen3.8-27b",
+        "status": 200,
+        "tokens": 1069,
+        "content": {
+          "G1": {
+            "by": "Merry",
+            "evidence": "L3",
+            "challenge": "No more books, Bramble. Did they actually buy this? It smells like a shop.",
+            "answer": "It smells like metal and efficiency. The fridge does not care about their imaginary cities. This does.",
+            "outcome": "hold"
+          },
+          "G2": {
+            "by": "Bramble",
+            "evidence": "L1",
+            "challenge": "They draw new cities. The fridge holds one static map. It is a museum of yesterday.",
+            "answer": "It is a window, not a frame. They can swap the city whenever the old one feels finished.",
+            "outcome": "bend"
+          },
+          "G3": {
+            "by": "Pip",
+            "evidence": "L2",
+            "challenge": "Rolling it up every night? Who does that? It is a circus tent, not a desk.",
+            "answer": "It is a secret! The city sleeps under the bed. Tomorrow, it wakes up. Magic.",
+            "outcome": "hold"
+          }
+        }
+      },
+      {
+        "at": 32899,
+        "model": "openai/gpt-oss-120b",
+        "status": 429
+      },
+      {
+        "at": 32978,
+        "model": "openai/gpt-oss-20b",
+        "status": 429
+      },
+      {
+        "at": 33702,
+        "model": "qwen/qwen3.8-27b",
+        "status": 200,
+        "tokens": 1068,
+        "content": {
+          "G1": {
+            "by": "Pip",
+            "evidence": "L2",
+            "challenge": "A magnetic board sticks to metal, but that desk folds away. Where does it stick at midnight?",
+            "answer": "To the wall next to the bed. It is always ready, even when the desk is not.",
+            "outcome": "hold"
+          },
+          "G2": {
+            "by": "Bramble",
+            "evidence": "L3",
+            "challenge": "They have no books. A fridge display is just a cold plate of paper. It will gather dust.",
+            "answer": "It is the city, not a book. They look at it while making tea, and it feels alive.",
+            "outcome": "hold"
+          },
+          "G3": {
+            "by": "Merry",
+            "evidence": "L2",
+            "challenge": "Rolling it up hides the city. You just moved the folding desk to the floor.",
+            "answer": "True. I will leave it unrolled by the door so they see it every morning.",
+            "outcome": "bend"
+          }
+        }
+      },
+      {
+        "at": 33747,
+        "model": "openai/gpt-oss-120b",
+        "status": 429
+      },
+      {
+        "at": 33799,
+        "model": "qwen/qwen3.8-27b",
+        "status": 429
+      },
+      {
+        "at": 33848,
+        "model": "openai/gpt-oss-20b",
+        "status": 429
+      },
+      {
+        "at": 41164,
+        "model": "qwen/qwen3.8-27b",
+        "status": 429
+      },
+      {
+        "at": 49626,
+        "model": "qwen/qwen3.8-27b",
+        "status": 200,
+        "tokens": 1039,
+        "content": {
+          "weighed": "G2",
+          "pick": "G2",
+          "reason": "They hide their desk away each night, so the world feels small again. Keeping the city on the fridge means it never has to leave the room.",
+          "tradeoff": "The drafting board allowed for new maps after midnight, which is lost here.",
+          "moment": "Tape it to the fridge door at the exact height where they look for tea."
+        }
+      }
+    ],
+    "events": [
+      {
+        "wait": 13
+      },
+      {
+        "wait": 13
+      },
+      {
+        "tag": {
+          "evidence": "L1 Sol draws maps of imaginary cities.",
+          "gift": "Magnetic drafting board",
+          "price": "13",
+          "currency": "AUD",
+          "why": "Their desk disappears, so the board sticks to any surface and stays ready. No more lost maps, and it fits the budget.",
+          "id": "Bramble",
+          "clause": "L1",
+          "stamp": ""
+        }
+      },
+      {
+        "wait": 18
+      },
+      {
+        "tag": {
+          "evidence": "L2 Their desk folds away every evening.",
+          "gift": "Magnetic map display",
+          "price": "10",
+          "currency": "AUD",
+          "why": "Their city disappears because the desk folds away. Stick it on the fridge. The city stays up, always visible, never lost.",
+          "id": "Merry",
+          "clause": "L2",
+          "stamp": ""
+        }
+      },
+      {
+        "tag": {
+          "evidence": "L2 Their desk folds away every evening.",
+          "gift": "Roll-up drawing mat",
+          "price": "12",
+          "currency": "AUD",
+          "why": "When the desk vanishes, the map stays! Unroll it, draw the city, roll it up for bed.",
+          "id": "Pip",
+          "clause": "L2",
+          "stamp": ""
+        }
+      },
+      {
+        "notes": [
+          {
+            "speaker": "Pip",
+            "target": "Bramble",
+            "gift": "Magnetic drafting board",
+            "evidence": "L2 Their desk folds away every evening.",
+            "question": "A magnetic board sticks to metal, but that desk folds away. Where does it stick at midnight?",
+            "answer": "To the wall next to the bed. It is always ready, even when the desk is not.",
+            "outcome": "hold"
+          },
+          {
+            "speaker": "Bramble",
+            "target": "Merry",
+            "gift": "Magnetic map display",
+            "evidence": "L3 No more books.",
+            "question": "They have no books. A fridge display is just a cold plate of paper. It will gather dust.",
+            "answer": "It is the city, not a book. They look at it while making tea, and it feels alive.",
+            "outcome": "hold"
+          },
+          {
+            "speaker": "Merry",
+            "target": "Pip",
+            "gift": "Roll-up drawing mat",
+            "evidence": "L2 Their desk folds away every evening.",
+            "question": "Rolling it up hides the city. You just moved the folding desk to the floor.",
+            "answer": "True. I will leave it unrolled by the door so they see it every morning.",
+            "outcome": "bend"
+          }
+        ]
+      },
+      {
+        "wait": 7
+      },
+      {
+        "wait": 8
+      },
+      {
+        "verdict": {
+          "pick": "Merry",
+          "weighed": "They have no books. A fridge display is just a cold plate of paper. It will gather dust.",
+          "reason": "They hide their desk away each night, so the world feels small again. Keeping the city on the fridge means it never has to leave the room.",
+          "tradeoff": "The drafting board allowed for new maps after midnight, which is lost here.",
+          "moment": "Tape it to the fridge door at the exact height where they look for tea."
+        }
+      }
+    ]
+  }
+]

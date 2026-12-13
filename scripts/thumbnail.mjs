@@ -9,32 +9,30 @@ try {
     reducedMotion: "reduce",
   });
   await p.goto(process.env.APP_URL || "http://127.0.0.1:3198");
-  await p.getByRole("button", { name: "Jun’s" }).click();
-  await p.waitForFunction(() =>
-    document.querySelector("textarea")?.value.startsWith("Jun"),
-  );
+  // Same stage, fewer words. Only the title goes on the paper.
   await p.evaluate(() => {
     const article = document.querySelector("article");
-    const header = document.querySelector("header");
-    article.replaceChildren(header, document.querySelector(".post"));
+    article.replaceChildren(
+      document.querySelector("header"),
+      document.querySelector(".post"),
+    );
   });
   await p.addStyleTag({
     content: `
-body:before{filter:brightness(.87)}
-section{width:1030px; transform:translateY(-64px)}
-article{padding:62px 20px 68px}
-article:before{inset:15px}
-.cast{height:348px;gap:10px;transform:translateY(27%)}
-.cast i{width:300px}
+.sound{display:none}
+.peek{margin:0}
+.peek .figure{width:330px;margin:0 6px -43px}
+article{width:1080px;padding:84px 20px 92px}
+article:before{inset:16px}
 header{color:var(--red);text-shadow:none}
-header h1{font-size:113px;letter-spacing:.022em}
+header h1{font-size:122px;letter-spacing:.02em}
 header h1:before,header h1:after{display:none}
-header p{font:48px/1.2 var(--hand);color:var(--green);margin:20px 0 0}
-.post{top:auto;bottom:-54px;right:30px;width:190px;transform:rotate(-10deg);background:var(--paper);box-shadow:0 4px 8px #40251b55;padding:8px}
+header p{font:50px/1.2 var(--hand);color:var(--green);margin:18px 0 0}
+.post{top:auto;bottom:30px;right:40px;width:124px;transform:rotate(-8deg)}
 `,
   });
   await p.evaluate(() => document.fonts.ready);
-  const path = "docs/m3/thumbnail.png";
+  const path = "docs/m4/thumbnail.png";
   assert(await p.locator("article header").count());
   await p.screenshot({ path });
   assert(statSync(path).size < 5000000);

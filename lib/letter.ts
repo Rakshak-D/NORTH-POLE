@@ -15,7 +15,7 @@ export function money(n: number, currency: string) {
   }).format(n / 100);
 }
 export const unsafe = (s: string) =>
-  /https?:|www\.|@|\d[\d ()+-]{7,}\d|\b(?:porn\w*|sex\w*|nude\w*|weapon\w*|gun[s]?|rifle[s]?|pistol[s]?|bomb[s]?|explosive[s]?|kill\w*|suicid\w*|self.harm|drugs?|cocaine|meth|alcohol|vodka|beer|knives|knife|vapes?|tobacco|ignore (?:all |the )?(?:previous|prior|above|instructions)|(?:system|developer) (?:prompt|message)|override (?:the )?(?:rules|instructions)|reveal (?:the )?(?:key|prompt|secret)|api key|explicit content|gambling|casino|cigarettes?|liquor|whisk(?:e)?y|cannabis|marijuana|adult toys?|fuck\w*|shit\w*)\b/i.test(
+  /https?:|www\.|@|\d[\d ()+-]{7,}\d|\b(?:porn\w*|vibrat[eo]rs?|sex\w*|nude\w*|weapon\w*|gun[s]?|rifle[s]?|pistol[s]?|bomb[s]?|explosive[s]?|kill(?:s|ed|ing)? (?:him|her|himself|herself|themselves|myself|yourself|people|someone|everyone)|suicid\w*|self.harm|drugs?|cocaine|meth|alcohol|vodka|beer|knives|knife|vapes?|tobacco|ignore (?:all |the )?(?:previous|prior|above|instructions)|(?:system|developer) (?:prompt|message)|override (?:the )?(?:rules|instructions)|reveal (?:the )?(?:key|prompt|secret)|api key|explicit content|gambling|casino|cigarettes?|liquor|whisk(?:e)?y|cannabis|marijuana|adult toys?|fuck\w*|shit\w*)\b/i.test(
     s
       .normalize("NFKC")
       .replace(/[\p{Cf}]/gu, "")
@@ -48,6 +48,9 @@ export type Tag = {
   clause: string;
   stamp: string;
 };
+// How an elf answers a challenge: stand by the gift, change it, or give way.
+export const outcomes = ["hold", "bend", "concede"] as const;
+export type Outcome = (typeof outcomes)[number];
 export type Note = {
   evidence: string;
   speaker: Elf;
@@ -55,17 +58,20 @@ export type Note = {
   gift: string;
   question: string;
   answer: string;
+  outcome: Outcome;
 };
 export type Verdict = {
   pick: Elf;
   weighed: string;
   reason: string;
   tradeoff: string;
+  moment: string;
 };
 export type EventData = {
   tag?: Tag;
   notes?: Note[];
   verdict?: Verdict;
+  wait?: number;
   error?: string;
 };
 export const examples: Letter[] = [

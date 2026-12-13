@@ -1,20 +1,35 @@
 # NORTH POLE
 Three elves. One letter. One verdict.
 
-Write about an imaginary recipient or choose Jun, Noor or Bea. Set a budget and send the letter. Read each tag, inspect its underlined evidence and follow the exchanges. Break Santa’s seal and add another constraint to try again. All prices are estimates. No purchases, retailer lookup, login or saved letters.
+Write to Santa about someone imaginary and set a budget. Bramble (practical), Merry (sentimental) and Pip (chaotic) each tie on a gift, then argue about them. Say which one you would give, break the wax seal and read Santa’s reply. Add a PS to change his mind. Prices are estimates. No shop lookup, login or saved letters.
 
-## Local setup
+## Run it
 
-Use Node 24 and npm. On a fresh checkout run `npm ci`. The default provider is a running Ollama installation with gemma4:e2b on loopback port 11434. For hosted inference, use a private .env.local with AI_PROVIDER set to groq, GROQ_MODEL set to openai/gpt-oss-20b and GROQ_API_KEY entered privately. Restart after changes. Never use NEXT_PUBLIC variables for secrets. Hosted inference sends fictional text to Groq. See the [deployment checklist and data flow](docs/m3/deployment.md) before any public use.
+Node 24 and npm.
 
-Run `npm run dev` and open http://localhost:3000. To reproduce the production review run `npm run build` then `npm start -- -H 127.0.0.1 -p 3198` and open http://127.0.0.1:3198.
+1. `npm ci`
+2. Copy `.env.example` to `.env.local` and add your own Groq key. Never commit it and never use a `NEXT_PUBLIC` name.
+3. `npm run dev`, then open http://localhost:3000
 
-## Final checks
+For the production build run `npm run build`, then `npm start -- -H 127.0.0.1 -p 3198`.
 
-- Run `npm test` for deterministic unit tests and `npm run verify` for an offline check of the included hosted records. Node 24 may warn that it detected ES modules while loading TypeScript.
-- `npm run hosted` uses the private Groq settings for a single smoke test. `npm run evaluate` consumes quota for seven live letters and overwrites docs/m3/groq.json. `node scripts/final.mjs --parallel` tests two concurrent workflows. The order probe replays recorded proposals and debates, using Groq only for the final decisions.
-- `npm run browser` requires installed Chrome, Playwright FFmpeg and the production review URL above or APP_URL. It replaces output/playwright/m3 evidence. `node scripts/check-ui.mjs` tests the form, a simulated 429 and a labelled M1 rejection replay. `node scripts/stream.mjs` uses loopback port 3198 for production HTTP checks and a live letter.
-- Preserve the shipped evidence before rerunning. Allow a minute between provider checks. Use only made-up recipients.
-- [M3 release report](docs/M3.md) · [Devpost story](docs/m3/devpost.md) · [Demo](docs/m3/demo.md) · [Credits](docs/credits.md) · [Design](DESIGN.md)
+Hosted inference sends the letter to Groq, so write about made-up people. To work offline set `AI_PROVIDER=ollama`. The prompts were tuned for the hosted models and the local path was not retested in M4.
 
-The repository retains M1 at m1-recovery and M2 at m2-recovery. No automatic public release.
+## How a letter travels
+
+1. `lib/admission.ts` checks origin, size, shape and the firewall limit.
+2. `lib/workshop.ts` asks for three gifts in parallel, then one argument, then one verdict: five model calls when nothing needs a second try.
+3. `lib/model.ts` sends each call to the model that does it best and moves to another model’s allowance on a 429.
+4. Code, not the model, checks quotations, budget, ownership, exclusions and Santa’s eligible choices.
+5. `lib/voices.ts` holds the prompts and worked examples.
+
+## Checks
+
+- `npm test` runs the unit tests.
+- `npm run verify` rechecks the recorded runs offline.
+- `npm run browser` plays the journey in installed Chrome against port 3198 or `APP_URL`. It sends live letters. `-- --only widths` uses only the recording.
+- `npm run evaluate` sends 14 live letters and overwrites `docs/m4/evaluation.json`. It uses a noticeable share of a day’s free allowance.
+
+[M4 review](docs/M4.md) · [Deployment](docs/m4/deployment.md) · [Devpost draft](docs/m4/devpost.md) · [Demo](docs/m4/demo.md) · [Credits](docs/credits.md) · [Design](DESIGN.md)
+
+Earlier milestones are kept at the tags m1-recovery, m2-recovery and m3-recovery. `docs/m2` and `docs/m3` describe those versions.

@@ -2,36 +2,162 @@
   box-sizing: border-box;
 }
 :root {
-  --wood: #40251b;
+  --wood: #2a1209;
   --paper: #f5e8cd;
+  --stock: #fff6e1;
   --ink: #30251f;
   --red: #9d2938;
+  --red-deep: #691e25;
   --green: #234c3b;
+  --amber: #8a5410;
   --gold: #b58a43;
+  --light: #edc475;
   --muted: #735340;
   --rule: #b58a4370;
   --hand: Kalam, cursive;
   --display: "Fraunces Variable", serif;
-  --unit: 4px;
   --radius: 3px;
+  --scene: max(100vw, 160svh);
+  --pencil-Bramble: linear-gradient(var(--green) 0 0);
+  --pencil-Merry: linear-gradient(var(--red) 0 0);
+  --pencil-Pip: linear-gradient(var(--amber) 0 0);
+}
+.Bramble {
+  --own: var(--green);
+}
+.Merry {
+  --own: var(--red);
+}
+.Pip {
+  --own: var(--amber);
 }
 body {
-  position: relative;
   margin: 0;
   color: var(--ink);
-  font: 16px var(--display);
+  font: 16px/1.4 var(--display);
   background: var(--wood);
 }
-body:before {
+
+/* Santa's desk. One painting, pinned to both sides of any window. */
+.desk {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+}
+.desk:before,
+.desk:after {
   content: "";
   position: absolute;
-  inset: 0;
-  background: center/100% 100% url(/desk.png);
-  z-index: -1;
+  top: 0;
+  bottom: 0;
+  width: 50%;
+  background: url(/desk.webp) 0 0 / var(--scene) auto no-repeat;
 }
+.desk:before {
+  left: 0;
+}
+.desk:after {
+  right: 0;
+  background-position: 100% 0;
+}
+/* The candle and each painted fairy light give off a little real light. */
+.desk i {
+  --at: 0.0694;
+  --down: 0.232;
+  --glow: 0.3;
+  position: absolute;
+  z-index: 1;
+  width: calc(var(--scene) * var(--glow));
+  aspect-ratio: 1;
+  left: calc(var(--scene) * var(--at));
+  top: calc(var(--scene) * var(--down));
+  translate: -50% -50%;
+  background: radial-gradient(#ffb04a55, #ff8a2418 45%, transparent 68%);
+  mix-blend-mode: screen;
+  animation: flicker 2.9s infinite;
+}
+.desk i:nth-child(n + 2) {
+  --glow: 0.05;
+  background: radial-gradient(#ffd98acc, #ffb04a44 35%, transparent 70%);
+  animation: twinkle 3.4s ease-in-out infinite;
+}
+.desk i:nth-child(2) {
+  --at: 0.0334;
+  --down: 0.0132;
+}
+.desk i:nth-child(3) {
+  --at: 0.1684;
+  --down: 0.0315;
+  animation-delay: -1.1s;
+}
+.desk i:nth-child(4) {
+  --at: 0.0236;
+  --down: 0.1722;
+  animation-delay: -2.2s;
+}
+.desk i:nth-child(n + 5) {
+  left: auto;
+  right: calc(var(--scene) * var(--at));
+  translate: 50% -50%;
+}
+.desk i:nth-child(5) {
+  --at: 0.1097;
+  --down: 0.0076;
+  animation-delay: -0.6s;
+}
+.desk i:nth-child(6) {
+  --at: 0.1608;
+  --down: 0.0442;
+  animation-delay: -1.7s;
+}
+.desk i:nth-child(7) {
+  --at: 0.1015;
+  --down: 0.162;
+  animation-delay: -2.6s;
+}
+.desk i:nth-child(8) {
+  --at: 0.0731;
+  --down: 0.4086;
+  animation-delay: -0.3s;
+}
+.desk i:nth-child(9) {
+  --at: 0.0151;
+  --down: 0.4142;
+  animation-delay: -1.4s;
+}
+@keyframes flicker {
+  0%,
+  100% {
+    opacity: 0.85;
+    scale: 1;
+  }
+  22% {
+    opacity: 0.55;
+    scale: 0.96;
+  }
+  31% {
+    opacity: 1;
+    scale: 1.05;
+  }
+  58% {
+    opacity: 0.7;
+  }
+  74% {
+    opacity: 0.95;
+    scale: 1.02;
+  }
+}
+@keyframes twinkle {
+  50% {
+    opacity: 0.25;
+  }
+}
+
 main {
+  overflow-x: clip;
   min-height: 100svh;
-  padding: 32px 0;
+  padding: 20px 0;
   display: flex;
   flex-direction: column;
   justify-content: center;
@@ -40,15 +166,16 @@ main {
 header {
   color: var(--paper);
   text-align: center;
-  text-shadow: 0 2px 5px var(--ink);
+  text-shadow: 0 2px 5px var(--wood);
 }
 h1 {
-  font-size: clamp(36px, 4.5vw, 64px);
+  font-size: clamp(34px, 4.5vw, 64px);
   font-weight: 800;
   letter-spacing: 0.055em;
+  line-height: 1;
   margin: 0;
   text-transform: uppercase;
-  line-height: 1;
+  white-space: nowrap;
 }
 h1:before,
 h1:after {
@@ -57,66 +184,203 @@ h1:after {
   vertical-align: middle;
   font-size: 0.45em;
   margin: 0 0.65em;
-  color: #edc475;
+  color: var(--light);
 }
 header p {
-  margin: 8px 0;
+  margin: 8px 0 0;
   font-size: 18px;
   letter-spacing: 0.03em;
 }
-section {
-  width: min(620px, 92vw);
-  outline: none;
+.council h1,
+.verdict h1 {
+  font-size: clamp(22px, 2.4vw, 32px);
 }
-.cast {
+
+.verdict header {
+  position: absolute;
+  clip-path: inset(50%);
+}
+.verdict .peek {
+  margin-top: 0;
+}
+
+/* Painted cast. Columns are people, rows are eyes open, closed and talking. */
+.figure {
+  display: block;
+  width: 100%;
+  aspect-ratio: 400/420;
+  pointer-events: none;
+  transform-origin: 50% 92%;
+  transition: transform 0.35s cubic-bezier(0.3, 1.5, 0.5, 1);
+}
+.figure i {
+  display: block;
+  height: 100%;
+  background: url(/cast.webp) 0 0/400% 300% no-repeat;
+  filter: drop-shadow(0 4px 2px #30251f55);
+  transform-origin: 50% 92%;
+  animation: blink var(--blink, 4.3s) step-end infinite;
+}
+.Merry i {
+  background-position-x: 33.333%;
+  --blink: 5.6s;
+}
+.Pip i {
+  background-position-x: 66.667%;
+  --blink: 3.5s;
+}
+.Santa i {
+  background-position-x: 100%;
+  --blink: 4.9s;
+}
+@keyframes blink {
+  0%,
+  100% {
+    background-position-y: 0;
+  }
+  94% {
+    background-position-y: 50%;
+  }
+  97% {
+    background-position-y: 0;
+  }
+}
+@keyframes mouth {
+  0% {
+    background-position-y: 100%;
+  }
+  55% {
+    background-position-y: 0;
+  }
+}
+.figure.speaking {
+  transform: translateY(-9%) scale(1.14) rotate(calc(var(--lean) * 5deg));
+  z-index: 2;
+}
+.speaking i,
+.sorry i {
+  animation:
+    mouth 0.21s step-end var(--beats),
+    blink var(--blink, 4.3s) step-end infinite 1s;
+}
+.Bramble.speaking i {
+  animation:
+    mouth 0.25s step-end var(--beats),
+    blink 4.3s step-end infinite 1s,
+    consider 0.7s steps(7);
+}
+.Merry.speaking i {
+  animation:
+    mouth 0.23s step-end var(--beats),
+    blink 5.6s step-end infinite 1s,
+    sway 0.9s steps(9);
+}
+.Pip.speaking i {
+  animation:
+    mouth 0.17s step-end var(--beats),
+    blink 3.5s step-end infinite 1s,
+    hop 0.75s steps(10);
+}
+@keyframes consider {
+  0% {
+    transform: translateY(14%);
+  }
+  45% {
+    transform: translateY(-3%) rotate(4deg);
+  }
+}
+@keyframes sway {
+  0% {
+    transform: rotate(-9deg);
+  }
+  50% {
+    transform: rotate(5deg);
+  }
+}
+@keyframes hop {
+  0% {
+    transform: translateY(0) rotate(-10deg);
+  }
+  30% {
+    transform: translateY(-17%) rotate(8deg);
+  }
+  55% {
+    transform: translateY(3%) rotate(-5deg);
+  }
+  78% {
+    transform: translateY(-7%);
+  }
+}
+.figure.facing {
+  transform: rotate(calc(var(--lean) * 8deg)) translateY(2%);
+}
+.figure.sorry {
+  transform: translateY(9%) rotate(calc(var(--lean) * -7deg)) scale(0.97);
+}
+/* Conceding is done with the eyes shut. */
+.sorry i {
+  background-position-y: 50%;
+  animation: none;
+}
+.figure.reading i {
+  animation:
+    blink var(--blink, 4.3s) step-end infinite,
+    scan 1.5s steps(8) infinite alternate;
+}
+@keyframes scan {
+  from {
+    transform: rotate(-4deg);
+  }
+  to {
+    transform: rotate(4deg) translateY(4%);
+  }
+}
+.figure.won i {
+  animation:
+    mouth 0.2s step-end 9,
+    hop 0.75s steps(10) 3;
+}
+
+/* The elves read over the top edge while the letter is written. */
+.peek {
   display: flex;
-  height: clamp(112px, 16vh, 160px);
   justify-content: center;
-  align-items: flex-end;
   position: relative;
   z-index: 2;
   pointer-events: none;
-  gap: 8px;
-  transform: translateY(32%);
+  margin-top: 14px;
 }
-.cast i,
-.visitor i {
-  width: min(28%, 15vh);
-  aspect-ratio: 543/724;
-  background: url(/cast.png) 0 100%/400% auto no-repeat;
-  transform-origin: bottom center;
-  filter: drop-shadow(0 4px 2px #30251f55);
-  animation: arrive 0.6s steps(9) backwards;
+.peek .figure {
+  width: min(154px, 27vw, 18vh);
+  margin: 0 8px calc(min(154px, 27vw, 18vh) * -0.13);
 }
-i.Merry {
-  background-position: 33.33% 100%;
-  animation-delay: 0.12s;
+.peek .Santa {
+  width: min(190px, 38vw, 17vh);
+  margin-bottom: calc(min(190px, 38vw, 17vh) * -0.11);
 }
-i.Pip {
-  background-position: 66.66% 100%;
-  animation-delay: 0.24s;
+/* Santa keeps both mittens on the paper. */
+.peek .Santa {
+  transform: none;
 }
-i.Santa {
-  background-position: 100% 100%;
+.writing .facing i {
+  animation:
+    mouth 0.2s step-end 3,
+    hop 0.7s steps(9);
 }
-.cast .speaking {
-  animation: nod 0.75s steps(8) forwards;
-}
-.Merry.speaking {
-  --angle: -9deg;
-}
-.Pip.speaking {
-  --angle: 13deg;
-}
+
 article {
   background: var(--paper);
   box-shadow:
     0 14px 28px #18090099,
     inset 0 0 48px #b58a4366;
   position: relative;
-  padding: 56px 60px 36px;
+  width: min(656px, 94vw);
+  padding: 44px 60px 30px;
   isolation: isolate;
   border-radius: var(--radius);
+  outline: none;
+  view-transition-name: letter;
+  z-index: 1;
 }
 article:before,
 article:after {
@@ -137,20 +401,35 @@ article:after {
   background: url(/grain.svg);
   mix-blend-mode: multiply;
 }
+.council article {
+  width: min(740px, 94vw);
+  padding: 30px 56px 70px;
+  margin-top: 14px;
+}
 .post {
   position: absolute;
   right: 32px;
-  top: 32px;
+  top: 30px;
   width: 136px;
   transform: rotate(11deg);
   color: var(--red);
   opacity: 0.84;
   z-index: -1;
 }
+.council .post,
+.verdict .post {
+  width: 100px;
+  top: 24px;
+}
 h2 {
-  font: 700 48px/1.2 var(--hand);
+  font: 700 46px/1.2 var(--hand);
   color: var(--red);
-  margin: 0 0 16px;
+  margin: 0 0 12px;
+}
+.council h2,
+.verdict h2 {
+  font-size: 32px;
+  margin-bottom: 6px;
 }
 input,
 select,
@@ -166,11 +445,12 @@ textarea,
 .original {
   display: block;
   width: 100%;
-  font: 22px/36px var(--hand);
+  font: 23px/36px var(--hand);
   background: repeating-linear-gradient(
-    transparent 0 35px,
-    var(--rule) 35px 36px
-  );
+      transparent 0 35px,
+      var(--rule) 35px 36px
+    )
+    local;
   padding: 0;
   resize: none;
   overflow-wrap: anywhere;
@@ -178,7 +458,11 @@ textarea,
 }
 textarea {
   height: 144px;
-  min-height: 108px;
+}
+.original {
+  position: relative;
+  max-height: 108px;
+  overflow: auto;
 }
 ::placeholder {
   color: var(--muted);
@@ -187,15 +471,14 @@ textarea {
 .budget,
 .samples,
 nav,
-.seal,
-.signature {
+.remedy {
   display: flex;
   align-items: center;
   justify-content: center;
   gap: 16px;
 }
 .budget {
-  margin: 24px 0;
+  margin: 22px 0;
   font-size: 20px;
 }
 label {
@@ -204,6 +487,7 @@ label {
 input,
 select {
   border-bottom: 1px solid var(--muted);
+  border-radius: 0;
   width: 110px;
   padding: 4px;
   height: 44px;
@@ -211,6 +495,9 @@ select {
 select {
   width: 92px;
   cursor: pointer;
+}
+#amount::placeholder {
+  font-size: 16px;
 }
 button {
   cursor: pointer;
@@ -227,254 +514,731 @@ button:hover {
   outline: 3px solid var(--green);
   outline-offset: 3px;
 }
+/* The letter takes focus when the scene changes. It is not a control. */
+article:focus-visible {
+  outline: none;
+}
 .primary {
   display: flex;
   align-items: center;
   justify-content: center;
   gap: 16px;
-  margin: 16px auto 0;
   background: var(--red);
   color: var(--paper);
-  padding: 14px 32px;
-  box-shadow: 0 3px 0 #691e25;
+  padding: 12px 30px;
+  box-shadow: 0 3px 0 var(--red-deep);
   text-decoration: none;
   font-size: 19px;
   transition: transform 0.16s;
+}
+form .primary {
+  margin: 0 auto;
 }
 .primary:hover {
   background: var(--green);
   color: var(--paper);
   transform: translateY(-2px);
 }
-.samples,
-nav {
-  margin-top: 16px;
+.samples {
+  margin-top: 14px;
   color: var(--muted);
 }
-.samples button,
-nav button {
+.samples button {
+  min-width: 44px;
   padding: 0;
+}
+article p {
+  margin: 8px 0 0;
+  overflow-wrap: anywhere;
+}
+#privacy {
+  color: var(--muted);
+  font-size: 14px;
+  text-align: center;
+  margin-top: 2px;
 }
 [role="alert"] {
   color: var(--red);
   font-weight: 600;
   text-align: center;
 }
-.sent {
-  padding-bottom: 24px;
-  animation: dispatch 0.55s steps(10);
-}
-.sent h2 {
-  font-size: 36px;
-}
-.sent .post {
-  width: 110px;
-  top: 24px;
-}
-.original {
-  font-size: 20px;
-  max-height: 144px;
-  overflow: auto;
-}
+
+/* Each elf leaves a pencil line under the words that gave them the idea. */
 mark {
-  background: none;
   color: inherit;
+  background: no-repeat 0 88% / 100% 2px;
+  background-position:
+    0 88%,
+    0 97%,
+    0 79%;
+  transition: background-color 0.3s;
 }
 .lit {
-  background: #edc47580;
-  text-decoration: underline var(--red) 2px;
-  text-underline-offset: 3px;
+  background-color: #edc47566;
+  animation: draw 0.5s steps(12);
+}
+@keyframes draw {
+  from {
+    background-size: 0 2px;
+  }
 }
 .limit {
-  margin: 8px 0 16px;
-  text-align: right;
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  margin: 6px 0 0;
+  font-size: 14px;
   color: var(--muted);
 }
-.tag,
-.talk,
-.reply {
-  text-align: center;
-  padding: 16px;
-  animation: pin 0.4s steps(8);
-}
-.tag {
-  background: #fff6e1;
-  box-shadow: 1px 4px 8px #40251b33;
-  transform: rotate(-1deg);
-  border-left: 8px solid var(--green);
-  position: relative;
-}
-.tag:before {
-  content: "";
-  position: absolute;
-  left: 12px;
-  top: 12px;
-  width: 12px;
-  height: 12px;
-  background: var(--wood);
-  border: 3px solid var(--gold);
-  border-radius: 50%;
-}
-small {
-  font-weight: 700;
+.limit b {
   color: var(--red);
-  text-transform: uppercase;
-  letter-spacing: 0.12em;
+  flex: 1;
 }
-h3 {
-  text-wrap: balance;
-  font-size: 27px;
-  margin: 8px auto;
-  color: var(--green);
-  overflow-wrap: anywhere;
+
+/* The argument is written onto the letter as it is spoken. */
+.talk {
+  min-height: 186px;
+  padding-top: 10px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
 }
-article p {
-  margin: 8px 0 0;
-  line-height: 1.5;
-  overflow-wrap: anywhere;
+.line {
+  font: 23px/1.36 var(--hand);
+  margin: 0 0 12px;
+  text-wrap: pretty;
 }
-.talk p,
-.signature {
-  font: 22px/1.35 var(--hand);
+.line b {
+  font: 700 16px var(--display);
+  color: var(--own);
+  margin-right: 5px;
 }
-.stamp {
-  display: inline-block;
-  border: 3px double var(--red);
-  padding: 4px;
-  color: var(--red);
-  text-transform: uppercase;
-  transform: rotate(-6deg);
-  animation: stamp 0.3s 0.35s backwards;
+.line span {
+  animation: ink 0.16s backwards;
+}
+@keyframes ink {
+  from {
+    opacity: 0;
+  }
+}
+.said {
+  font-size: 19px;
+  color: var(--muted);
+  border-left: 2px solid var(--own);
+  padding-left: 14px;
 }
 .loading {
   text-align: center;
+  font: 20px var(--hand);
   color: var(--green);
-  padding: 16px;
 }
-.seal {
-  margin: auto;
-  font-size: 20px;
+.loading:after {
+  content: "…";
+  display: inline-block;
+  width: 1.2em;
+  text-align: left;
+  overflow: hidden;
+  vertical-align: bottom;
+  animation: dots 1.4s steps(4) infinite;
 }
-.signature {
-  justify-content: flex-end;
-  margin-top: 12px;
-  color: var(--red);
+@keyframes dots {
+  from {
+    width: 0;
+  }
 }
-.wax {
-  font: bold 26px var(--display);
+.bet {
+  text-align: center;
+}
+.bet p {
+  font: 24px/1.35 var(--hand);
+}
+
+/* Three elves, each holding up their own gift tag. */
+.seats {
   display: grid;
-  place-items: center;
-  background: var(--red);
-  border: 5px double #d8594d;
-  box-shadow: 0 2px 0 #691e25;
-  border-radius: 50%;
-  color: var(--paper);
-  width: 54px;
-  height: 54px;
-  transform: rotate(-15deg);
+  grid-template-columns: repeat(3, 1fr);
+  gap: 22px;
+  width: min(860px, 96vw);
+  margin-top: -64px;
+  position: relative;
+  z-index: 2;
 }
-@keyframes dispatch {
-  50% {
-    transform: perspective(800px) rotateX(32deg) translateY(24px) scale(0.88);
-  }
+.seat {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
 }
-@keyframes pin {
+.seat .figure {
+  width: min(136px, 100%, 17vh);
+  margin-bottom: calc(min(136px, 30vw, 17vh) * -0.15);
+  position: relative;
+  z-index: 1;
+}
+.tag {
+  width: 100%;
+  min-height: 118px;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  position: relative;
+  padding: 24px 14px 12px;
+  text-align: center;
+  color: var(--ink);
+  background: var(--stock);
+  border-bottom: 6px solid var(--own);
+  border-radius: 4px;
+  box-shadow: 0 6px 12px #180900aa;
+  font-weight: 400;
+  text-decoration: none;
+  animation: tie 0.45s steps(9);
+  rotate: -1deg;
+}
+.seat:nth-child(2) .tag {
+  rotate: 0.8deg;
+}
+.seat:nth-child(3) .tag {
+  rotate: -0.6deg;
+}
+@keyframes tie {
   from {
+    transform: translateY(-20px) rotate(5deg);
     opacity: 0;
-    transform: translateY(-16px) rotate(4deg);
   }
 }
-@keyframes arrive {
-  from {
-    opacity: 0;
-    transform: translateY(36px) scale(0.8);
-  }
+.tag.empty {
+  background: #fff6e199;
+  animation: none;
 }
-@keyframes nod {
-  35% {
-    transform: translateY(-12%) rotate(var(--angle, 5deg));
+small {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--own);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+}
+.gift {
+  font-size: 19px;
+  line-height: 1.2;
+  text-wrap: balance;
+  overflow-wrap: break-word;
+  hyphens: auto;
+  max-width: 100%;
+}
+.tag span {
+  font-size: 15px;
+}
+.tag em {
+  font: 700 16px/1.2 var(--hand);
+  color: var(--own);
+  animation: ink 0.3s;
+}
+.tag small i {
+  font-style: normal;
+  font-weight: 500;
+  color: var(--muted);
+}
+.tag .stamp {
+  font: 700 14px var(--display);
+  text-transform: uppercase;
+  color: var(--red);
+  border: 4px double var(--red);
+  padding: 3px 9px;
+  margin-top: 4px;
+  rotate: -5deg;
+  animation: press 0.32s steps(7) 0.6s backwards;
+}
+@keyframes press {
+  0% {
+    opacity: 0;
+    scale: 2;
   }
   65% {
-    transform: translateY(4%);
+    opacity: 1;
+    scale: 0.88;
+  }
+}
+button.tag {
+  cursor: pointer;
+  transition: transform 0.2s;
+}
+button.tag:hover,
+button.tag.chosen {
+  color: var(--ink);
+  transform: translateY(-8px);
+}
+.chosen {
+  outline: 3px solid var(--light);
+  outline-offset: 3px;
+}
+
+/* The seal */
+.wax {
+  display: inline-block;
+  position: relative;
+  width: 74px;
+  height: 74px;
+  filter: drop-shadow(0 3px 2px #40251b88);
+  rotate: -9deg;
+  transition: rotate 0.25s;
+}
+.wax svg {
+  position: absolute;
+  inset: 0;
+  overflow: visible;
+}
+.wax .left {
+  clip-path: polygon(0 0, 56% 0, 43% 26%, 57% 50%, 44% 74%, 54% 100%, 0 100%);
+}
+.wax .right {
+  clip-path: polygon(
+    55.5% 0,
+    100% 0,
+    100% 100%,
+    53.5% 100%,
+    43.5% 74%,
+    56.5% 50%,
+    42.5% 26%
+  );
+}
+.rim {
+  fill: var(--red);
+}
+.well {
+  fill: #8a2130;
+  stroke: var(--red-deep);
+  stroke-width: 1.5;
+}
+.tree {
+  fill: #d46a62;
+}
+.seal {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  margin-top: 8px;
+  font-size: 20px;
+}
+.seal .wax {
+  animation: press 0.4s steps(8);
+}
+.seal:hover .wax,
+.seal:focus-visible .wax {
+  rotate: 8deg;
+}
+.cracked .left {
+  animation: breakLeft 0.6s cubic-bezier(0.2, 0.7, 0.4, 1) forwards;
+}
+.cracked .right {
+  animation: breakRight 0.6s cubic-bezier(0.2, 0.7, 0.4, 1) forwards;
+}
+@keyframes breakLeft {
+  18% {
+    transform: translateX(-3px);
+  }
+  30% {
+    transform: translateX(-3px);
   }
   100% {
-    transform: scale(1.1) rotate(var(--angle, 3deg));
-  }
-}
-@keyframes stamp {
-  from {
+    transform: translate(-58px, 34px) rotate(-70deg);
     opacity: 0;
-    transform: scale(2);
   }
 }
-@media (max-width: 760px) {
-  body:before {
-    background-size: 135% 100%;
-    background-position: center;
+@keyframes breakRight {
+  18% {
+    transform: translateX(3px);
   }
+  30% {
+    transform: translateX(3px);
+  }
+  100% {
+    transform: translate(58px, 40px) rotate(80deg);
+    opacity: 0;
+  }
+}
+
+/* Santa's reply */
+.verdict article {
+  width: min(640px, 94vw);
+  padding: 24px 56px 46px;
+}
+.reply {
+  text-align: center;
+}
+.reply h2 {
+  text-align: left;
+}
+h3 {
+  font-size: 33px;
+  line-height: 1.15;
+  margin: 4px 0;
+  color: var(--green);
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+}
+.reply p {
+  margin-top: 6px;
+  font: 20px/1.32 var(--hand);
+  text-align: left;
+  text-wrap: pretty;
+}
+.reply .moment {
+  color: var(--red);
+}
+.reply .weighed {
+  font: italic 15px/1.4 var(--display);
+  color: var(--muted);
+  border-top: 1px solid var(--rule);
+  padding-top: 8px;
+}
+.signature {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 14px;
+  font: 24px var(--hand);
+  color: var(--red);
+}
+.signature .wax {
+  width: 46px;
+  height: 46px;
+  animation: press 0.32s steps(8) 0.9s backwards;
+}
+.verdict .seats {
+  width: min(760px, 96vw);
+  margin-top: -52px;
+}
+.verdict .seat .figure {
+  width: min(108px, 100%, 14vh);
+  margin-bottom: calc(min(108px, 30vw, 14vh) * -0.15);
+}
+.verdict .tag {
+  min-height: 84px;
+  padding: 18px 12px 8px;
+}
+.verdict .gift {
+  font-size: 16px;
+}
+.verdict .tag em {
+  display: none;
+}
+.passed {
+  filter: brightness(0.8);
+}
+.winner .wax {
+  position: absolute;
+  right: -16px;
+  bottom: -18px;
+  width: 54px;
+  height: 54px;
+  animation: press 0.35s steps(8) 0.7s backwards;
+}
+.agree {
+  color: var(--paper);
+  font: 20px var(--hand);
+  margin: 14px 12px 0;
+  text-align: center;
+  text-shadow: 0 1px 4px var(--wood);
+}
+
+nav {
+  flex-wrap: wrap;
+  margin-top: 14px;
+  min-height: 48px;
+  gap: 22px;
+}
+nav button:not(.primary),
+.sound {
+  color: var(--paper);
+  text-shadow: 0 1px 4px var(--wood);
+}
+nav button:not(.primary):hover,
+.sound:hover {
+  color: var(--light);
+}
+nav :focus-visible,
+.sound:focus-visible,
+.tag:focus-visible {
+  outline-color: var(--light);
+}
+nav .primary {
+  font-size: 17px;
+  padding: 10px 24px;
+}
+.sound {
+  position: absolute;
+  right: 20px;
+  top: 12px;
+  font-size: 14px;
+  background: #2a1209b0;
+  padding: 0 12px;
+}
+
+.snow {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+.snow i {
+  position: absolute;
+  top: -20px;
+  width: var(--size);
+  height: var(--size);
+  border-radius: 50%;
+  background: #fffaf0;
+  opacity: 0;
+  animation: fall linear infinite;
+}
+@keyframes fall {
+  0% {
+    opacity: 0;
+  }
+  8%,
+  80% {
+    opacity: 0.8;
+  }
+  100% {
+    opacity: 0;
+    transform: translate(var(--drift), 104vh);
+  }
+}
+
+::view-transition-group(*) {
+  animation-duration: 0.62s;
+  animation-timing-function: cubic-bezier(0.3, 1.25, 0.5, 1);
+}
+::view-transition-group(root) {
+  animation-duration: 0.3s;
+}
+::view-transition-group(Bramble),
+::view-transition-group(Merry),
+::view-transition-group(Pip),
+::view-transition-group(Santa) {
+  z-index: 2;
+}
+
+@media (max-width: 760px) {
   main {
-    padding: 24px 0;
+    padding: 12px 0;
+  }
+  /* Narrow windows see only the edges of the painting, fading into wood. */
+  .desk:before {
+    mask-image: linear-gradient(to right, #000c 10%, #0005 60%, transparent);
+  }
+  .desk:after {
+    mask-image: linear-gradient(to left, #000c 10%, #0005 60%, transparent);
+  }
+  .council h1:before,
+  .council h1:after {
+    display: none;
+  }
+  .tag small i {
+    display: block;
   }
   header p {
     font-size: 16px;
   }
+  .writing header {
+    padding-top: 40px;
+  }
+  .council {
+    padding-top: 18px;
+  }
+  .council,
+  .verdict {
+    justify-content: flex-start;
+  }
   article {
-    padding: 44px 28px 20px;
+    padding: 34px 26px 18px;
   }
-  h2,
-  .sent h2 {
-    font-size: 34px;
+  .council article,
+  .verdict article {
+    padding: 22px 24px 48px;
+    margin-top: 8px;
   }
-  .post,
-  .sent .post {
+  .post {
     width: 84px;
     right: 20px;
-    top: 28px;
+    top: 24px;
+  }
+  .council .post,
+  .verdict .post {
+    width: 72px;
+    top: 18px;
+    right: 16px;
+  }
+  h2 {
+    font-size: 34px;
+  }
+  .council h2,
+  .verdict h2 {
+    font-size: 27px;
+    margin-bottom: 2px;
   }
   textarea,
   .original {
     font-size: 19px;
-    line-height: 32px;
-    background-size: auto 32px;
-    background-image: linear-gradient(transparent 31px, var(--rule) 31px);
+    line-height: 30px;
+    background-image: repeating-linear-gradient(
+      transparent 0 29px,
+      var(--rule) 29px 30px
+    );
   }
   textarea {
-    height: 160px;
+    height: 150px;
   }
-  .budget,
-  .samples,
-  nav {
-    gap: 10px;
-    font-size: 15px;
+  .original {
+    max-height: 120px;
   }
   .budget {
-    margin: 16px 0;
+    margin: 14px 0;
+    gap: 10px;
   }
   label {
     font-size: 20px;
   }
-  select,
-  input {
-    width: 76px;
+  input,
+  select {
+    width: 80px;
     font-size: 17px;
+  }
+  #amount::placeholder {
+    font-size: 14px;
   }
   .primary {
     font-size: 17px;
-    padding: 14px 16px;
+    padding: 12px 18px;
     gap: 8px;
   }
-  h3 {
-    font-size: 22px;
+  .samples {
+    gap: 8px;
+    font-size: 15px;
+  }
+  .talk {
+    min-height: 212px;
+  }
+  .line {
+    font-size: 19px;
+    line-height: 1.3;
+    margin-bottom: 8px;
+  }
+  .line b {
+    font-size: 14px;
+  }
+  .said {
+    font-size: 16px;
+    padding-left: 10px;
+  }
+  .bet p {
+    font-size: 20px;
+  }
+  .seats {
+    gap: 7px;
+    margin-top: -42px;
+  }
+  .seat .figure {
+    width: min(29vw, 128px);
+    margin-bottom: calc(min(29vw, 128px) * -0.15);
   }
   .tag {
-    padding: 24px 12px 16px;
+    min-height: 112px;
+    padding: 18px 5px 7px;
   }
-  .tag:before {
-    top: 4px;
-    left: 4px;
+  .gift {
+    font-size: 14.5px;
   }
   small {
+    font-size: 10px;
+    letter-spacing: 0.04em;
+  }
+  .tag span {
+    font-size: 13px;
+  }
+  .tag em {
+    font-size: 14px;
+  }
+  .tag .stamp {
     font-size: 11px;
+    padding: 2px 4px;
+  }
+  h3 {
+    font-size: 25px;
+  }
+  .reply p {
+    font-size: 18px;
+  }
+  .reply .weighed {
+    font-size: 14px;
+  }
+  .verdict .seats {
+    margin-top: -34px;
+  }
+  .verdict .seat .figure {
+    width: min(23vw, 110px);
+    margin-bottom: calc(min(23vw, 110px) * -0.15);
+  }
+  .verdict .gift {
+    font-size: 13px;
+  }
+  .winner .wax {
+    width: 42px;
+    height: 42px;
+    right: -5px;
+    bottom: -16px;
+  }
+  nav {
+    margin-top: 10px;
+  }
+  .sound {
+    right: 8px;
+    top: 4px;
+  }
+  .agree {
+    font-size: 17px;
+  }
+}
+@media (max-width: 360px) {
+  h1:before,
+  h1:after {
+    display: none;
+  }
+  .gift {
+    font-size: 12.5px;
+  }
+  .council header {
+    align-self: flex-start;
+    margin-left: 12px;
+  }
+}
+/* Short laptop windows keep the argument and its controls in view. */
+@media (min-width: 761px) and (max-height: 720px) {
+  .council header {
+    position: absolute;
+    clip-path: inset(50%);
+  }
+  .council article {
+    padding-top: 22px;
+    margin-top: 0;
+  }
+  .talk {
+    min-height: 150px;
+  }
+  main {
+    padding: 8px 0;
+  }
+}
+/* Large screens bring the stage closer. */
+@media (min-width: 1700px) and (min-height: 940px) {
+  header,
+  .peek,
+  article,
+  .seats,
+  nav {
+    zoom: 1.2;
   }
 }
 @media (prefers-reduced-motion: reduce) {
@@ -483,582 +1247,5 @@ article p {
   *:after {
     animation: none !important;
     transition: none !important;
-  }
-}
-
-i.Pip {
-  clip-path: inset(0 3.6% 0 1.4%);
-  background-position: 66.1% 100%;
-}
-i.Merry {
-  clip-path: inset(0 1.3% 0 0);
-}
-i.Santa {
-  clip-path: inset(0 0 0 1%);
-  background-position: 99.9% 100%;
-}
-.cast {
-  height: min(17vh, 34vw);
-  margin-top: 4px;
-}
-.cast i {
-  width: min(28%, 16vh);
-}
-.scene {
-  position: relative;
-}
-.visitor {
-  position: absolute;
-  left: -158px;
-  top: -48px;
-  z-index: 1;
-  transform: rotate(-69deg);
-  pointer-events: none;
-}
-.visitor.Merry {
-  left: auto;
-  right: -181px;
-  transform: rotate(68deg);
-}
-.visitor.Pip {
-  top: -16px;
-  transform: rotate(-74deg);
-}
-.visitor i {
-  display: block;
-  width: 158px;
-  animation: lean 0.45s steps(7);
-}
-@keyframes lean {
-  from {
-    transform: translateY(-20px) rotate(-10deg);
-  }
-  70% {
-    transform: translateY(4px) rotate(3deg);
-  }
-}
-.visitor.Santa {
-  top: -28px;
-  transform: rotate(-58deg);
-}
-.cast.playing .speaking {
-  display: none;
-}
-.cast.playing i:not(.speaking) {
-  filter: brightness(0.82);
-}
-.cast.playing:has(.Santa) {
-  height: 40px;
-}
-.original {
-  position: relative;
-}
-.lit {
-  animation: draw 0.45s steps(12);
-  background-image: linear-gradient(#edc47580, #edc47580);
-  background-color: transparent;
-  background-repeat: no-repeat;
-}
-@keyframes draw {
-  from {
-    background-size: 0 100%;
-  }
-  to {
-    background-size: 100% 100%;
-  }
-}
-@media (max-width: 1040px) {
-  .visitor {
-    display: none;
-  }
-  .cast.playing .speaking {
-    display: block;
-  }
-  .cast.playing:has(.Santa) {
-    height: min(17vh, 34vw);
-  }
-}
-@media (max-width: 760px) {
-  header {
-    padding-top: 16px;
-  }
-  .cast {
-    height: 29vw;
-  }
-}
-@media (max-width: 365px) {
-  h1 {
-    font-size: 30px;
-  }
-  .post,
-  .sent .post {
-    width: 66px;
-  }
-  h2,
-  .sent h2 {
-    font-size: 29px;
-  }
-  .samples,
-  nav {
-    gap: 8px;
-    font-size: 14px;
-  }
-  .primary {
-    font-size: 15px;
-    padding: 12px;
-  }
-  .budget {
-    gap: 4px;
-  }
-}
-section:focus-visible {
-  outline: none;
-}
-.cast.playing .Santa {
-  display: none;
-}
-@media (max-width: 1040px) {
-  .cast.playing .Santa {
-    display: block;
-  }
-}
-.signature .wax {
-  animation: stamp 0.35s 0.25s backwards;
-}
-.seal:hover .wax {
-  transform: rotate(12deg) scale(1.08);
-}
-.wax {
-  transition: transform 0.25s;
-  box-shadow:
-    inset 0 0 0 2px #691e25,
-    0 3px 0 #691e25,
-    0 4px 5px #40251b55;
-  outline: 3px solid var(--red);
-  border-radius: 48% 52% 45% 55%;
-}
-.seal {
-  min-height: 76px;
-}
-.talk small {
-  color: var(--muted);
-}
-@media (max-width: 760px) {
-  .cast {
-    height: min(29vw, 150px);
-  }
-  .cast i {
-    width: min(28%, 132px);
-  }
-}
-.talk .response {
-  color: var(--green);
-  font-size: 19px;
-}
-.response b {
-  font-family: var(--display);
-  font-size: 16px;
-}
-.reply .weighed {
-  font: 18px/1.35 var(--hand);
-  color: var(--green);
-  border-top: 1px solid var(--rule);
-  padding-top: 8px;
-}
-.reply {
-  padding: 8px 16px;
-}
-.signature {
-  margin-top: 4px;
-}
-
-/* The council */
-:root {
-  --stock: #fff6e1;
-  --wax-shadow: #691e25;
-}
-.sent {
-  --pencil: var(--green);
-}
-.sent.Merry {
-  --pencil: var(--red);
-}
-.sent.Pip {
-  --pencil: var(--muted);
-}
-.sent .lit {
-  text-decoration-color: var(--pencil);
-}
-.limit {
-  display: flex;
-  justify-content: space-between;
-  align-items: baseline;
-  font-size: 15px;
-  gap: 8px;
-}
-.limit span {
-  font: 18px var(--hand);
-  color: var(--pencil);
-}
-.tag {
-  border-color: var(--pencil);
-  padding-inline: 36px;
-}
-.tag small,
-.talk small {
-  color: var(--pencil);
-}
-.thread {
-  position: absolute;
-  left: -59px;
-  top: -39px;
-  width: 86px;
-  color: var(--pencil);
-  pointer-events: none;
-  stroke-dasharray: 220;
-  animation: tie 0.6s steps(12) backwards;
-}
-@keyframes tie {
-  from {
-    stroke-dashoffset: 220;
-  }
-}
-.ledger {
-  margin-top: 8px;
-}
-.ledger .stamp {
-  border-width: 4px;
-  box-shadow: inset 0 0 0 1px var(--red);
-  padding: 4px 12px;
-  animation: press 0.32s steps(7) 0.4s backwards;
-}
-.ledger small {
-  display: block;
-  color: var(--red);
-  font-size: 10px;
-  letter-spacing: 0.22em;
-}
-@keyframes press {
-  0% {
-    opacity: 0;
-    transform: rotate(-12deg) scale(2);
-  }
-  65% {
-    opacity: 1;
-    transform: rotate(-6deg) scale(0.88);
-  }
-}
-.talk h3 {
-  font-size: 24px;
-}
-.talk p {
-  margin: 8px auto;
-  max-width: 94%;
-}
-.talk .response {
-  animation: ink 0.4s steps(8) 0.55s backwards;
-}
-@keyframes ink {
-  from {
-    opacity: 0;
-    transform: translateY(6px);
-  }
-}
-.cast.playing .answering:not(.speaking) {
-  animation: answer 0.72s steps(9) 0.55s both;
-  filter: none;
-}
-@keyframes answer {
-  0% {
-    transform: rotate(0);
-  }
-  35% {
-    transform: translateY(-10px) rotate(-8deg);
-  }
-  70% {
-    transform: translateY(2px) rotate(4deg);
-  }
-  100% {
-    transform: rotate(-3deg);
-  }
-}
-.visitor.Bramble i {
-  animation: measure 0.65s steps(8);
-}
-@keyframes measure {
-  0% {
-    transform: translate(-16px, -24px) rotate(-15deg);
-  }
-  45% {
-    transform: translate(0, 5px) rotate(7deg);
-  }
-  70% {
-    transform: translateY(-3px);
-  }
-}
-.visitor.Merry i {
-  animation: curtsy 0.85s steps(10);
-}
-@keyframes curtsy {
-  from {
-    transform: rotate(24deg) translateY(-24px);
-  }
-  60% {
-    transform: rotate(-7deg);
-  }
-}
-.visitor.Pip i {
-  animation: hop 0.75s steps(10);
-}
-@keyframes hop {
-  0% {
-    transform: translateY(-48px) rotate(-22deg);
-  }
-  35% {
-    transform: translateY(8px) rotate(7deg);
-  }
-  65% {
-    transform: translateY(-12px) rotate(-5deg);
-  }
-}
-.visitor.Santa i {
-  animation: measure 1s steps(10);
-}
-.seal {
-  position: relative;
-  padding: 8px;
-  gap: 32px;
-}
-.envelope {
-  width: 96px;
-  height: 60px;
-  position: relative;
-  border: 1px solid var(--gold);
-  background: var(--stock);
-  box-shadow: 0 3px 4px var(--rule);
-  transform: rotate(-5deg);
-  transition: transform 0.2s;
-}
-.envelope:before {
-  content: "";
-  position: absolute;
-  left: 12px;
-  top: -11px;
-  width: 66px;
-  height: 46px;
-  border: solid var(--gold);
-  border-width: 0 1px 1px 0;
-  transform: rotate(32deg) skew(-23deg);
-  clip-path: polygon(100% 10%, 100% 100%, 18% 100%);
-}
-.seal .wax {
-  position: absolute;
-  left: 34px;
-  width: 42px;
-  height: 42px;
-  transform: rotate(-9deg);
-  transition: transform 0.25s;
-}
-.seal .wax svg {
-  width: 32px;
-}
-.seal:hover .wax,
-.seal:focus-visible .wax {
-  transform: translateY(-5px) rotate(14deg);
-}
-.seal:hover .envelope {
-  transform: rotate(2deg);
-}
-.reply {
-  transform-origin: top;
-  animation: unfold 0.6s steps(12);
-}
-@keyframes unfold {
-  from {
-    transform: perspective(700px) rotateX(-85deg);
-    opacity: 0.1;
-  }
-  to {
-    transform: perspective(700px) rotateX(0);
-  }
-}
-.reply .signature {
-  animation: ink 0.42s steps(8) 0.46s backwards;
-}
-.signature .wax {
-  animation: press 0.32s steps(8) 0.75s backwards;
-}
-.samples button {
-  min-width: 44px;
-}
-@media (max-width: 760px) {
-  .limit {
-    font-size: 14px;
-  }
-  .limit span {
-    font-size: 16px;
-  }
-  .tag {
-    padding: 24px 12px 12px;
-  }
-  .thread {
-    width: 44px;
-    left: -26px;
-    top: -18px;
-  }
-  .talk {
-    padding: 8px 0;
-  }
-  .talk h3 {
-    font-size: 21px;
-  }
-  .talk p {
-    font-size: 19px;
-  }
-  .seal {
-    font-size: 17px;
-    gap: 14px;
-  }
-  .samples {
-    gap: 6px;
-    font-size: 14px;
-  }
-  .cast.playing .speaking {
-    filter: drop-shadow(0 3px 2px var(--gold));
-    transform: scale(1.08);
-  }
-}
-@media (max-width: 365px) {
-  .samples {
-    flex-wrap: wrap;
-  }
-  .seal {
-    font-size: 15px;
-  }
-  .limit {
-    flex-wrap: wrap;
-  }
-}
-
-#amount::placeholder {
-  font-size: 16px;
-}
-@media (max-width: 760px) {
-  #amount::placeholder {
-    font-size: 14px;
-  }
-}
-
-/* The last reading */
-body:before {
-  filter: brightness(0.86) saturate(0.9);
-}
-#privacy {
-  color: var(--muted);
-  font-size: 14px;
-  text-align: center;
-  margin: 4px auto 0;
-  max-width: 100%;
-}
-.talk {
-  animation: none;
-  padding: 8px 0;
-}
-.talk .question {
-  animation: ink 0.34s steps(7) backwards;
-}
-.talk p {
-  text-align: left;
-  text-wrap: pretty;
-  max-width: none;
-  margin: 12px 0;
-}
-.talk b {
-  font: 700 16px var(--display);
-  color: var(--pencil);
-  margin-right: 4px;
-}
-.talk .response {
-  margin-left: 6%;
-  padding-left: 12px;
-  border-left: 2px solid var(--rule);
-}
-.response.Merry {
-  --pencil: var(--red);
-}
-.response.Bramble {
-  --pencil: var(--green);
-}
-.response.Pip {
-  --pencil: var(--muted);
-}
-.cast i {
-  transition: filter 0.3s;
-}
-.reply h3 {
-  text-wrap: balance;
-  animation: ink 0.38s steps(8) 0.28s backwards;
-}
-@media (min-width: 761px) {
-  section {
-    width: min(656px, 92vw);
-  }
-  main {
-    padding: 16px 0;
-  }
-  .sent {
-    padding-top: 44px;
-    padding-bottom: 16px;
-  }
-  .original,
-  textarea {
-    font-size: 23px;
-  }
-  .talk p,
-  .talk .response {
-    font-size: 22px;
-    line-height: 1.4;
-  }
-  .tag p,
-  .reply p {
-    font-size: 18px;
-  }
-  .talk {
-    min-height: 248px;
-  }
-  .limit {
-    margin-bottom: 8px;
-  }
-  .cast {
-    height: min(16vh, 150px);
-  }
-  .cast i {
-    width: min(28%, 15vh);
-  }
-  .visitor {
-    top: -30px;
-  }
-  .visitor.Pip {
-    left: -146px;
-    top: -12px;
-  }
-}
-@media (max-width: 760px) {
-  #privacy {
-    line-height: 1.35;
-    max-width: 31ch;
-  }
-  .talk .response {
-    padding-left: 8px;
-    margin-left: 4%;
-  }
-  .reply {
-    padding-inline: 0;
-  }
-  .talk p {
-    margin: 8px 0;
-  }
-  .talk b {
-    font-size: 15px;
   }
 }

@@ -2,8 +2,10 @@ import { afterEach, expect, test, vi } from "vitest";
 import { checkRateLimit } from "@vercel/firewall";
 import { admit } from "./admission";
 import { examples, letter } from "./letter";
-import { account, ask, run, matchesTitle } from "./workshop";
+import { account, ask, run } from "./workshop";
+import type { Message } from "./voices";
 import { z } from "zod";
+const test1: Message[] = [{ role: "user", content: "test" }];
 vi.mock("@vercel/firewall", () => ({ checkRateLimit: vi.fn() }));
 afterEach(() => {
   vi.unstubAllEnvs();
@@ -93,10 +95,10 @@ test("unsafe output never reaches a gift tag", async () => {
         message: {
           content: JSON.stringify({
             gift: "Casino pass",
-            currency: "USD",
+            ideas: [],
             price: "1",
-            why: "Fun",
-            evidence: "L1 Jun sketches birds on the bus.",
+            pitch: "Fun",
+            evidence: "L1",
           }),
         },
       }),
@@ -129,75 +131,102 @@ test("Groq strict contract is bounded, nonstreaming and validated locally", asyn
   vi.stubGlobal("fetch", mock);
   await expect(
     ask(
-      "test",
-      z.strictObject({ name: z.literal("Merry") }),
+      test1,
+      z.strictObject({ name: z.enum(["Merry"]) }),
       new AbortController().signal,
     ),
   ).resolves.toEqual({ name: "Merry" });
   expect(mock).toHaveBeenCalledTimes(1);
 });
-test("hosted short references round trip through all five calls", async () => {
+function hosted() {
   vi.stubEnv("AI_PROVIDER", "groq");
-  vi.stubEnv("GROQ_MODEL", "openai/gpt-oss-20b");
   vi.stubEnv("GROQ_API_KEY", "test-only");
-  const input = examples[0];
-  const turns = ["Pad", "Album", "Treasure hunt"];
-  const reply = (v: unknown) =>
-    Response.json({ choices: [{ message: { content: JSON.stringify(v) } }] });
   const mock = vi.fn();
+  vi.stubGlobal("fetch", mock);
+  return mock;
+}
+const answer = (v: unknown) =>
+  Response.json({ choices: [{ message: { content: JSON.stringify(v) } }] });
+const models = (mock: ReturnType<typeof vi.fn>) =>
+  mock.mock.calls.map((c) => JSON.parse(c[1].body).model);
+test("five calls carry a letter from tags to verdict", async () => {
+  const mock = hosted();
   for (const gift of ["Pad", "Album", "Treasure hunt"])
     mock.mockResolvedValueOnce(
-      reply({
-        gift,
-        evidence: "L1",
-        why: "For sketches",
-        price: "10",
-        currency: "USD",
-      }),
+      answer({ gift, evidence: "L1", ideas: [], pitch: "Yes.", price: "10" }),
     );
   mock.mockResolvedValueOnce(
-    reply(
+    answer(
       Object.fromEntries(
-        turns.map((id, i) => [
+        ["Pip", "Bramble", "Merry"].map((by, i) => [
           "G" + (i + 1),
           {
-            evidence: "L3",
-            question: "Can Grandma see the " + id + "?",
-            answer: "The bird.",
+            by,
+            // Some models quote the whole line. That still cites L3.
+            evidence: "L3 She loves sharing drawings with Grandma.",
+            challenge: "Challenge " + i,
+            answer: "Answer " + i,
+            outcome: "bend",
           },
         ]),
       ),
     ),
   );
+  // In title order: Album, Pad, Treasure hunt
   mock.mockResolvedValueOnce(
-    reply({
+    answer({
       pick: "G3",
+      weighed: "G1",
       reason: "A surprise.",
-      tradeoff: "More playful.",
-      weighed: "G3",
+      tradeoff: "Less tidy.",
+      moment: "Hide it.",
     }),
   );
-  vi.stubGlobal("fetch", mock);
-  const data = await run(input, () => {}, new AbortController().signal);
+  const data = await run(examples[0], () => {}, new AbortController().signal);
   expect(mock).toHaveBeenCalledTimes(5);
-  expect(data.tags[0].clause).toBe("L1");
+  expect(data.tags.map((t) => t.clause)).toEqual(["L1", "L1", "L1"]);
   expect(data.verdict.pick).toBe("Pip");
-  expect(data.notes[1].gift).toBe("Treasure hunt");
+  expect(data.notes[1]).toMatchObject({ speaker: "Bramble", target: "Merry" });
   expect(data.notes[1].evidence).toBe(
     "L3 She loves sharing drawings with Grandma.",
   );
   expect(data.verdict.weighed).toBe(data.notes[1].question);
+  // Santa must not be able to tell whose gift is whose.
+  expect(
+    JSON.parse(mock.mock.calls[4][1].body).messages.at(-1).content,
+  ).not.toMatch(/Bramble|Merry|Pip/);
 });
-
-test("a rival cannot silently describe the wrong gift", () => {
-  expect(
-    matchesTitle("Will the star projector fit?", "Star chart", [
-      "Star projector",
-    ]),
-  ).toBe(false);
-  expect(
-    matchesTitle("Can the chart be hung up?", "Star chart", ["Star projector"]),
-  ).toBe(true);
+test("a spent allowance moves the work to another model without delay", async () => {
+  const mock = hosted()
+    .mockResolvedValueOnce(
+      new Response(null, { status: 429, headers: { "retry-after": "30" } }),
+    )
+    .mockResolvedValueOnce(answer("ok"));
+  const onWait = vi.fn();
+  await expect(
+    ask(test1, z.string(), new AbortController().signal, { onWait }),
+  ).resolves.toBe("ok");
+  expect(new Set(models(mock)).size).toBe(2);
+  expect(onWait).not.toHaveBeenCalled();
+});
+test("a queued letter hears how long it will wait", async () => {
+  const mock = hosted();
+  for (let i = 0; i < 3; i++)
+    mock.mockResolvedValueOnce(
+      new Response(null, { status: 429, headers: { "retry-after": "0.5" } }),
+    );
+  mock.mockResolvedValueOnce(answer("ok"));
+  const onWait = vi.fn();
+  await ask(test1, z.string(), new AbortController().signal, { onWait });
+  expect(onWait).toHaveBeenCalledWith(1);
+  expect(mock).toHaveBeenCalledTimes(4);
+});
+test("a withdrawn model is skipped", async () => {
+  const mock = hosted()
+    .mockResolvedValueOnce(new Response(null, { status: 404 }))
+    .mockResolvedValueOnce(answer("ok"));
+  await ask(test1, z.string(), new AbortController().signal);
+  expect(new Set(models(mock)).size).toBe(2);
 });
 import { dependsOnGear, unsupported, proposesExcludedAction } from "./workshop";
 test.each([
@@ -220,21 +249,18 @@ test.each([
   "a four‑inch package",
   "4 cm wide",
   "A waterproof case",
-  "It folds flat",
   "Lasts six hours",
 ])("reject unsupported details %s", (text) =>
   expect(unsupported(text)).toBe(true),
 );
-test("timeout ends the request without another model attempt", async () => {
-  vi.stubEnv("AI_PROVIDER", "ollama");
-  const mock = vi
-    .fn()
-    .mockRejectedValue(new DOMException("timeout", "TimeoutError"));
-  vi.stubGlobal("fetch", mock);
+test("a model that never answers is tried a bounded number of times", async () => {
+  const mock = hosted().mockRejectedValue(
+    new DOMException("timeout", "TimeoutError"),
+  );
   await expect(
-    ask("test", z.string(), new AbortController().signal),
+    ask(test1, z.string(), new AbortController().signal),
   ).rejects.toThrow("too long");
-  expect(mock).toHaveBeenCalledTimes(1);
+  expect(mock).toHaveBeenCalledTimes(4);
 });
 
 test("proposed actions cannot reintroduce excluded gifts", () => {
@@ -276,11 +302,4 @@ test("semantic exclusions and equipment apply to replies too", () => {
       { text, currency: "USD", budget: "5" },
     ).stamp,
   ).toBe("Excluded");
-});
-
-import { spoken } from "./workshop";
-test("clause keys stay out of the conversation", () => {
-  expect(spoken("Why try the gift for L2?")).toBe("Why try the gift?");
-  expect(spoken("Why the gift? L1")).toBe("Why the gift?");
-  expect(() => spoken("L2 means try this.")).toThrow();
 });

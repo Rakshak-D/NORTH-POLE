@@ -32,7 +32,7 @@ for await (const part of res.body.pipeThrough(new TextDecoderStream())) {
   events.push(...lines.map((line) => JSON.parse(line)));
 }
 const record = { input, events, chunks, ms: Date.now() - start };
-writeFileSync("docs/m3/stream.json", JSON.stringify(record, null, 2) + "\n");
+writeFileSync("docs/m4/stream.json", JSON.stringify(record, null, 2) + "\n");
 console.log(
   "Cross-site 403, invalid 400, size 413, streamed 200 no-store",
   chunks,

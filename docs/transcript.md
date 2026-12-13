@@ -25,3 +25,15 @@
 4. Rehearsed the three-minute sequence in Chrome with a labelled saved Groq exchange. Inspected the cast and changed margin alignment and heading wraps. Built the 3:2 cover using the same artwork. Corrected an early thumbnail captured before hydration.
 5. The ledger rejected malformed costs. Raw trials prompted checks for peripherals, instruction echoes, forbidden suggestions inside answers, chart synonyms and unsupported equipment in actions. A two-letter test hit the shared quota and revealed trailing IDs, which now stay out of speech.
 6. Tested the real SDK against simulated HTTP outcomes. Rebuilt and ran Chrome against the local production server. An unreadable hosted reply showed recovery controls while the initial test waited for the now-absent Next gift button. Preserved the screenshot, added another alert check to the test and repeated the workflow. No publication or submission.
+
+## M4 · 13 December 2026
+
+An independent review with Claude Code, on branch m4/review from 95f9194, tagged m3-recovery.
+
+1. Played the M3 build live before reading its reports. A second letter soon after the first failed on the shared rate limit. Read ten recorded debates and found one repeated question shape.
+2. Confirmed three Groq models report separate allowances. Moved each call to a preferred model with the others as overflow.
+3. Compared prompt styles on live calls. Asking for “the moment it gets used” made every pitch start “When she opens it”, so it was dropped for worked examples. Strict JSON broke on Qwen, so it uses JSON mode with local validation.
+4. Ran 14 letters twice, seven of them new. Fixed false pronoun rejections, a safety filter that refused “kills plants”, and whole-sentence citations.
+5. Rebuilt the interface as one stage. Viewed captures after each change. Fixed a phone background seam, Santa covering the title, a focus ring on the letter, sideways scroll at 390 pixels and a crash on sending, which the browser test caught.
+6. Hit the 200,000 daily token limit on gpt-oss-120b while testing Santa’s order sensitivity. That experiment was stopped unfinished. Ran eight letters in that state and kept the record.
+7. Repeated the final evaluation and browser journey on the finished code. No push, deployment or submission.

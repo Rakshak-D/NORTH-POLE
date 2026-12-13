@@ -1,0 +1,86 @@
+{
+  "recorded": "Recorded live, 13 December 2026",
+  "input": {
+    "text": "My neighbour Sef feeds everyone on our street. He never sits down to eat himself. He has too many pans.",
+    "budget": "40",
+    "currency": "USD"
+  },
+  "events": [
+    {
+      "tag": {
+        "evidence": "L2 He never sits down to eat himself.",
+        "gift": "Personalized dining stool",
+        "price": "35",
+        "currency": "USD",
+        "why": "He feeds the whole street but forgets himself. Give him a chair to claim his place. It’s not just wood; it’s permission to stay.",
+        "id": "Merry",
+        "clause": "L2",
+        "stamp": ""
+      }
+    },
+    {
+      "tag": {
+        "evidence": "L2 He never sits down to eat himself.",
+        "gift": "Stainless steel lunch pail",
+        "price": "25",
+        "currency": "USD",
+        "why": "Too many pans means he cooks too much. A pail keeps his own meal warm while he feeds the street. Practical and durable.",
+        "id": "Bramble",
+        "clause": "L2",
+        "stamp": ""
+      }
+    },
+    {
+      "tag": {
+        "evidence": "L2 He never sits down to eat himself.",
+        "gift": "Clip on cup holder",
+        "price": "12",
+        "currency": "USD",
+        "why": "He feeds the whole street, so his hands are always full. Clip a drink to his shirt and he can sip while he serves. Genius.",
+        "id": "Pip",
+        "clause": "L2",
+        "stamp": ""
+      }
+    },
+    {
+      "notes": [
+        {
+          "speaker": "Merry",
+          "target": "Bramble",
+          "gift": "Stainless steel lunch pail",
+          "evidence": "L2 He never sits down to eat himself.",
+          "question": "It is a box, Bramble. He has plates. He has bowls. He has no seat. It is a cold metal coffin for soup.",
+          "answer": "You are right. He needs to sit, not just carry. A pail does not make him stay. It is hopeless.",
+          "outcome": "concede"
+        },
+        {
+          "speaker": "Pip",
+          "target": "Merry",
+          "gift": "Personalized dining stool",
+          "evidence": "L3 He has too many pans.",
+          "question": "He has too many pans! He is juggling cast iron. This stool is so heavy he cannot move it to the table!",
+          "answer": "Then he eats standing up? No. He must sit. If he cannot move it, he will move his eating to it.",
+          "outcome": "hold"
+        },
+        {
+          "speaker": "Bramble",
+          "target": "Pip",
+          "gift": "Clip on cup holder",
+          "evidence": "L3 He has too many pans.",
+          "question": "He has too many pans. His hands are full of heat. A cup will tip. You have invented a soup explosion.",
+          "answer": "Fair point. I will fill it with water and test it. If it spills, I am buying you a mop. Sorry Sef.",
+          "outcome": "concede"
+        }
+      ]
+    },
+    {
+      "verdict": {
+        "pick": "Merry",
+        "weighed": "He has too many pans! He is juggling cast iron. This stool is so heavy he cannot move it to the table!",
+        "reason": "You say he feeds the street but never sits. The stool is the only thing that forces him to stop.",
+        "tradeoff": "The cup holder was clever, but a spill would have been a mess. The stool is safer for his pride.",
+        "moment": "Put it by the stove so he has no choice but to use it during his break."
+      }
+    }
+  ]
+}
