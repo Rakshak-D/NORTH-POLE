@@ -1,6 +1,8 @@
 import { checkRateLimit } from "@vercel/firewall";
 import { letter } from "./letter";
+import { z } from "zod";
 import { gatewayIdentity } from "./model";
+const submission = letter.extend({ makeGift: z.boolean().optional() });
 export async function admit(req: Request) {
   const reject = (status: number) =>
     new Response(null, {
@@ -67,7 +69,8 @@ export async function admit(req: Request) {
       size += value.length;
     }
     if (timedOut) return reject(408);
-    const parsed = letter.safeParse(
+    if (new URL(req.url).searchParams.has("gift")) return reject(400);
+    const parsed = submission.safeParse(
       JSON.parse(
         new TextDecoder("utf-8", { fatal: true }).decode(
           data.subarray(0, size),

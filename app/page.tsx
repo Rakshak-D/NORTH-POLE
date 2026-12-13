@@ -17,6 +17,8 @@ import {
   type Letter,
 } from "../lib/letter";
 import { Figure, Plane, Postmark } from "./props";
+import { GiftPost } from "./gift";
+import { storyResult, type Parcel } from "../lib/adventure";
 import { listen, sounds } from "./sound";
 import { collector, empty, sequence, rows } from "./reading";
 import { Archive, Sheet, marks } from "./dispatch";
@@ -50,6 +52,9 @@ export default function Workshop() {
   const [input, set] = useState(blank),
     [sent, send] = useState(false),
     [book, update] = useState(empty),
+    [makeGift, requestGift] = useState(false),
+    [giftStatus, giftState] = useState<"pending" | "failed">(),
+    [gift, saveGift] = useState<Parcel>(),
     [recorded, label] = useState(""),
     [error, warn] = useState(""),
     [busy, wait] = useState(false),
@@ -244,6 +249,8 @@ export default function Workshop() {
   }, [reduced, sent]);
 
   function reset() {
+    saveGift(undefined);
+    giftState(undefined);
     update(empty);
     label("");
     warn("");
@@ -262,6 +269,7 @@ export default function Workshop() {
     job.current?.abort();
     job.current = null;
     edited.current = true;
+    requestGift(false);
     reset();
     if (next && next.text.length > 495 && next.text === input.text)
       warn(
@@ -282,6 +290,7 @@ export default function Workshop() {
       );
       return;
     }
+    let delivered = false;
     const c = new AbortController();
     job.current = c;
     // The press is acknowledged at once by CSS alone (the letter folds into the
@@ -322,7 +331,7 @@ export default function Workshop() {
       const res = await fetch("/api/workshop", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(parsed.data),
+        body: JSON.stringify(makeGift ? { ...parsed.data, makeGift: true } : parsed.data),
         signal,
       });
       if (c.signal.aborted) return;
@@ -339,16 +348,31 @@ export default function Workshop() {
       const collect = collector(parsed.data);
       for await (const event of rows(res.body)) {
         if (c.signal.aborted) return;
+        if (delivered) {
+          const { story } = storyResult.parse(event);
+          if (story) saveGift({ story, note: "" });
+          giftState(story ? undefined : "failed");
+          return;
+        }
         const result = collect(event);
         if (result.error) {
           warn(result.error);
           return;
         }
         update(result);
-        if (result.verdict) return;
+        if (result.verdict) {
+          if (!makeGift) return;
+          delivered = true;
+          wait(false);
+          giftState("pending");
+        }
       }
       throw Error();
     } catch {
+      if (delivered) {
+        if (!c.signal.aborted) giftState("failed");
+        return;
+      }
       if (recording && !c.signal.aborted) label("");
       if (!c.signal.aborted)
         warn(
@@ -462,6 +486,16 @@ export default function Workshop() {
           <button type="button" onClick={() => edit(blank)}>
             New letter
           </button>
+          {winner && !recorded && giftStatus && (
+            <span className="gift-status" role="status">
+              {giftStatus === "pending"
+                ? "Writing your three envelopes…"
+                : "Story gift unavailable. Santa’s choice is yours to keep."}
+            </span>
+          )}
+          {winner && gift && !recorded && (
+            <GiftPost prop={winner.gift} parcel={gift} save={saveGift} />
+          )}
           {recorded && (
             <button type="button" onClick={() => edit()}>
               Return to my letter
@@ -643,6 +677,14 @@ export default function Workshop() {
                   onChange={(e) => set({ ...input, budget: e.target.value })}
                 />
               </div>
+              <label className="gift-opt">
+                <input
+                  type="checkbox"
+                  checked={makeGift}
+                  onChange={(e) => requestGift(e.target.checked)}
+                />
+                Include a printable AI story gift after Santa chooses
+              </label>
               {error && !sent && <p role="alert">{error}</p>}
               <button type="submit" className="primary">
                 Send to the workshop <Plane />

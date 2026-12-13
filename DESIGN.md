@@ -13,4 +13,10 @@ The opening uses a paper post office and a handwritten letter. The council uses 
 3. `lib/model.ts` manages provider selection, timeouts and retries under a shared call budget. Hosted inference uses Gateway OIDC with optional Groq fallback. Local development also supports Ollama.
 4. The visitor’s prediction does not change Santa’s choice. A new letter stops the previous request. The saved example in `public/recorded.json` is labelled throughout the replay.
 
+An unchecked option on the letter requests a story gift. The same workshop request emits the verdict first and uses only the council’s remaining time and inference attempts for the story. A failed story leaves the verdict available. The giver reviews both paths and can add a note locally before saving or printing.
+
 The older trials in `docs/m4/` are immutable inputs to the offline audit. Live evaluation writes separate files under `output/`.
+
+## Three letters for you
+
+A pocket Christmas mail game for a fictional recipient, like a letterpress puzzle tucked inside a greeting card. A single folded sheet on navy (#14243a), cream stock (#fff8e6), ink (#241915), cranberry (#882639), muted pine (#255347) and postal gold (#e3a93a). Fraunces for type and Kalam for handwritten greetings, scale ratio 1.25. Four-pixel spacing, square corners, solid ink rules and dashed cut lines. A torn-off numbered stub marks the active envelope. Open one at a time, with the alternate paths and solution on the giver's proof. Print one sheet of three cut-apart letters with a separate answer slip. No dashboard, stock icons, gradients or ambient animation.

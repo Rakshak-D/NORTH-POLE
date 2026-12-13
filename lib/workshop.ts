@@ -245,9 +245,9 @@ export async function run(
   raw: Letter,
   emit: (e: EventData) => void,
   signal: AbortSignal,
+  ledger = inferenceLedger(),
 ) {
   const input = letter.parse(raw);
-  const ledger = inferenceLedger();
   const lines = split(input.text).map((s) => s.trim());
   const refs = lines.map((_, i) => "L" + (i + 1));
   const quote = (ref: string) => ref + " " + lines[refs.indexOf(ref)];
