@@ -131,7 +131,7 @@ test("large retry-after does not cause a retry storm", async () => {
   );
   await expect(
     ask(test1, z.string(), new AbortController().signal),
-  ).rejects.toThrow("post room is full");
+  ).rejects.toThrow("Try again later");
   expect(mock).toHaveBeenCalledTimes(1);
 });
 test("explicit exclusions and possessions filter duplicates but allow accessories", () => {

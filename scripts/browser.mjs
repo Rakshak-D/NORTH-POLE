@@ -2,8 +2,19 @@
 // evidence. Uses live inference. APP_URL defaults to the production review port.
 import { chromium } from "playwright";
 import assert from "node:assert/strict";
-import { mkdirSync, writeFileSync } from "node:fs";
-const root = "output/playwright/m4/after/";
+import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
+// --replay answers with saved live runs, matched by exact letter, and keeps its
+// pictures apart from the live ones. It checks the page, not the AI.
+const replay = process.argv.includes("--replay");
+const root = "output/playwright/m4/" + (replay ? "replay/" : "after/");
+const saved = replay
+  ? [
+      ...["live-1440", "live-390"].map((f) =>
+        JSON.parse(readFileSync("output/playwright/m4/after/" + f + ".json")),
+      ),
+      ...JSON.parse(readFileSync("docs/m4/evaluation.json")),
+    ]
+  : [];
 const base = process.env.APP_URL || "http://127.0.0.1:3198";
 mkdirSync(root, { recursive: true });
 const browser = await chromium.launch({ channel: "chrome" });
@@ -20,6 +31,20 @@ async function open(width, height, options = {}) {
   const page = await ctx.newPage();
   page.setDefaultTimeout(100000);
   page.on("pageerror", (e) => errors.push(e.message));
+  if (replay)
+    await page.route("**/api/workshop", async (route) => {
+      const { text } = route.request().postDataJSON();
+      const run = saved.find((r) => r.input.text === text && !r.error);
+      assert(run, "no saved run for: " + text);
+      // Long enough for Cancel to be pressed first.
+      await new Promise((r) => setTimeout(r, 900));
+      await route
+        .fulfill({
+          contentType: "application/x-ndjson",
+          body: run.events.map((e) => JSON.stringify(e) + "\n").join(""),
+        })
+        .catch(() => {});
+    });
   await page.goto(base);
   await page.evaluate(() => document.fonts.ready);
   const button = (name) => page.getByRole("button", { name });
@@ -31,7 +56,8 @@ async function open(width, height, options = {}) {
       "sideways scroll at " + width,
     );
     await page.screenshot({
-      path: root + name + "-" + width + ".png",
+      path: root + name + "-" + width + ".jpg",
+      quality: 86,
       fullPage,
     });
   };
@@ -121,13 +147,11 @@ try {
       root + "live-1440.json",
       JSON.stringify({ input, ms, events: record }, null, 2) + "\n",
     );
-    done(
-      `desktop live run, plays by itself, ${ms} ms, ${winner.id}: ${winner.gift}`,
-    );
+    done(`desktop, plays by itself, ${ms} ms, ${winner.id}: ${winner.gift}`);
     await page.waitForTimeout(4000);
     const video = page.video();
     await ctx.close();
-    await video.saveAs(root + "workshop.webm");
+    if (!replay) await video.saveAs(root + "workshop.webm");
   }
   // 2. Phone with reduced motion. Nothing moves and nothing plays by itself.
   if (part("phone")) {
@@ -245,7 +269,9 @@ try {
     done(width + " wide");
   }
   assert.deepEqual(errors, []);
-  console.log("Browser checks passed");
+  console.log(
+    "Browser checks passed" + (replay ? " on replayed live runs" : ""),
+  );
 } finally {
   await browser.close();
 }

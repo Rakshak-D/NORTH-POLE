@@ -4,6 +4,9 @@ import type { Message } from "./voices.ts";
 export class Problem extends Error {}
 const bad = "The workshop received an unreadable reply. Please try again.";
 const busy = "The post room is full. Wait a minute, then resend your letter.";
+// A daily allowance refills over hours, so a minute would be a false promise.
+const spent =
+  "The elves have answered every letter they can for now. Yours is safe. Try again later.";
 
 // Groq meters each model separately. Work starts on the model that does it
 // best and moves to another model's allowance when that one is spent. The
@@ -107,7 +110,8 @@ export async function ask<T extends z.ZodType>(
       models.reduce((a, b) => (free(b) < free(a) ? b : a));
     const wait = free(model) - Date.now();
     if (wait > 0) {
-      if (Date.now() + wait > giveUp) throw new Problem(busy);
+      if (Date.now() + wait > giveUp)
+        throw new Problem(wait > 75_000 ? spent : busy);
       onWait(Math.ceil(wait / 1000));
       // A little spread keeps waiting letters from all returning together.
       await pause(wait + Math.random() * 400, null, { signal });

@@ -1,6 +1,6 @@
 # Three-minute demo
 
-Use a fresh page and a Groq key that has rested for a minute. Turn sound on. Keep `output/playwright/m4/after/workshop.webm` open in another tab.
+Do not test on the demo key beforehand. The daily allowance is small and was spent once already. Send one letter an hour before to check it. Use a fresh page. Turn sound on. Keep `output/playwright/m4/after/workshop.webm` open in another tab.
 
 **0:00 Hook.** “Every family has three kinds of gift-giver. The practical one, the sentimental one, and the one who buys a rubber chicken. I put all three in a workshop and made them argue.”
 

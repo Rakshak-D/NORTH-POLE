@@ -221,6 +221,19 @@ test("a queued letter hears how long it will wait", async () => {
   expect(onWait).toHaveBeenCalledWith(1);
   expect(mock).toHaveBeenCalledTimes(4);
 });
+test.each([
+  ["60", "Wait a minute"],
+  ["270", "Try again later"],
+])("a full post room is honest about a %s second wait", async (after, said) => {
+  const mock = hosted().mockImplementation(
+    async () =>
+      new Response(null, { status: 429, headers: { "retry-after": after } }),
+  );
+  await expect(
+    ask(test1, z.string(), new AbortController().signal),
+  ).rejects.toThrow(said);
+  expect(mock).toHaveBeenCalledTimes(3);
+});
 test("a withdrawn model is skipped", async () => {
   const mock = hosted()
     .mockResolvedValueOnce(new Response(null, { status: 404 }))

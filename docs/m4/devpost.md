@@ -55,7 +55,7 @@ Solo project. OpenAI Codex and Anthropic Claude Code assisted with planning, cod
 **Private checklist. Leave this out of the story.**
 
 - Replace the M3 text, thumbnail, screenshots and video. They show the old version.
-- Thumbnail: `docs/m4/thumbnail.png`. Screenshots: `letter`, `beat4`, `choose` and `verdict` at 1440 and `beat4` at 390, from `output/playwright/m4/after`.
+- Thumbnail: `docs/m4/thumbnail.png`. Screenshots: `letter`, `beat4`, `choose` and `verdict` at 1440 and `beat4` at 390, from `output/playwright/m4/replay`. They show the finished page with saved live answers.
 - Add the public app or source link. None exists yet.
 - Check the AI assistance disclosure against the event rules. The rules page refused automated reading, so this review did not verify it.
 - Confirm the applicable deadline on the event page.

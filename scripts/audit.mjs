@@ -1,13 +1,13 @@
 // Offline check of the recorded runs. Reads docs/m4 and the shipped recording
 // and spends no quota. It proves the rules held, not that the gifts are good.
 import assert from "node:assert/strict";
-import { readFileSync, existsSync } from "node:fs";
+import { readFileSync } from "node:fs";
 import { account, invents, unsupported } from "../lib/workshop.ts";
 import { cents, split } from "../lib/letter.ts";
 const read = (path) => JSON.parse(readFileSync(path, "utf8"));
 const sets = {
   evaluation: read("docs/m4/evaluation.json"),
-  crowd: existsSync("docs/m4/crowd.json") ? read("docs/m4/crowd.json") : [],
+  pilot: read("docs/m4/pilot2.json"),
   spent: read("docs/m4/daily-limit-spent.json"),
   recording: [read("public/recorded.json")],
 };

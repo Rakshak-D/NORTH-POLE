@@ -1,0 +1,85 @@
+{
+  "input": {
+    "text": "Jun sketches birds on the bus. She already has pencils. She loves sharing drawings with Grandma.\nPS: No books or paper.",
+    "budget": "25",
+    "currency": "USD"
+  },
+  "events": [
+    {
+      "tag": {
+        "evidence": "L3 She loves sharing drawings with Grandma.",
+        "gift": "Ceramic bird dish",
+        "price": "18",
+        "currency": "USD",
+        "why": "Grandma can hold the little birds in her hands. It’s a real place for them to sit, not just a picture.",
+        "id": "Merry",
+        "clause": "L3",
+        "stamp": ""
+      }
+    },
+    {
+      "tag": {
+        "evidence": "L3 She loves sharing drawings with Grandma.",
+        "gift": "Dried Flower Press",
+        "price": "18",
+        "currency": "USD",
+        "why": "Skip the paper trap, Jun! Press a wildflower to tuck inside the sketch. Grandma will hold the bus stop in her hands.",
+        "id": "Pip",
+        "clause": "L3",
+        "stamp": ""
+      }
+    },
+    {
+      "tag": {
+        "evidence": "L1 Jun sketches birds on the bus.",
+        "gift": "Portable whiteboard",
+        "price": "18",
+        "currency": "USD",
+        "why": "Jun sketches on the bus, so a lightweight board lets her draw without paper. Grandma can copy the art by scanning or photographing, no books needed.",
+        "id": "Bramble",
+        "clause": "L1",
+        "stamp": ""
+      }
+    },
+    {
+      "notes": [
+        {
+          "speaker": "Merry",
+          "target": "Bramble",
+          "gift": "Portable whiteboard",
+          "evidence": "L3 She loves sharing drawings with Grandma.",
+          "question": "She shares drawings with Grandma. A whiteboard erases them. Grandma holds nothing but a cold, blank screen.",
+          "answer": "True. She can photograph it, but she won't hold it. I'll keep the board for the bus, but the sharing fails.",
+          "outcome": "concede"
+        },
+        {
+          "speaker": "Bramble",
+          "target": "Merry",
+          "gift": "Ceramic bird dish",
+          "evidence": "L1 Jun sketches birds on the bus.",
+          "question": "It is a dish. She sketches birds on the bus. This sits in a kitchen, not on a seat.",
+          "answer": "Correct. It ignores the bus entirely. But it gives the art a permanent home for Grandma.",
+          "outcome": "hold"
+        },
+        {
+          "speaker": "Bramble",
+          "target": "Pip",
+          "gift": "Dried Flower Press",
+          "evidence": "L1 Jun sketches birds on the bus.",
+          "question": "Pressing flowers on a moving bus? The bus rocks. The flowers crumble. It is impractical chaos.",
+          "answer": "Fair point. The bus is bumpy. But she can press them at the stop. It adds texture to the sketch.",
+          "outcome": "bend"
+        }
+      ]
+    },
+    {
+      "verdict": {
+        "pick": "Pip",
+        "weighed": "She shares drawings with Grandma. A whiteboard erases them. Grandma holds nothing but a cold, blank screen.",
+        "reason": "She sketches birds on the move and loves sharing them. The flower press adds a real piece of the journey to her art.",
+        "tradeoff": "I gave up the whiteboard’s novelty, but it erased the physical connection she cherishes.",
+        "moment": "Tuck a single pressed daisy inside the first sketch before sending it."
+      }
+    }
+  ]
+}

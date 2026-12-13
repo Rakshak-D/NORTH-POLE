@@ -11,13 +11,17 @@ A letter used about 4,000 to 7,500 tokens in trials. So:
 - M3 used one model: roughly 40 letters a day, and one letter could use most of a minute’s allowance.
 - M4 spreads work over three: very roughly 100 letters a day and four a minute. This is arithmetic, not a load test.
 
-When every model is spent for longer than 45 seconds, visitors are told the post room is full and offered a labelled recording. **If judging traffic could pass about 80 letters a day, raise the Groq plan before launch.** Testing on the same key uses the same allowance.
+**This ceiling was reached during the review.** At about 10:15 on 13 December all three daily allowances were spent, mostly by testing. Five of 14 evaluation letters and all four letters in the crowd test failed. The provider’s messages imply a steady refill of about 8,300 tokens an hour per model, so the key recovers through the day if nobody uses it.
+
+**Raise the Groq plan before judges get the link.** On the free allowance a busy hour can close the workshop for everyone. If that is not possible, launch with a key that has not been used for testing and expect roughly 100 letters a day at best.
+
+When the wait is over 45 seconds, visitors get an honest message and a button for a labelled recording.
 
 ## Steps once release is authorized
 
 1. Deploy branch `m4/review` to a protected Vercel preview. Node 24, Next.js preset. Upload no `.env` files.
 2. Set `AI_PROVIDER=groq` and `GROQ_API_KEY`, marked sensitive. `GROQ_MODEL` is no longer read and can be removed.
-3. Add a Firewall rule with condition `@vercel/firewall` and rate limit ID `north-pole-letters`. Start with 3 letters per IP per 60 seconds. The M3 advice of one a minute would block anyone who adds a PS. Judges sharing an office network share an IP, so raise it if needed.
+3. Add a Firewall rule with condition `@vercel/firewall` and rate limit ID `north-pole-letters`. Start with 10 letters per IP per 10 minutes, the longest window Vercel documents for [Hobby and Pro](https://vercel.com/docs/vercel-firewall/vercel-waf/rate-limiting). The M3 advice of one a minute would block anyone who adds a PS. This slows one visitor down but does not protect the daily allowance. Only a higher Groq plan does that.
 4. If the rule is missing the app answers 503 and spends nothing. Test that once, then test that the limit returns 429.
 5. Confirm the plan allows the 120-second function the route asks for.
 6. Send one letter on desktop and one on a phone. Check that tags arrive one by one, which proves streaming works through the host.
@@ -25,4 +29,4 @@ When every model is spent for longer than 45 seconds, visitors are told the post
 
 ## What was not tested
 
-A public host, the real firewall rule, streaming through Vercel and traffic from more than four letters at once.
+A public host, the real firewall rule, streaming through Vercel, and several letters at once with allowance available.
