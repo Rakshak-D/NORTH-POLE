@@ -6,6 +6,12 @@ Write Santa a letter about a fictional recipient and set a budget. Bramble looks
 
 Read at your own pace or play the debate. Back a gift before breaking the seal to see Santa’s decision. A postscript starts another request. Prices are estimates. When inference is unavailable, the labelled replay shows a saved example.
 
+## Release and local candidate
+
+The public application above corresponds to the `m8-production` tag. Its recorded council is a replay of a previous inference run.
+
+The isolated Gift Foundry candidate adds an optional printable story. Check the box before sending a letter. Santa's choice arrives first. If the story succeeds, open the parcel, review both paths and add a personal note before wrapping. Save the HTML before leaving the letter. The recipient can play offline or print the envelopes and a keepsake. The note stays in the browser until you save or print.
+
 ## Local development
 
 Use Node.js 24 and npm. Run `npm ci`, copy `.env.example` to `.env.local` and choose a provider. For local inference, set `AI_PROVIDER=ollama` and install the configured model in Ollama. For Groq, set `AI_PROVIDER=groq` and supply your own private key. Run `npm run dev` and open http://localhost:3000.
@@ -15,6 +21,7 @@ Use fictional details only. A live letter is sent to the configured inference pr
 ## Verification
 
 - `npm test` runs unit and contract tests. `npm run verify` checks stored trials and the shipped recording offline.
+- For the candidate, set `APP_URL` to the local server and run `node scripts/story-stream.mjs` and `node scripts/story.mjs`. Both use mocked streams. The latter also checks the downloaded file offline and accepts `ENGINE=chromium`, `firefox` or `webkit`.
 - Run `npx tsc --noEmit`, then `npm run build -- --webpack` and `npm start -- -p 3380`.
 - Install Chrome and run `npx playwright install firefox webkit`. In another shell run `npm run browser` for Chrome, then repeat with the environment variable `ENGINE` set to `firefox` and `webkit`. The suite uses simulated streams and the real recorded fixture. Set `AXE_PATH` to a local axe.min.js to include accessibility checks in Chrome. Output goes to `output/browser/`.
 - `npm run hosted` runs a single direct Groq trial. `npm run evaluate` runs a batch. Both consume provider quota. `scripts/stream.mjs` also submits a live letter to APP_URL (default http://127.0.0.1:3000).
