@@ -13,7 +13,7 @@ The opening uses a paper post office and a handwritten letter. The council uses 
 3. `lib/model.ts` manages provider selection, timeouts and retries under a shared call budget. Hosted inference uses Gateway OIDC with optional Groq fallback. Local development also supports Ollama.
 4. The visitor’s prediction does not change Santa’s choice. A new letter stops the previous request. The saved example in `public/recorded.json` is labelled throughout the replay.
 
-An unchecked option on the letter requests a story gift. The same workshop request emits the verdict first and uses only the council’s remaining time and inference attempts for the story. A failed story leaves the verdict available. The giver reviews both paths and can add a note locally before saving or printing.
+The story gift is opt-in. Selecting **Also wrap a playable gift** before sending the letter requests it. The same workshop request emits the verdict first and uses only the council’s remaining time and inference attempts for the story. A failed story leaves the verdict available. The giver reviews both paths and can add a note locally before saving or printing.
 
 The older trials in `docs/m4/` are immutable inputs to the offline audit. Live evaluation writes separate files under `output/`.
 
